@@ -22,6 +22,7 @@ import { Route as CalculadoraOxyRouteImport } from './routes/calculadora.oxy'
 import { Route as CalculadoraEstrategicoRouteImport } from './routes/calculadora.estrategico'
 import { Route as CalculadoraCoordenadorRouteImport } from './routes/calculadora.coordenador'
 import { Route as CalculadoraCfoRouteImport } from './routes/calculadora.cfo'
+import { Route as CalculadoraCapitalRouteImport } from './routes/calculadora.capital'
 import { Route as CalculadoraBpoRouteImport } from './routes/calculadora.bpo'
 import { Route as CalculadoraAssessoriaRouteImport } from './routes/calculadora.assessoria'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
@@ -91,6 +92,11 @@ const CalculadoraCfoRoute = CalculadoraCfoRouteImport.update({
   path: '/calculadora/cfo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculadoraCapitalRoute = CalculadoraCapitalRouteImport.update({
+  id: '/calculadora/capital',
+  path: '/calculadora/capital',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CalculadoraBpoRoute = CalculadoraBpoRouteImport.update({
   id: '/calculadora/bpo',
   path: '/calculadora/bpo',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/calculadora/assessoria': typeof CalculadoraAssessoriaRoute
   '/calculadora/bpo': typeof CalculadoraBpoRoute
+  '/calculadora/capital': typeof CalculadoraCapitalRoute
   '/calculadora/cfo': typeof CalculadoraCfoRoute
   '/calculadora/coordenador': typeof CalculadoraCoordenadorRoute
   '/calculadora/estrategico': typeof CalculadoraEstrategicoRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/calculadora/assessoria': typeof CalculadoraAssessoriaRoute
   '/calculadora/bpo': typeof CalculadoraBpoRoute
+  '/calculadora/capital': typeof CalculadoraCapitalRoute
   '/calculadora/cfo': typeof CalculadoraCfoRoute
   '/calculadora/coordenador': typeof CalculadoraCoordenadorRoute
   '/calculadora/estrategico': typeof CalculadoraEstrategicoRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/calculadora/assessoria': typeof CalculadoraAssessoriaRoute
   '/calculadora/bpo': typeof CalculadoraBpoRoute
+  '/calculadora/capital': typeof CalculadoraCapitalRoute
   '/calculadora/cfo': typeof CalculadoraCfoRoute
   '/calculadora/coordenador': typeof CalculadoraCoordenadorRoute
   '/calculadora/estrategico': typeof CalculadoraEstrategicoRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/calculadora/assessoria'
     | '/calculadora/bpo'
+    | '/calculadora/capital'
     | '/calculadora/cfo'
     | '/calculadora/coordenador'
     | '/calculadora/estrategico'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/calculadora/assessoria'
     | '/calculadora/bpo'
+    | '/calculadora/capital'
     | '/calculadora/cfo'
     | '/calculadora/coordenador'
     | '/calculadora/estrategico'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/calculadora/assessoria'
     | '/calculadora/bpo'
+    | '/calculadora/capital'
     | '/calculadora/cfo'
     | '/calculadora/coordenador'
     | '/calculadora/estrategico'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   CalculadoraAssessoriaRoute: typeof CalculadoraAssessoriaRoute
   CalculadoraBpoRoute: typeof CalculadoraBpoRoute
+  CalculadoraCapitalRoute: typeof CalculadoraCapitalRoute
   CalculadoraCfoRoute: typeof CalculadoraCfoRoute
   CalculadoraCoordenadorRoute: typeof CalculadoraCoordenadorRoute
   CalculadoraEstrategicoRoute: typeof CalculadoraEstrategicoRoute
@@ -331,6 +344,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculadoraCfoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calculadora/capital': {
+      id: '/calculadora/capital'
+      path: '/calculadora/capital'
+      fullPath: '/calculadora/capital'
+      preLoaderRoute: typeof CalculadoraCapitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calculadora/bpo': {
       id: '/calculadora/bpo'
       path: '/calculadora/bpo'
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   CalculadoraAssessoriaRoute: CalculadoraAssessoriaRoute,
   CalculadoraBpoRoute: CalculadoraBpoRoute,
+  CalculadoraCapitalRoute: CalculadoraCapitalRoute,
   CalculadoraCfoRoute: CalculadoraCfoRoute,
   CalculadoraCoordenadorRoute: CalculadoraCoordenadorRoute,
   CalculadoraEstrategicoRoute: CalculadoraEstrategicoRoute,

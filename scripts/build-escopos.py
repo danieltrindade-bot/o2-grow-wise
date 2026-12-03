@@ -88,7 +88,11 @@ def main() -> None:
         sys.exit(__doc__)
     src_dir = Path(sys.argv[1]).expanduser()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    novos = {p.stem for p in (Path(__file__).resolve().parent / "escopos").glob("*.html")}
     for key, name in SOURCES.items():
+        if key in novos:
+            print(f"{key}.html  pulado (modelo novo, ver build-escopos-v2.py)")
+            continue
         html = to_presentation((src_dir / name).read_text(encoding="utf-8"))
         if key == "assessoria":
             html = as_assessoria(html)

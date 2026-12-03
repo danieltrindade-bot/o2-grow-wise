@@ -14,6 +14,8 @@ export const PROPOSAL_ROLES: Record<string, string> = {
   bpo: "Execução operacional: assume as rotinas do dia a dia com padrão e cadência, liberando a gestão.",
   assessoria:
     "Inteligência financeira: estrutura os relatórios e o orçamento que sustentam a decisão.",
+  capital:
+    "Crédito: organiza o caso, compara bancos e fundos e acompanha a operação até a liberação.",
   turnaround:
     "Recuperação: reestrutura passivos e resultado para devolver a empresa ao ponto de equilíbrio.",
 };

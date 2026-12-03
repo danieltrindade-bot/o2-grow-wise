@@ -10,6 +10,7 @@ export const SCOPE_HTML_KEYS = new Set([
   "estrategico",
   "tributario",
   "turnaround",
+  "capital",
 ]);
 
 const SITE_HEADER_OFFSET = 72;

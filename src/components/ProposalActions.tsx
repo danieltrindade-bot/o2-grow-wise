@@ -35,6 +35,8 @@ interface Props {
   description?: string;
   /** Projeto sem mensalidade: a condição de fechamento edita só o valor parcelado. */
   projectOnly?: boolean;
+  /** Serviço sem desconto: esconde a condição especial de fechamento. */
+  noClosing?: boolean;
 }
 
 /**
@@ -49,6 +51,7 @@ export function ProposalActions({
   renderer,
   description = "Documento em HTML com o design da O2, comparativo com a folha CLT e escopo — para enviar direto ao cliente.",
   projectOnly = false,
+  noClosing = false,
 }: Props) {
   const [clientName, setClientName] = useState("");
   const [logoDataUrl, setLogoDataUrl] = useState<string>();
@@ -61,7 +64,7 @@ export function ProposalActions({
   const [manualSetup, setManualSetup] = useState<number | null>(null);
   const [manualInstallments, setManualInstallments] = useState<number | null>(null);
 
-  const useClosing = overrideUse ?? Boolean(suggestedClosing);
+  const useClosing = !noClosing && (overrideUse ?? Boolean(suggestedClosing));
   const closingMonthly = manualMonthly ?? suggestedClosing?.monthly ?? 0;
   const closingSetup = manualSetup ?? suggestedClosing?.setupTotal ?? 0;
   const installments = manualInstallments ?? suggestedClosing?.installments ?? defaultInstallments;
@@ -145,6 +148,7 @@ export function ProposalActions({
         {logoName && <p className="text-xs text-primary">{logoName}</p>}
       </div>
 
+      {!noClosing && (
       <label className="flex items-center gap-2 text-sm cursor-pointer">
         <input
           type="checkbox"
@@ -154,6 +158,7 @@ export function ProposalActions({
         />
         Mostrar condição especial de fechamento
       </label>
+      )}
 
       {suggestedClosing && (
         <p className="text-xs text-primary -mt-2">

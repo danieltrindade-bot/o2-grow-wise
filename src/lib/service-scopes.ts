@@ -359,6 +359,42 @@ const TURNAROUND_PILLARS: ScopePillar[] = [
   },
 ];
 
+// O2 Capital: área de crédito. Versão cliente do playbook (sem meta, time ou SLAs internos).
+const CAPITAL_PILLARS: ScopePillar[] = [
+  {
+    title: "O caso organizado",
+    subtitle: "Minha empresa está pronta para pedir crédito?",
+    items: [
+      { label: "Checklist completo de documentos", detail: "Tudo pedido no início, com dono e prazo" },
+      { label: "Leitura de crédito pelos 6 C's", detail: "Caráter, capacidade, capital, colateral, condições e conglomerado" },
+      { label: "Endividamento mapeado por instituição", detail: "Quanto deve, para quem e a que custo" },
+      { label: "Caso documentado", detail: "A empresa apresentável a banco e fundo" },
+    ],
+  },
+  {
+    title: "O mercado consultado",
+    subtitle: "Qual é o crédito certo para mim?",
+    items: [
+      { label: "Mais de um banco ou fundo por operação", detail: "Vence a melhor proposta, não a primeira" },
+      { label: "Autoliquidez primeiro", detail: "A operação que se paga pela própria fonte" },
+      { label: "Duplicata, recebíveis e capital de giro", detail: "O caixa que a operação precisa" },
+      { label: "Frota e equipamentos", detail: "Investimento financiado na linha certa" },
+      { label: "Propostas comparadas", detail: "Taxa, prazo e garantia lado a lado" },
+    ],
+  },
+  {
+    title: "Acompanhamento até a liberação",
+    subtitle: "Quando o dinheiro cai na conta?",
+    items: [
+      { label: "Recomendação por escrito", detail: "As propostas recebidas e por que uma é a melhor" },
+      { label: "Prazos e documentos do seu lado", detail: "Até a formalização com o banco ou fundo" },
+      { label: "Relatório mensal de crédito", detail: "Bureaus, endividamento no Banco Central e mercado" },
+      { label: "Comitê mensal", detail: "Operações do mês e próximos passos" },
+      { label: "Suporte por WhatsApp e ligação", detail: "Para cada nova demanda de crédito" },
+    ],
+  },
+];
+
 export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   bpo: {
     what: "A rotina financeira executada todo dia, com dado confiável e no prazo, sem aumentar o seu quadro.",
@@ -650,6 +686,32 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       "Mudança na estrutura societária",
       "Maximização do valor de uma venda",
     ],
+  },
+  capital: {
+    what: "A área de crédito da O2: organiza a sua empresa para o crédito, leva cada operação a mais de um banco ou fundo e acompanha até o recurso cair na conta. Projeto de 4 meses.",
+    pillars: CAPITAL_PILLARS,
+    deliverables: pillarLabels(CAPITAL_PILLARS),
+    stages: pillarsToStages(CAPITAL_PILLARS),
+    team: [
+      { role: "Head de crédito", text: "Relacionamento com bancos e fundos. Conduz cada operação." },
+      { role: "Seu CFO O2", text: "Quando houver, traz a demanda e acompanha o caso." },
+      { role: "Bancos e fundos", text: "52 parceiros. A aprovação do crédito é deles." },
+    ],
+    notes: [
+      {
+        title: "A decisão do crédito",
+        text: "A O2 recomenda e defende a melhor opção para a empresa. A aprovação do crédito, os contratos e as garantias são do banco ou fundo.",
+      },
+    ],
+    notIncluded: ["Aprovação do crédito (decisão do banco ou fundo)", "Garantias e custos cobrados pela instituição"],
+    nextSteps: nextSteps(
+      "Documentos da empresa e a necessidade de crédito: valor, prazo esperado e garantias disponíveis.",
+      "O head de crédito entra em contato na primeira semana, entende a operação e envia o checklist de documentos.",
+    ),
+    cta: {
+      title: "Cada mês na taxa errada é dinheiro que não volta",
+      text: "Quanto antes a documentação chega, antes a sua operação vai para o mercado.",
+    },
   },
   turnaround: {
     what: "Captação de recursos, repactuação de passivos, gestão e controladoria, trabalhando juntas para devolver fôlego ao caixa e sustentabilidade ao negócio.",

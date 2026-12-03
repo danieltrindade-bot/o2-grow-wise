@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O2 Capital · O2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0a0a0a;--card:#111;--line:#222;--line2:#1a1a1a;--g:#00E85F;--gd:rgba(0,232,95,.10);--w:#f4f4f4;--m:#9a9a9a;--m2:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase}
+.bc{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;text-wrap:balance}
+.g{color:var(--g)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;position:relative}
+
+/* vidro (aproximação web do Liquid Glass): precisa de .glow na seção para ter o que desfocar */
+.gl{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(17,17,17,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 18px 50px rgba(0,0,0,.45)}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 38%);z-index:-1}
+.gl.gg{background:linear-gradient(145deg,rgba(0,232,95,.14),rgba(0,232,95,.03)),rgba(17,17,17,.55);border-color:rgba(0,232,95,.35)}
+.glow{position:relative;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px)}
+.glow::before{width:560px;height:560px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(0,232,95,.20),transparent 70%)}
+.glow::after{width:420px;height:420px;left:-160px;bottom:-140px;background:radial-gradient(circle,rgba(0,232,95,.11),transparent 70%)}
+@media (prefers-reduced-transparency:reduce){.gl{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+
+.top{border-bottom:1px solid var(--line2);background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.top .row{display:flex;align-items:center;gap:22px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo i{width:24px;height:24px;border:3px solid var(--g);border-radius:50%;display:inline-grid;place-items:center}
+.logo i::after{content:"";width:9px;height:9px;border:2.5px solid var(--g);border-radius:50%}
+.top .sep{width:1px;height:22px;background:var(--line)}
+.top .ttl{font-family:"Barlow Condensed";font-weight:700;font-size:21px;text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;gap:6px 26px;min-height:44px;align-items:center;border-top:1px solid var(--line2);font-size:11px}
+.nav a{color:var(--m2);text-decoration:none}.nav a b{color:var(--m);font-weight:500}
+.nav a:hover b{color:var(--g)}
+section{padding:72px 0;border-bottom:1px solid var(--line2)}
+.kick{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--g)}
+.kick .n{color:var(--m2)}.kick span.b{width:30px;height:1.5px;background:var(--g)}
+h1{font-size:70px;line-height:.92;font-weight:800;margin-top:22px}
+h2{font-size:60px;line-height:.92;font-weight:800;margin-top:14px}
+.lead{margin-top:22px;font-size:21px;color:var(--m);line-height:1.5;max-width:700px}
+.lead b{color:var(--w);font-weight:600}
+
+/* hero */
+.hgrid{display:grid;grid-template-columns:1fr 330px;gap:44px;align-items:end}
+.pill{display:inline-block;font-size:11px;background:var(--g);color:#0a0a0a;padding:7px 14px;border-radius:999px;font-weight:500}
+.pulse{border-radius:18px;padding:24px 26px}
+.pulse .lbl{font-size:11px;color:var(--g)}
+.pulse .it{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pulse .it:last-child{border-bottom:0;padding-bottom:0}
+.pulse .it b{font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:1;text-transform:uppercase}
+.pulse .it span{color:var(--m);font-size:14.5px;line-height:1.35}
+.signals{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.signals div{border-radius:14px;padding:18px 20px;font-size:15.5px;line-height:1.4;color:#e2e2e2}
+.signals div::before{content:"!";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gd);color:var(--g);font-weight:700;font-size:12px;margin-bottom:12px}
+.signals-t{margin-top:44px;font-size:11px;color:var(--m2)}
+
+/* before/after */
+.ba{margin-top:38px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba .r{display:grid;grid-template-columns:200px 1fr 46px 1fr;align-items:center;border-bottom:1px solid var(--line2)}
+.ba .r:last-child{border-bottom:0}
+.ba .r>div{padding:20px 24px;font-size:17px;line-height:1.4}
+.ba .h>div{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--m2);padding:14px 24px;background:#0e0e0e}
+.ba .h>div:last-child{color:var(--g)}
+.ba .k{color:var(--m);font-size:14px!important;font-family:"JetBrains Mono";letter-spacing:.18em;text-transform:uppercase}
+.ba .bef{color:#a5a5a5}
+.ba .arr{color:var(--g);font-size:22px;text-align:center;padding:0!important}
+.ba .aft{font-weight:600;background:linear-gradient(90deg,rgba(0,232,95,.07),transparent)}
+
+/* fronts */
+.fronts{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fr{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:30px 30px 26px;position:relative}
+.fr::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g);border-radius:18px 18px 0 0}
+.fr .n{font-size:12px;color:var(--g)}
+.fr h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.fr .q{margin-top:12px;font-size:17px;color:var(--w);font-weight:600;line-height:1.35}
+.fr .q::before{content:"Responde: ";color:var(--g);font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:6px;font-weight:500}
+.fr hr{border:0;height:1px;background:var(--line);margin:22px 0 18px}
+.fr ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.fr li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15.5px;font-weight:600;line-height:1.3}
+.fr li::before{content:"✓";color:var(--g);font-weight:700}
+.fr li span{display:block;font-weight:400;color:var(--m);font-size:14px;margin-top:3px}
+
+/* team */
+.team-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.team{margin-top:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.tm{border-radius:16px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+.tm .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--g);flex:0 0 auto}
+.tm b{display:block;font-size:17px}.tm span{display:block;color:var(--m);font-size:14px;margin-top:4px;line-height:1.35}
+
+/* fases */
+.days{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tl{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--m);margin-bottom:12px}
+.tl .d{width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px var(--gd)}
+.tl .l{flex:1;height:1px;background:linear-gradient(90deg,var(--g),var(--line))}
+.dc{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;height:calc(100% - 23px)}
+.dc .n{font-size:12px;color:var(--g)}
+.dc h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.dc .q{color:var(--m);font-style:italic;margin-top:8px;font-size:16px}
+.dc ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:11px;padding-top:16px;border-top:1px solid var(--line)}
+.dc li{display:flex;align-items:baseline;gap:14px;font-size:15.5px;color:#e2e2e2;line-height:1.35}
+.dc li::before{content:"";flex:0 0 10px;height:1.5px;background:var(--g);transform:translateY(-4px)}
+.dc .dl{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.dc ul+.dl{margin-top:22px}
+.dc .dl .k{font-size:10.5px;color:var(--g)}
+.dc .dl p{margin-top:8px;font-size:18px;font-weight:700;line-height:1.3}
+.dc .dl p span{color:var(--m);font-weight:500}
+.assure{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;overflow:hidden}
+.assure>div{padding:20px 26px;border-right:1px solid rgba(255,255,255,.08)}
+.assure>div:last-child{border-right:0;background:var(--gd)}
+.assure .k{font-size:10.5px;color:var(--m2)}
+.assure>div:last-child .k{color:var(--g)}
+.assure p{margin-top:8px;font-size:16.5px;font-weight:600;line-height:1.35}
+
+/* lista de documentos */
+.docs-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.docs{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.docs>div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e0e0e}
+.docs .n{font-size:11px;color:var(--g)}
+.docs b{display:block;margin-top:8px;font-size:15.5px;line-height:1.3}
+.docs span{display:block;margin-top:4px;color:var(--m);font-size:13.5px;line-height:1.35}
+
+/* próximos passos */
+.steps{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{border-radius:16px;padding:26px 28px;border-top:3px solid rgba(0,232,95,.6)}
+.st .k{font-size:11px;color:var(--g)}
+.st h3{font-family:"Barlow Condensed";font-size:30px;font-weight:700;text-transform:uppercase;margin-top:10px}
+.st p{margin-top:8px;color:var(--m);font-size:15.5px;line-height:1.45}
+.st em{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;color:var(--g)}
+.close{margin-top:26px;border-radius:20px;padding:42px 46px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.close h3{font-family:"Barlow Condensed";font-size:46px;font-weight:800;text-transform:uppercase;line-height:.95}
+.close p{margin-top:12px;color:var(--m);font-size:17px;max-width:560px;line-height:1.5}
+.close .note{font-size:14px;color:var(--m);text-align:right;max-width:230px;line-height:1.5;border-left:1px solid rgba(255,255,255,.1);padding-left:22px}
+footer{padding:30px 0 44px;color:var(--m2);font-size:12px}
+footer .bc{font-size:22px;color:var(--m);margin-bottom:8px}
+@media(max-width:900px){.wrap{padding:0 24px}h1{font-size:56px}h2{font-size:42px}.hgrid,.fronts,.days,.steps,.team,.assure{grid-template-columns:1fr}.signals,.docs{grid-template-columns:1fr 1fr}.ba .r{grid-template-columns:1fr}.ba .arr{display:none}.close{flex-direction:column;align-items:flex-start}.close .note{text-align:left;border-left:0;padding-left:0}.assure>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="row"><div class="logo"><i></i>O2</div><div class="sep"></div><div class="ttl">O2 <span class="g">Capital</span></div></div>
+  <nav class="nav mono"><a href="#muda">01 <b>O que muda</b></a><a href="#faz">02 <b>O que a O2 faz</b></a><a href="#como">03 <b>Do pedido à liberação</b></a><a href="#passos">04 <b>Próximos passos</b></a></nav>
+</div></header>
+
+<section class="glow"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <span class="pill mono">Escopo do serviço</span>
+      <h1 class="bc">Crédito certo,<br><span class="g">no banco certo</span></h1>
+      <p class="lead">Para o empresário que precisa de capital e <b>não quer aceitar a primeira taxa</b> que o gerente oferece. A O2 organiza a sua empresa para o crédito, leva a operação a mais de um banco ou fundo e acompanha até o dinheiro cair na conta.</p>
+    </div>
+    <aside class="pulse gl">
+      <div class="lbl mono">Como a O2 Capital trabalha</div>
+      <div class="it"><b>52</b><span>Bancos e fundos parceiros para comparar</span></div>
+      <div class="it"><b>7 a 15</b><span>Dias úteis para o retorno das instituições</span></div>
+      <div class="it"><b>4 meses</b><span>De projeto, com acompanhamento até a liberação</span></div>
+    </aside>
+  </div>
+  <div class="signals-t mono">Sinais de que é a hora</div>
+  <div class="signals">
+    <div class="gl">O banco oferece sempre a mesma linha, com a mesma taxa.</div>
+    <div class="gl">Precisa de capital de giro e não sabe qual crédito sai mais barato.</div>
+    <div class="gl">Antecipa recebível todo mês sem saber quanto isso custa.</div>
+    <div class="gl">Já pediu crédito, travou na documentação e desistiu.</div>
+  </div>
+</div></section>
+
+<section id="muda"><div class="wrap">
+  <div class="kick mono"><span class="n">01</span><span class="b"></span>O que muda</div>
+  <h2 class="bc">Da taxa do gerente<br><span class="g">para a melhor proposta</span></h2>
+  <div class="ba">
+    <div class="r h"><div></div><div>Hoje</div><div></div><div>Com a O2 Capital</div></div>
+    <div class="r"><div class="k">Crédito</div><div class="bef">Aceita a linha que o gerente oferece</div><div class="arr">→</div><div class="aft">A mesma operação comparada entre bancos e fundos</div></div>
+    <div class="r"><div class="k">Custo</div><div class="bef">Taxa e prazo decididos no escuro</div><div class="arr">→</div><div class="aft">Taxa, prazo e garantia de cada opção lado a lado</div></div>
+    <div class="r"><div class="k">Documentos</div><div class="bef">O pedido trava no meio porque falta papel</div><div class="arr">→</div><div class="aft">Pacote completo pedido no início, com dono e prazo</div></div>
+    <div class="r"><div class="k">Operação</div><div class="bef">Dívida cara para tapar buraco de caixa</div><div class="arr">→</div><div class="aft">Primeiro a operação que se paga pela própria fonte</div></div>
+    <div class="r"><div class="k">Depois</div><div class="bef">Ninguém acompanha depois que assina</div><div class="arr">→</div><div class="aft">Acompanhado até o recurso cair na conta</div></div>
+  </div>
+</div></section>
+
+<section id="faz" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">02</span><span class="b"></span>O que a O2 faz</div>
+  <h2 class="bc">Três frentes,<br><span class="g">do pedido à liberação</span></h2>
+  <div class="fronts">
+    <div class="fr"><div class="n mono">01</div><h3>O caso organizado</h3><div class="q">Minha empresa está pronta para pedir crédito?</div><hr>
+      <ul><li><div>Checklist completo de documentos<span>Tudo pedido no início, com dono e prazo</span></div></li><li><div>Leitura de crédito pelos 6 C's<span>Caráter, capacidade, capital, colateral, condições e conglomerado</span></div></li><li><div>Endividamento por instituição<span>Quanto deve, para quem e a que custo</span></div></li><li><div>Caso documentado<span>A empresa apresentável a banco e fundo</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">02</div><h3>O mercado consultado</h3><div class="q">Qual é o crédito certo para mim?</div><hr>
+      <ul><li><div>Mais de um banco ou fundo por operação<span>Vence a melhor proposta, não a primeira</span></div></li><li><div>Autoliquidez primeiro<span>A operação que se paga pela própria fonte</span></div></li><li><div>Duplicata, recebíveis e capital de giro<span>O caixa que a operação precisa</span></div></li><li><div>Frota e equipamentos<span>Investimento financiado na linha certa</span></div></li><li><div>Propostas comparadas<span>Taxa, prazo e garantia lado a lado</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">03</div><h3>Até a liberação</h3><div class="q">Quando o dinheiro cai na conta?</div><hr>
+      <ul><li><div>Recomendação por escrito<span>As propostas recebidas e por que uma é a melhor</span></div></li><li><div>Prazos e documentos do seu lado<span>Até a formalização com o banco ou fundo</span></div></li><li><div>Relatório mensal de crédito<span>Bureaus, endividamento no Banco Central e mercado</span></div></li><li><div>Comitê mensal<span>Operações do mês e próximos passos</span></div></li><li><div>Suporte por WhatsApp e ligação<span>Para cada nova demanda de crédito</span></div></li></ul></div>
+  </div>
+  <div class="team-t mono">Quem está no projeto</div>
+  <div class="team">
+    <div class="tm gl"><div class="av">HC</div><div><b>Head de crédito</b><span>Relacionamento com bancos e fundos. Conduz cada operação.</span></div></div>
+    <div class="tm gl"><div class="av">CFO</div><div><b>Seu CFO O2</b><span>Quando houver, traz a demanda e acompanha o caso.</span></div></div>
+    <div class="tm gl"><div class="av">52</div><div><b>Bancos e fundos</b><span>Parceiros que recebem a operação. A aprovação é deles.</span></div></div>
+  </div>
+</div></section>
+
+<section id="como" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">03</span><span class="b"></span>Como funciona</div>
+  <h2 class="bc">Do pedido<br><span class="g">ao dinheiro na conta</span></h2>
+  <p class="lead">O caminho é o mesmo para toda operação. Muda a profundidade conforme o valor e a complexidade, e <b>a maior parte do tempo depende da documentação chegar completa</b>.</p>
+  <div class="days">
+    <div><div class="tl mono"><span class="d"></span>Semana 1<span class="l"></span></div>
+      <div class="dc"><div class="n mono">01</div><h3>O caso montado</h3><div class="q">O que o banco vai olhar?</div>
+        <ul><li>Triagem em até 2 dias úteis</li><li>Checklist completo de documentos</li><li>Diagnóstico em até 3 dias úteis após a documentação</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>O caso da sua empresa <span>pronto para o banco.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>7 a 15 dias úteis<span class="l"></span></div>
+      <div class="dc"><div class="n mono">02</div><h3>O mercado consultado</h3><div class="q">Quem paga melhor?</div>
+        <ul><li>Envio a bancos e fundos em 1 dia útil</li><li>Retorno das instituições em 7 a 15 dias úteis</li><li>Propostas comparadas por taxa, prazo e garantia</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Propostas lado a lado <span>e a recomendação da O2.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Até a liberação<span class="l"></span></div>
+      <div class="dc"><div class="n mono">03</div><h3>O recurso liberado</h3><div class="q">Quando o dinheiro cai?</div>
+        <ul><li>Você escolhe a proposta</li><li>Contrato e garantias com o banco ou fundo</li><li>A O2 acompanha prazos e documentos do seu lado</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>O dinheiro na conta <span>e o caso fechado.</span></p></div></div></div>
+  </div>
+  <div class="assure gl">
+    <div><div class="k mono">A decisão do crédito</div><p>A aprovação é do banco ou fundo. A O2 recomenda e defende a melhor opção.</p></div>
+    <div><div class="k mono">Seu tempo</div><p>Você junta os documentos uma vez. A comparação e o acompanhamento são nossos.</p></div>
+    <div><div class="k mono">Tudo documentado</div><p>As propostas recebidas e o porquê da recomendação ficam registrados.</p></div>
+  </div>
+  <div class="docs-t mono">O que vamos pedir. É aqui que a maioria dos casos trava</div>
+  <div class="docs">
+    <div><div class="n mono">01</div><b>Demonstrações financeiras</b><span>DRE e Balanço dos 3 últimos exercícios</span></div>
+    <div><div class="n mono">02</div><b>Faturamento mensal</b><span>Últimos 36 meses</span></div>
+    <div><div class="n mono">03</div><b>Balancete</b><span>O mais recente</span></div>
+    <div><div class="n mono">04</div><b>Endividamento aberto</b><span>Detalhado por instituição financeira</span></div>
+    <div><div class="n mono">05</div><b>Curva ABC</b><span>E relação de fornecedores</span></div>
+    <div><div class="n mono">06</div><b>Contrato social</b><span>A última alteração contratual</span></div>
+    <div><div class="n mono">07</div><b>IR dos sócios</b><span>Com o recibo de entrega</span></div>
+    <div><div class="n mono">08</div><b>Extrato bancário</b><span>Últimos 3 meses</span></div>
+  </div>
+</div></section>
+
+<section id="passos" class="glow" style="border-bottom:0"><div class="wrap">
+  <div class="kick mono"><span class="n">04</span><span class="b"></span>Próximos passos</div>
+  <h2 class="bc">Da assinatura<br><span class="g">ao primeiro banco</span></h2>
+  <div class="steps">
+    <div class="st gl"><div class="k mono">Etapa 01 · Hoje</div><h3>Documentação</h3><p>Documentos da empresa e a necessidade de crédito: valor, prazo esperado e garantias.</p><em>5 minutos pelo WhatsApp</em></div>
+    <div class="st gl"><div class="k mono">Etapa 02 · Hoje</div><h3>Assinatura</h3><p>Contrato digital de 4 meses. É o que ativa o projeto.</p><em>Sem estruturação cobrada à parte</em></div>
+    <div class="st gl"><div class="k mono">Etapa 03 · Semana 1</div><h3>Kick-off</h3><p>O head de crédito entra em contato, entende a operação e envia o checklist.</p><em>Contato em até 48h</em></div>
+  </div>
+  <div class="close gl gg">
+    <div><h3>Cada mês na taxa errada<br><span class="g">é dinheiro que não volta</span></h3>
+      <p>Quanto antes a documentação chega, antes a sua operação vai para o mercado.</p></div>
+    <div class="note">A O2 acompanha cada operação até o recurso cair na conta.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="bc">Compreender pessoas, oxigenar negócios.</div>O2 Inc. · O2 Capital · Documento comercial · Confidencial</div></footer>
+<script>
+document.querySelectorAll('h1,h2,h3,p,.signals div').forEach(function(el){
+  var w=el.lastChild; if(!w||w.nodeType!==3) return;
+  var t=w.nodeValue.replace(/\s+$/,''); var i=t.lastIndexOf(' '); if(i<1) return;
+  var j=t.lastIndexOf(' ',i-1);
+  if(t.length-j-1<=15) w.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1);
+});
+</script>
+</body>
+</html>
