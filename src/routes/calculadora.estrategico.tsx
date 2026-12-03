@@ -113,10 +113,15 @@ function EstrategicoPage() {
   return (
     <div className="min-h-screen bg-background text-foreground px-4 py-8 pb-20 lg:pb-8">
       <div className="mx-auto max-w-5xl">
-        <Link to="/servicos" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
+        <Link
+          to="/servicos"
+          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2"
+        >
           <ArrowLeft className="mr-2 h-4 w-4" /> Voltar aos Serviços
         </Link>
-        <Breadcrumbs items={[{ label: "Serviços", to: "/servicos" }, { label: "Diagnóstico Estratégico" }]} />
+        <Breadcrumbs
+          items={[{ label: "Serviços", to: "/servicos" }, { label: "Diagnóstico Estratégico" }]}
+        />
 
         <ProductPresentation serviceKey="estrategico" title="Diagnóstico Estratégico" />
 
@@ -125,154 +130,184 @@ function EstrategicoPage() {
         {isLoading && <CalcLoadingSkeleton />}
         {error && <ErrorState error={error} retry={() => refetch()} />}
 
-        {data && (<>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-6">
-              <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
-                <h2 className="text-lg font-semibold">Parâmetros</h2>
-                <div className="space-y-2">
-                  <Label>Faturamento mensal</Label>
-                  <CurrencyInput value={monthlyRevenue} onValueChange={setMonthlyRevenue} />
-                </div>
-              </section>
+        {data && (
+          <>
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="space-y-6">
+                <section className="glass rounded-2xl p-6 space-y-4">
+                  <h2 className="text-lg font-semibold">Parâmetros</h2>
+                  <div className="space-y-2">
+                    <Label>Faturamento mensal</Label>
+                    <CurrencyInput value={monthlyRevenue} onValueChange={setMonthlyRevenue} />
+                  </div>
+                </section>
 
-              <section className="rounded-2xl border border-border bg-card p-6">
-                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
-              </section>
+                <section className="glass rounded-2xl p-6">
+                  <DiscountOptions
+                    options={DISCOUNTS}
+                    value={discountId}
+                    onChange={setDiscountId}
+                  />
+                </section>
+              </div>
+
+              <aside className="glass glass-green rounded-2xl p-6">
+                <p className="eyebrow text-[11px] text-primary">Investimento único</p>
+                {showPrices ? (
+                  <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
+                    <Row label="Preço base" value={formatBRL(baseP)} />
+                    {discount.percent > 0 && (
+                      <Row
+                        label={`Desconto (${discount.percent}%)`}
+                        value={`-${formatBRL(baseP - baseP * (1 - discount.percent / 100))}`}
+                      />
+                    )}
+                    {atPiso && discount.percent > 0 && (
+                      <Row label="Piso aplicado" value={formatBRL(floor)} />
+                    )}
+
+                    <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-5">
+                      <p className="text-xs uppercase tracking-wider text-primary">Valor total</p>
+                      <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
+                        {formatBRL(animatedFinal)}
+                      </p>
+                    </div>
+                    <LucroRealPanel items={[{ label: "Valor total", value: valorFinal }]} />
+
+                    <div className="mt-4 grid grid-cols-1 gap-3">
+                      <div className="rounded-xl border border-border bg-background p-4">
+                        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">
+                          Cartão de crédito
+                        </p>
+                        <p className="text-xl font-bold tabular-nums mt-1">
+                          12x de {formatBRL(parcelaCartao)}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          Total {formatBRL(valorFinal)}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border bg-background p-4">
+                        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">
+                          Boleto / Pix (1 + 3)
+                        </p>
+                        <p className="text-xl font-bold tabular-nums mt-1">
+                          4x de {formatBRL(parcelaBoleto)}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          Entrada + 3 parcelas · Total {formatBRL(valorFinal)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-5">
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                        Inclui
+                      </p>
+                      <ul className="space-y-1.5">
+                        {INCLUDES.map((i) => (
+                          <li key={i} className="flex items-start gap-2 text-sm">
+                            <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                            <span>{i}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Button
+                      onClick={() =>
+                        exportCalculatorPDF({
+                          service: "Diagnóstico Estratégico",
+                          clientName: state.companyName,
+                          monthlyRevenue,
+                          rows: [
+                            ["Faixa de faturamento", tier?.label ?? "—"],
+                            ["Preço base", formatBRL(baseP)],
+                            ...(discount.percent > 0
+                              ? [
+                                  [
+                                    "Desconto (" + discount.percent + "%)",
+                                    "-" + formatBRL(baseP - baseP * (1 - discount.percent / 100)),
+                                  ] as [string, string],
+                                ]
+                              : []),
+                            ...(atPiso && discount.percent > 0
+                              ? [["Piso aplicado", formatBRL(floor)] as [string, string]]
+                              : []),
+                            ["Cartão", "12x de " + formatBRL(parcelaCartao)],
+                            ["Boleto / Pix (1+3)", "4x de " + formatBRL(parcelaBoleto)],
+                          ],
+                          finalLabel: "Valor total",
+                          finalValue: formatBRL(valorFinal),
+                          scope: SERVICE_DETAILS.estrategico.deliverables,
+                          scopeIntro: SERVICE_DETAILS.estrategico.what,
+                        })
+                      }
+                      className="w-full mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
+                    >
+                      <Download className="mr-2 h-4 w-4" /> Exportar PDF
+                    </Button>
+                    <Button
+                      onClick={() => setShowDireto(!showDireto)}
+                      className="w-full mt-3 bg-card border border-border text-foreground hover:border-primary/60"
+                      variant="outline"
+                    >
+                      <FileText className="mr-2 h-4 w-4" /> Gerar Contrato
+                    </Button>
+                    <ProposalActions
+                      buildModel={buildProposalModel}
+                      suggestedClosing={suggestedClosing}
+                      suggestionLabel={discount.label}
+                      renderer={renderEstrategicoProposalHTML}
+                      projectOnly
+                      description="Documento em HTML com o design da O2, escopo do projeto e investimento em 12x no cartão ou 4x no boleto, para enviar direto ao cliente."
+                    />
+                  </div>
+                ) : (
+                  <div className="mt-4">
+                    <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
+                    <div className="mt-5">
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                        Inclui
+                      </p>
+                      <ul className="space-y-1.5">
+                        {INCLUDES.map((i) => (
+                          <li key={i} className="flex items-start gap-2 text-sm">
+                            <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                            <span>{i}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <Button
+                      onClick={() => setShowPrices(true)}
+                      className="w-full mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
+                    >
+                      Ver investimento
+                    </Button>
+                  </div>
+                )}
+              </aside>
             </div>
 
-            <aside className="rounded-2xl border-2 border-primary bg-card p-6"
-                   style={{ backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))" }}>
-              <p className="text-xs uppercase tracking-wider text-primary">Investimento único</p>
-              {showPrices ? (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
-                  <Row label="Preço base" value={formatBRL(baseP)} />
-                  {discount.percent > 0 && (
-                    <Row label={`Desconto (${discount.percent}%)`} value={`-${formatBRL(baseP - baseP * (1 - discount.percent / 100))}`} />
-                  )}
-                  {atPiso && discount.percent > 0 && (
-                    <Row label="Piso aplicado" value={formatBRL(floor)} />
-                  )}
-
-                  <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-5">
-                    <p className="text-xs uppercase tracking-wider text-primary">Valor total</p>
-                    <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
-                      {formatBRL(animatedFinal)}
-                    </p>
-                  </div>
-                  <LucroRealPanel items={[{ label: "Valor total", value: valorFinal }]} />
-
-                  <div className="mt-4 grid grid-cols-1 gap-3">
-                    <div className="rounded-xl border border-border bg-background p-4">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">Cartão de crédito</p>
-                      <p className="text-xl font-bold tabular-nums mt-1">
-                        12x de {formatBRL(parcelaCartao)}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">Total {formatBRL(valorFinal)}</p>
-                    </div>
-                    <div className="rounded-xl border border-border bg-background p-4">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">Boleto / Pix (1 + 3)</p>
-                      <p className="text-xl font-bold tabular-nums mt-1">
-                        4x de {formatBRL(parcelaBoleto)}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">Entrada + 3 parcelas · Total {formatBRL(valorFinal)}</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5">
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
-                    <ul className="space-y-1.5">
-                      {INCLUDES.map((i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm">
-                          <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                          <span>{i}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Button
-                    onClick={() =>
-                      exportCalculatorPDF({
-                        service: "Diagnóstico Estratégico",
-                        clientName: state.companyName,
-                        monthlyRevenue,
-                        rows: [
-                          ["Faixa de faturamento", tier?.label ?? "—"],
-                          ["Preço base", formatBRL(baseP)],
-                          ...(discount.percent > 0
-                            ? [["Desconto (" + discount.percent + "%)", "-" + formatBRL(baseP - baseP * (1 - discount.percent / 100))] as [string, string]]
-                            : []),
-                          ...(atPiso && discount.percent > 0
-                            ? [["Piso aplicado", formatBRL(floor)] as [string, string]]
-                            : []),
-                          ["Cartão", "12x de " + formatBRL(parcelaCartao)],
-                          ["Boleto / Pix (1+3)", "4x de " + formatBRL(parcelaBoleto)],
-                        ],
-                        finalLabel: "Valor total",
-                        finalValue: formatBRL(valorFinal),
-                        scope: SERVICE_DETAILS.estrategico.deliverables,
-                        scopeIntro: SERVICE_DETAILS.estrategico.what,
-                      })
-                    }
-                    className="w-full mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
-                  >
-                    <Download className="mr-2 h-4 w-4" /> Exportar PDF
-                  </Button>
-                  <Button
-                    onClick={() => setShowDireto(!showDireto)}
-                    className="w-full mt-3 bg-card border border-border text-foreground hover:border-primary/60"
-                    variant="outline"
-                  >
-                    <FileText className="mr-2 h-4 w-4" /> Gerar Contrato
-                  </Button>
-                  <ProposalActions
-                    buildModel={buildProposalModel}
-                    suggestedClosing={suggestedClosing}
-                    suggestionLabel={discount.label}
-                    renderer={renderEstrategicoProposalHTML}
-                    projectOnly
-                    description="Documento em HTML com o design da O2, escopo do projeto e investimento em 12x no cartão ou 4x no boleto, para enviar direto ao cliente."
-                  />
-                </div>
-              ) : (
-                <div className="mt-4">
-                  <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
-                  <div className="mt-5">
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
-                    <ul className="space-y-1.5">
-                      {INCLUDES.map((i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm">
-                          <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                          <span>{i}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <Button
-                    onClick={() => setShowPrices(true)}
-                    className="w-full mt-5 bg-primary text-primary-foreground hover:bg-primary/90"
-                  >
-                    Ver investimento
-                  </Button>
-                </div>
-              )}
-            </aside>
-          </div>
-
-          <DiretoContractGenerator
-            defaultServico="diagnostico"
-            clientName={state.companyName}
-            valorSetupReais={0}
-            valorMensalReais={Math.round(valorFinal)}
-            expanded={showDireto}
-            onExpandedChange={setShowDireto}
-          />
-        </>)}
+            <DiretoContractGenerator
+              defaultServico="diagnostico"
+              clientName={state.companyName}
+              valorSetupReais={0}
+              valorMensalReais={Math.round(valorFinal)}
+              expanded={showDireto}
+              onExpandedChange={setShowDireto}
+            />
+          </>
+        )}
       </div>
 
-      <MobilePriceSummary label="Valor total" value={formatBRL(valorFinal)} visible={showPrices} onReveal={() => setShowPrices(true)} />
+      <MobilePriceSummary
+        label="Valor total"
+        value={formatBRL(valorFinal)}
+        visible={showPrices}
+        onReveal={() => setShowPrices(true)}
+      />
     </div>
   );
 }

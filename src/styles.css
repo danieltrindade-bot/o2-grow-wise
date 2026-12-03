@@ -217,6 +217,15 @@
     bottom: -120px;
     background: radial-gradient(circle, rgb(0 232 95 / 0.12), transparent 70%);
   }
+  /* no celular as manchas ficam dentro da largura, sem rolagem lateral */
+  @media (max-width: 1023px) {
+    .glass-glow::before,
+    .glass-glow::after {
+      left: 0;
+      right: 0;
+      width: auto;
+    }
+  }
 
   @media (prefers-reduced-transparency: reduce) {
     .glass {

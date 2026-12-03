@@ -151,9 +151,9 @@ function CalculadoraBPOPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-6">
-                <section className="rounded-2xl border border-border bg-card p-7">
+                <section className="glass rounded-2xl p-7">
                   <h2 className="text-lg font-semibold mb-4">Dados do Cliente</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="md:col-span-2 space-y-2">
@@ -218,21 +218,18 @@ function CalculadoraBPOPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-border bg-card p-7">
-                  <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
+                <section className="glass rounded-2xl p-7">
+                  <DiscountOptions
+                    options={DISCOUNTS}
+                    value={discountId}
+                    onChange={setDiscountId}
+                  />
                 </section>
               </div>
 
               <aside className="lg:col-span-1">
-                <div
-                  className="lg:sticky lg:top-6 rounded-2xl border-2 border-primary bg-card p-7"
-                  style={{
-                    backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))",
-                  }}
-                >
-                  <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                    Proposta
-                  </p>
+                <div className="lg:sticky lg:top-6 glass glass-green rounded-2xl p-7">
+                  <p className="eyebrow text-[11px] text-primary">Proposta</p>
                   <h2 className="text-xl font-bold mt-1">{clientName || "Cliente"}</h2>
                   <dl className="mt-5 space-y-2 text-sm">
                     <Row label="Tier" value={tier.label} />
@@ -261,7 +258,10 @@ function CalculadoraBPOPage() {
                         </p>
                       </div>
                       <RoiPanel investmentMonthly={valorComDesconto} />
-                      <LucroRealPanel items={[{ label: "Valor mensal", value: valorComDesconto }]} suffix="/mês" />
+                      <LucroRealPanel
+                        items={[{ label: "Valor mensal", value: valorComDesconto }]}
+                        suffix="/mês"
+                      />
                       <Button
                         onClick={() =>
                           exportCalculatorPDF({

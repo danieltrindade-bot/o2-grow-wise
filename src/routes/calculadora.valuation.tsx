@@ -71,7 +71,10 @@ function ValuationPage() {
   return (
     <div className="min-h-screen bg-background text-foreground px-4 py-8 pb-20 lg:pb-8">
       <div className="mx-auto max-w-5xl">
-        <Link to="/servicos" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
+        <Link
+          to="/servicos"
+          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2"
+        >
           <ArrowLeft className="mr-2 h-4 w-4" /> Voltar aos Serviços
         </Link>
         <Breadcrumbs items={[{ label: "Serviços", to: "/servicos" }, { label: "Valuation" }]} />
@@ -82,9 +85,9 @@ function ValuationPage() {
 
         <LossSummaryPanel />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-6">
-            <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
+            <section className="glass rounded-2xl p-6 space-y-4">
               <h2 className="text-lg font-semibold">Parâmetros</h2>
               <div className="space-y-2">
                 <Label>Faturamento mensal</Label>
@@ -99,29 +102,34 @@ function ValuationPage() {
                   min={1}
                   max={10}
                   value={cnpjCount}
-                  onChange={(e) => setCnpjCount(Math.max(1, Math.min(10, Number(e.target.value) || 1)))}
+                  onChange={(e) =>
+                    setCnpjCount(Math.max(1, Math.min(10, Number(e.target.value) || 1)))
+                  }
                 />
                 <p className="text-xs text-muted-foreground">
-                  Até 2 CNPJs inclusos. +{formatBRL(VALUATION_CNPJ_ADDITIONAL)} por CNPJ a partir do 3º.
+                  Até 2 CNPJs inclusos. +{formatBRL(VALUATION_CNPJ_ADDITIONAL)} por CNPJ a partir do
+                  3º.
                 </p>
               </div>
             </section>
 
-            <section className="rounded-2xl border border-border bg-card p-6">
+            <section className="glass rounded-2xl p-6">
               <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
             </section>
           </div>
 
-          <aside className="rounded-2xl border-2 border-primary bg-card p-6"
-                 style={{ backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))" }}>
-            <p className="text-xs uppercase tracking-wider text-primary">Investimento único</p>
+          <aside className="glass glass-green rounded-2xl p-6">
+            <p className="eyebrow text-[11px] text-primary">Investimento único</p>
             {showPrices ? (
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <Row label="Faixa de faturamento" value={quote.tier.label} />
                 <Row label="Preço base" value={formatBRL(quote.tier.price)} />
                 <Row label="Ajuste CNPJs" value={cnpjLabel} />
                 {discount.percent > 0 && (
-                  <Row label={`Desconto (${discount.percent}%)`} value={`-${formatBRL(quote.discountValue)}`} />
+                  <Row
+                    label={`Desconto (${discount.percent}%)`}
+                    value={`-${formatBRL(quote.discountValue)}`}
+                  />
                 )}
                 {quote.atFloor && discount.percent > 0 && (
                   <Row label="Piso aplicado" value={formatBRL(VALUATION_FLOOR)} />
@@ -137,23 +145,33 @@ function ValuationPage() {
 
                 <div className="mt-4 grid grid-cols-1 gap-3">
                   <div className="rounded-xl border border-border bg-background p-4">
-                    <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">Cartão de crédito</p>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">
+                      Cartão de crédito
+                    </p>
                     <p className="text-xl font-bold tabular-nums mt-1">
                       12x de {formatBRL(parcelaCartao)}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Total {formatBRL(valorFinal)}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Total {formatBRL(valorFinal)}
+                    </p>
                   </div>
                   <div className="rounded-xl border border-border bg-background p-4">
-                    <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">Boleto / Pix (1 + 3)</p>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary">
+                      Boleto / Pix (1 + 3)
+                    </p>
                     <p className="text-xl font-bold tabular-nums mt-1">
                       4x de {formatBRL(parcelaBoleto)}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Entrada + 3 parcelas · Total {formatBRL(valorFinal)}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Entrada + 3 parcelas · Total {formatBRL(valorFinal)}
+                    </p>
                   </div>
                 </div>
 
                 <div className="mt-5">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                    Inclui
+                  </p>
                   <ul className="space-y-1.5">
                     {INCLUDES.map((i) => (
                       <li key={i} className="flex items-start gap-2 text-sm">
@@ -176,7 +194,12 @@ function ValuationPage() {
                         ["CNPJs", String(cnpjCount)],
                         ["Ajuste CNPJ", formatBRL(quote.cnpjAdjustment)],
                         ...(discount.percent > 0
-                          ? [["Desconto (" + discount.percent + "%)", "-" + formatBRL(quote.discountValue)] as [string, string]]
+                          ? [
+                              [
+                                "Desconto (" + discount.percent + "%)",
+                                "-" + formatBRL(quote.discountValue),
+                              ] as [string, string],
+                            ]
                           : []),
                         ...(quote.atFloor && discount.percent > 0
                           ? [["Piso aplicado", formatBRL(VALUATION_FLOOR)] as [string, string]]
@@ -209,7 +232,9 @@ function ValuationPage() {
               <div className="mt-4">
                 <Row label="Faixa de faturamento" value={quote.tier.label} />
                 <div className="mt-5">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                    Inclui
+                  </p>
                   <ul className="space-y-1.5">
                     {INCLUDES.map((i) => (
                       <li key={i} className="flex items-start gap-2 text-sm">
@@ -240,7 +265,12 @@ function ValuationPage() {
         />
       </div>
 
-      <MobilePriceSummary label="Valor total" value={formatBRL(valorFinal)} visible={showPrices} onReveal={() => setShowPrices(true)} />
+      <MobilePriceSummary
+        label="Valor total"
+        value={formatBRL(valorFinal)}
+        visible={showPrices}
+        onReveal={() => setShowPrices(true)}
+      />
     </div>
   );
 }

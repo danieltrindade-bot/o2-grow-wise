@@ -112,7 +112,9 @@ function CoordenadorPage() {
     : { classification: "padrao" as const, base: 0, surcharge: 0, total: 0 };
 
   const setupComDesconto =
-    setupRes.total > 0 ? Math.max(COORD_SETUP_MINIMUM, setupRes.total * (1 - discount.percent / 100)) : 0;
+    setupRes.total > 0
+      ? Math.max(COORD_SETUP_MINIMUM, setupRes.total * (1 - discount.percent / 100))
+      : 0;
   const parcela12x = setupComDesconto / 12;
   const mensalComDesconto = Math.max(COORD_MENSAL_MINIMUM, fase2 * (1 - discount.percent / 100));
 
@@ -165,9 +167,9 @@ function CoordenadorPage() {
 
         {data && (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
-                <section className="rounded-2xl border border-border bg-card p-7 space-y-4">
+                <section className="glass rounded-2xl p-7 space-y-4">
                   <h2 className="text-lg font-semibold">Parâmetros</h2>
                   <div className="space-y-2">
                     <Label>Faturamento mensal</Label>
@@ -245,20 +247,17 @@ function CoordenadorPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-border bg-card p-7">
-                  <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
+                <section className="glass rounded-2xl p-7">
+                  <DiscountOptions
+                    options={DISCOUNTS}
+                    value={discountId}
+                    onChange={setDiscountId}
+                  />
                 </section>
               </div>
 
-              <aside
-                className="rounded-2xl border-2 border-primary bg-card p-7"
-                style={{
-                  backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))",
-                }}
-              >
-                <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                  Investimento
-                </p>
+              <aside className="glass glass-green rounded-2xl p-7">
+                <p className="eyebrow text-[11px] text-primary">Investimento</p>
                 {showPrices ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                     <Row label="Perfil" value={perfilInfo.label} />
@@ -294,7 +293,13 @@ function CoordenadorPage() {
                     </div>
 
                     <RoiPanel investmentMonthly={mensalComDesconto + parcela12x} />
-                    <LucroRealPanel items={[{ label: "Mensalidade", value: mensalComDesconto }, { label: "Setup 12x", value: parcela12x }]} suffix="/mês" />
+                    <LucroRealPanel
+                      items={[
+                        { label: "Mensalidade", value: mensalComDesconto },
+                        { label: "Setup 12x", value: parcela12x },
+                      ]}
+                      suffix="/mês"
+                    />
 
                     <div className="mt-5">
                       <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground mb-2">

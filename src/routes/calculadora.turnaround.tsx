@@ -113,9 +113,9 @@ function TurnaroundPage() {
 
         {data && (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
-                <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
+                <section className="glass rounded-2xl p-6 space-y-4">
                   <h2 className="text-lg font-semibold">Parâmetros</h2>
                   <div className="space-y-2">
                     <Label>Faturamento mensal</Label>
@@ -137,18 +137,17 @@ function TurnaroundPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-border bg-card p-6">
-                  <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
+                <section className="glass rounded-2xl p-6">
+                  <DiscountOptions
+                    options={DISCOUNTS}
+                    value={discountId}
+                    onChange={setDiscountId}
+                  />
                 </section>
               </div>
 
-              <aside
-                className="rounded-2xl border-2 border-primary bg-card p-6"
-                style={{
-                  backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))",
-                }}
-              >
-                <p className="text-xs uppercase tracking-wider text-primary">Investimento mensal</p>
+              <aside className="glass glass-green rounded-2xl p-6">
+                <p className="eyebrow text-[11px] text-primary">Investimento mensal</p>
                 {showPrices ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                     <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
@@ -179,7 +178,10 @@ function TurnaroundPage() {
                     </div>
 
                     <RoiPanel investmentMonthly={valorFinal} />
-                    <LucroRealPanel items={[{ label: "Mensalidade", value: valorFinal }]} suffix="/mês" />
+                    <LucroRealPanel
+                      items={[{ label: "Mensalidade", value: valorFinal }]}
+                      suffix="/mês"
+                    />
 
                     <div className="mt-5">
                       <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">

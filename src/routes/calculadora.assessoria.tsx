@@ -5,7 +5,13 @@ import { useDiagnostic } from "@/context/DiagnosticContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { CurrencyInput } from "@/components/ui/currency-input";
 import { calcSetupPriceFromRules, formatBRL, type SegmentType } from "@/lib/pricing-shared";
@@ -118,7 +124,9 @@ function AssessoriaPage() {
   });
 
   const suggestedClosing: ClosingOffer | undefined =
-    discount.percent > 0 ? { monthly: valorFinal, setupTotal: setupComDesconto, installments: 12 } : undefined;
+    discount.percent > 0
+      ? { monthly: valorFinal, setupTotal: setupComDesconto, installments: 12 }
+      : undefined;
 
   return (
     <div className="min-h-screen bg-background text-foreground px-4 py-8 pb-20 lg:pb-8">
@@ -142,9 +150,9 @@ function AssessoriaPage() {
 
         {data && (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="space-y-6">
-                <section className="rounded-2xl border border-border bg-card p-6 space-y-4">
+                <section className="glass rounded-2xl p-6 space-y-4">
                   <h2 className="text-lg font-semibold">Parâmetros</h2>
                   <div className="space-y-2">
                     <Label>Faturamento mensal</Label>
@@ -189,18 +197,17 @@ function AssessoriaPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-border bg-card p-6">
-                  <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
+                <section className="glass rounded-2xl p-6">
+                  <DiscountOptions
+                    options={DISCOUNTS}
+                    value={discountId}
+                    onChange={setDiscountId}
+                  />
                 </section>
               </div>
 
-              <aside
-                className="rounded-2xl border-2 border-primary bg-card p-6"
-                style={{
-                  backgroundColor: "color-mix(in oklab, var(--color-primary) 6%, var(--card))",
-                }}
-              >
-                <p className="text-xs uppercase tracking-wider text-primary">Investimento mensal</p>
+              <aside className="glass glass-green rounded-2xl p-6">
+                <p className="eyebrow text-[11px] text-primary">Investimento mensal</p>
                 {showPrices ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                     <div className="mt-3 rounded-xl bg-primary/15 border border-primary p-5">
@@ -216,7 +223,9 @@ function AssessoriaPage() {
                       </p>
                     </div>
 
-                    <p className="mt-6 text-xs uppercase tracking-wider text-primary">Mensalidade</p>
+                    <p className="mt-6 text-xs uppercase tracking-wider text-primary">
+                      Mensalidade
+                    </p>
                     <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
                     <Row label="Preço base" value={formatBRL(baseP)} />
                     <Row
@@ -253,7 +262,11 @@ function AssessoriaPage() {
                         value={`-${formatBRL(setupResult.total - setupComDesconto)}`}
                       />
                     )}
-                    <Row label="Setup em 12x no cartão" value={`${formatBRL(setupParcela)}/mês`} bold />
+                    <Row
+                      label="Setup em 12x no cartão"
+                      value={`${formatBRL(setupParcela)}/mês`}
+                      bold
+                    />
 
                     <RoiPanel investmentMonthly={totalMensal} />
                     <LucroRealPanel
@@ -309,7 +322,8 @@ function AssessoriaPage() {
                           stages: [
                             {
                               title: "Setup — o que inclui",
-                              description: "Entregáveis da implantação, incluindo parametrização da Oxy e Agente Gênio.",
+                              description:
+                                "Entregáveis da implantação, incluindo parametrização da Oxy e Agente Gênio.",
                               items: BPO_SETUP_DELIVERABLES,
                             },
                             ...(SERVICE_DETAILS.assessoria.stages ?? []),
