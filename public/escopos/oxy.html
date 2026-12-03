@@ -1,371 +1,281 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="O2 Inc — Oxy + Gênio. Plataforma de dados financeiros + IA: escopo, estruturação e próximos passos.">
-<title>Oxy + Gênio — O2</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxy + Gênio · O2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  /* ===== Design System O2 · sempre dark ===== */
-  :root{
-    --bg:#0A0A0A; --card:#111111; --surface:#1A1A1A;
-    --line:#1E1E1E; --line-2:#2A2A2A;
-    --fg:#FFFFFF; --fg-2:rgba(255,255,255,.90); --muted:#A0A0A0; --muted-2:#6E6E6E; --muted-3:#4A4A4A;
-    --green:#00E85F; --green-dim:rgba(0,232,95,.08); --green-line:rgba(0,232,95,.30);
-    --warn:#EAB308; --warn-dim:rgba(234,179,8,.07); --warn-line:rgba(234,179,8,.30);
-    --r:12px; --r-card:16px; --r-lg:18px;
-    --head:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
-    --body:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-    --w:1180px;
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);
-    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;hyphens:none;}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+:root{--bg:#0a0a0a;--card:#111;--line:#222;--line2:#1a1a1a;--g:#00E85F;--gd:rgba(0,232,95,.10);--w:#f4f4f4;--m:#9a9a9a;--m2:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase}
+.bc{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;text-wrap:balance}
+.g{color:var(--g)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;position:relative}
 
-  h1,h2,h3,.disp{font-family:var(--head);text-transform:uppercase;line-height:.94;
-    letter-spacing:-.005em;font-weight:800;margin:0;text-wrap:balance;}
-  h1{font-size:clamp(42px,6vw,76px);}
-  h2{font-size:clamp(34px,4.4vw,56px);}
-  h3{font-size:clamp(21px,2.2vw,26px);}
-  p{margin:0;text-wrap:pretty;}
-  .g{color:var(--green);}
-  .lead{color:var(--muted);font-size:17px;max-width:60ch;margin-top:16px;}
+/* vidro (aproximação web do Liquid Glass): precisa de .glow na seção para ter o que desfocar */
+.gl{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(17,17,17,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 18px 50px rgba(0,0,0,.45)}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 38%);z-index:-1}
+.gl.gg{background:linear-gradient(145deg,rgba(0,232,95,.14),rgba(0,232,95,.03)),rgba(17,17,17,.55);border-color:rgba(0,232,95,.35)}
+.glow{position:relative;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px)}
+.glow::before{width:560px;height:560px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(0,232,95,.20),transparent 70%)}
+.glow::after{width:420px;height:420px;left:-160px;bottom:-140px;background:radial-gradient(circle,rgba(0,232,95,.11),transparent 70%)}
+@media (prefers-reduced-transparency:reduce){.gl{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 
-  .wrap{max-width:var(--w);margin:0 auto;padding-inline:24px;}
-  section{padding-block:84px;border-top:1px solid var(--line);scroll-margin-top:118px;}
-  main > section:first-of-type{border-top:none;padding-top:64px;}
-  @media (max-width:760px){section{padding-block:58px;}}
+.top{border-bottom:1px solid var(--line2);background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.top .row{display:flex;align-items:center;gap:22px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo i{width:24px;height:24px;border:3px solid var(--g);border-radius:50%;display:inline-grid;place-items:center}
+.logo i::after{content:"";width:9px;height:9px;border:2.5px solid var(--g);border-radius:50%}
+.top .sep{width:1px;height:22px;background:var(--line)}
+.top .ttl{font-family:"Barlow Condensed";font-weight:700;font-size:21px;text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;gap:6px 26px;min-height:44px;align-items:center;border-top:1px solid var(--line2);font-size:11px}
+.nav a{color:var(--m2);text-decoration:none}.nav a b{color:var(--m);font-weight:500}
+.nav a:hover b{color:var(--g)}
+section{padding:72px 0;border-bottom:1px solid var(--line2)}
+.kick{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--g)}
+.kick .n{color:var(--m2)}.kick span.b{width:30px;height:1.5px;background:var(--g)}
+h1{font-size:70px;line-height:.92;font-weight:800;margin-top:22px}
+h2{font-size:60px;line-height:.92;font-weight:800;margin-top:14px}
+.lead{margin-top:22px;font-size:21px;color:var(--m);line-height:1.5;max-width:700px}
+.lead b{color:var(--w);font-weight:600}
 
-  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:16px;font-weight:500;}
-  .eyebrow .idx{color:var(--muted-3);}
-  .eyebrow .bar{flex:none;width:20px;height:1px;background:var(--green);opacity:.6;}
+/* hero */
+.hgrid{display:grid;grid-template-columns:1fr 330px;gap:44px;align-items:end}
+.pill{display:inline-block;font-size:11px;background:var(--g);color:#0a0a0a;padding:7px 14px;border-radius:999px;font-weight:500}
+.pulse{border-radius:18px;padding:24px 26px}
+.pulse .lbl{font-size:11px;color:var(--g)}
+.pulse .it{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pulse .it:last-child{border-bottom:0;padding-bottom:0}
+.pulse .it b{font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:1;text-transform:uppercase}
+.pulse .it span{color:var(--m);font-size:14.5px;line-height:1.35}
+.signals{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.signals div{border-radius:14px;padding:18px 20px;font-size:15.5px;line-height:1.4;color:#e2e2e2}
+.signals div::before{content:"!";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gd);color:var(--g);font-weight:700;font-size:12px;margin-bottom:12px}
+.signals-t{margin-top:44px;font-size:11px;color:var(--m2)}
 
-  /* ---- topbar ---- */
-  .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
-    background:rgba(10,10,10,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-  .topbar .inner{max-width:var(--w);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .logo{display:flex;align-items:center;gap:10px;}
-  .logo .mark{width:26px;height:26px;border-radius:50%;border:3px solid var(--green);position:relative;flex:none;}
-  .logo .mark::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2.5px solid var(--green);}
-  .logo .wm{font-family:var(--head);font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;}
-  .logo small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted-2);align-self:flex-end;padding-bottom:4px;}
-  .prod{font-family:var(--head);font-size:22px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;color:var(--fg);
-    border-left:1px solid var(--line-2);padding-left:16px;margin-left:6px;line-height:1;}
-  .prod span{color:var(--green);}
-  .hero{margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--line);}
-  .hero .tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-    color:#052A12;background:var(--green);padding:7px 14px;border-radius:999px;}
-  .hero h1{margin-top:18px;font-size:clamp(34px,4.4vw,56px);}
-  @media (max-width:560px){.prod{display:none;}}
-  .spacer{flex:1 1 auto;}
-  .modeswitch{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;}
-  .modeswitch button{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-    background:none;border:0;color:var(--muted);padding:8px 15px;border-radius:999px;cursor:pointer;transition:color .15s;}
-  .modeswitch button:hover{color:var(--fg);}
-  .modeswitch button[aria-pressed="true"]{background:var(--green);color:#052A12;font-weight:500;}
-  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px;}
+/* before/after */
+.ba{margin-top:38px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba .r{display:grid;grid-template-columns:200px 1fr 46px 1fr;align-items:center;border-bottom:1px solid var(--line2)}
+.ba .r:last-child{border-bottom:0}
+.ba .r>div{padding:20px 24px;font-size:17px;line-height:1.4}
+.ba .h>div{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--m2);padding:14px 24px;background:#0e0e0e}
+.ba .h>div:last-child{color:var(--g)}
+.ba .k{color:var(--m);font-size:14px!important;font-family:"JetBrains Mono";letter-spacing:.18em;text-transform:uppercase}
+.ba .bef{color:#a5a5a5}
+.ba .arr{color:var(--g);font-size:22px;text-align:center;padding:0!important}
+.ba .aft{font-weight:600;background:linear-gradient(90deg,rgba(0,232,95,.07),transparent)}
 
-  .secnav{border-bottom:1px solid var(--line);background:rgba(10,10,10,.92);backdrop-filter:blur(14px);
-    position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:45;}
-  .secnav .inner{max-width:var(--w);margin:0 auto;padding:0 24px;display:flex;overflow-x:auto;scrollbar-width:none;}
-  .secnav .inner::-webkit-scrollbar{display:none;}
-  .secnav a{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--muted-2);text-decoration:none;padding:13px 16px;white-space:nowrap;
-    border-bottom:1px solid transparent;transition:color .15s,border-color .15s;}
-  .secnav a:hover{color:var(--fg);border-bottom-color:var(--green);}
-  .secnav a .n{color:var(--muted-3);margin-right:8px;}
+/* fronts */
+.fronts{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fr{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:30px 30px 26px;position:relative}
+.fr::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g);border-radius:18px 18px 0 0}
+.fr .n{font-size:12px;color:var(--g)}
+.fr h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.fr .q{margin-top:12px;font-size:17px;color:var(--w);font-weight:600;line-height:1.35}
+.fr .q::before{content:"Responde: ";color:var(--g);font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:6px;font-weight:500}
+.fr hr{border:0;height:1px;background:var(--line);margin:22px 0 18px}
+.fr ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.fr li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15.5px;font-weight:600;line-height:1.3}
+.fr li::before{content:"✓";color:var(--g);font-weight:700}
+.fr li span{display:block;font-weight:400;color:var(--m);font-size:14px;margin-top:3px}
 
-  /* ---- escopo ---- */
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
-  @media (max-width:1000px){.pillars{grid-template-columns:1fr;}}
-  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:30px 26px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
-    transition:border-color .18s;}
-  .pillar:hover{border-color:var(--green-line);}
-  .pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
-  .pillar .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);}
-  .pillar h3{margin-top:12px;}
-  .pillar .promise{color:var(--fg-2);font-size:15.5px;margin-top:12px;padding-bottom:22px;
-    border-bottom:1px solid var(--line);}
-  .items{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;}
-  .items li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start;}
-  .items .tick{color:var(--green);font-size:13px;line-height:1.5;}
-  .items .t{font-size:15.5px;font-weight:600;line-height:1.35;}
-  .items .s{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.4;}
+/* team */
+.team-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.team{margin-top:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.tm{border-radius:16px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+.tm .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--g);flex:0 0 auto}
+.tm b{display:block;font-size:17px}.tm span{display:block;color:var(--m);font-size:14px;margin-top:4px;line-height:1.35}
 
-  /* ---- fases ---- */
-  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
-  @media (max-width:1000px){.phases{grid-template-columns:1fr;}}
-  .phase{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:30px 26px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
-    transition:border-color .18s;}
-  .phase:hover{border-color:var(--green-line);}
-  .phase::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
-  .phase .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;}
-  .phase h3{margin-top:12px;padding-bottom:22px;border-bottom:1px solid var(--line);}
-  .phase ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
-  .phase li{color:var(--fg-2);font-size:15.5px;line-height:1.4;display:grid;
-    grid-template-columns:16px 1fr;gap:12px;align-items:start;}
-  .phase li::before{content:"";width:9px;height:1px;background:var(--green);margin-top:11px;}
-  .phase .out{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);
-    font-size:15.5px;color:var(--fg);line-height:1.4;font-weight:600;}
-  .phase ul + .out{margin-top:24px;}
-  .phase .out span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--green);margin-bottom:8px;font-weight:400;}
+/* fases */
+.days{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tl{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--m);margin-bottom:12px}
+.tl .d{width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px var(--gd)}
+.tl .l{flex:1;height:1px;background:linear-gradient(90deg,var(--g),var(--line))}
+.dc{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;height:calc(100% - 23px)}
+.dc .n{font-size:12px;color:var(--g)}
+.dc h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.dc .q{color:var(--m);font-style:italic;margin-top:8px;font-size:16px}
+.dc ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:11px;padding-top:16px;border-top:1px solid var(--line)}
+.dc li{display:flex;align-items:baseline;gap:14px;font-size:15.5px;color:#e2e2e2;line-height:1.35}
+.dc li::before{content:"";flex:0 0 10px;height:1.5px;background:var(--g);transform:translateY(-4px)}
+.dc .dl{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.dc ul+.dl{margin-top:22px}
+.dc .dl .k{font-size:10.5px;color:var(--g)}
+.dc .dl p{margin-top:8px;font-size:18px;font-weight:700;line-height:1.3}
+.dc .dl p span{color:var(--m);font-weight:500}
+.assure{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;overflow:hidden}
+.assure>div{padding:20px 26px;border-right:1px solid rgba(255,255,255,.08)}
+.assure>div:last-child{border-right:0;background:var(--gd)}
+.assure .k{font-size:10.5px;color:var(--m2)}
+.assure>div:last-child .k{color:var(--g)}
+.assure p{margin-top:8px;font-size:16.5px;font-weight:600;line-height:1.35}
 
-  .callout{margin-top:26px;border:1px solid var(--green-line);background:var(--green-dim);
-    border-radius:var(--r-card);padding:22px 26px;font-size:15px;color:var(--fg-2);line-height:1.55;max-width:88ch;}
-  .callout b{color:var(--green);font-weight:600;}
-  .callout.warnbox{border-color:var(--warn-line);background:var(--warn-dim);}
-  .callout.warnbox b{color:var(--warn);}
-  .callout.neutral{border-color:var(--line-2);background:var(--card);}
-  .callout.neutral b{color:var(--fg);}
-  .callout .tagline{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--green);margin-bottom:10px;}
-  .callout.warnbox .tagline{color:var(--warn);}
-  .callout.neutral .tagline{color:var(--muted-2);}
-  .callout ul{margin:8px 0 0;padding-left:18px;}
-  .callout li{margin-top:4px;}
+/* lista de documentos */
+.docs-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.docs{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.docs>div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e0e0e}
+.docs .n{font-size:11px;color:var(--g)}
+.docs b{display:block;margin-top:8px;font-size:15.5px;line-height:1.3}
+.docs span{display:block;margin-top:4px;color:var(--m);font-size:13.5px;line-height:1.35}
 
-  /* ---- tabela preço (closer) ---- */
-  .tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;}
-  .tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);
-    text-align:left;padding:10px 10px;border-bottom:1px solid var(--warn-line);font-weight:400;}
-  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--fg-2);vertical-align:top;}
-  .tbl td:first-child b{color:var(--fg);}
-  .tbl td small{display:block;color:var(--muted);font-size:12.5px;}
-  .tblwrap{overflow-x:auto;}
-
-  /* ---- passos ---- */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;}
-  @media (max-width:800px){.steps{grid-template-columns:1fr;}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px;
-    position:relative;overflow:hidden;}
-  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);opacity:.5;}
-  .step .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;}
-  .step h3{margin-top:12px;}
-  .step p{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.45;}
-
-  .closing{margin-top:40px;border:1px solid var(--green-line);border-radius:var(--r-lg);
-    background:linear-gradient(150deg,rgba(0,232,95,.11),var(--card) 62%);padding:40px 34px;
-    display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
-  .closing .txt{flex:1 1 400px;min-width:0;}
-  .closing .txt p{color:var(--muted);font-size:15px;margin-top:12px;max-width:50ch;}
-  .closing .sig{flex:none;font-size:13.5px;color:var(--muted-2);line-height:1.8;
-    border-left:1px solid var(--green-line);padding-left:26px;}
-  .closing .sig b{display:block;color:var(--fg);font-weight:600;font-size:15px;}
-  @media (max-width:760px){.closing{padding:30px 24px;}.closing .sig{border-left:none;padding-left:0;
-    border-top:1px solid var(--green-line);padding-top:18px;}}
-
-  footer{border-top:1px solid var(--line);padding-block:38px 52px;}
-  footer .tag{font-family:var(--head);font-size:26px;text-transform:uppercase;letter-spacing:.01em;
-    color:var(--muted);margin-bottom:12px;}
-  footer .fine{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-3);}
-
-  body:not(.closer) .only-closer{display:none!important;}
-  body.closer .only-client{display:none!important;}
-  .demo{margin-top:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;text-decoration:none;color:inherit;
-    border:1px solid var(--green-line);background:linear-gradient(150deg,rgba(0,232,95,.11),var(--card) 62%);
-    border-radius:var(--r-lg);padding:26px 28px;transition:border-color .18s,transform .18s;}
-  .demo:hover{border-color:var(--green);}
-  .demo .play{flex:none;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;}
-  .demo .play::after{content:"";border-left:17px solid #052A12;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px;}
-  .demo .txt{flex:1 1 280px;min-width:0;}
-  .demo .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);}
-  .demo h3{margin-top:8px;}
-  .demo p{color:var(--muted);font-size:14.5px;margin-top:6px;}
-  .demo .go{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);
-    border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;}
+/* próximos passos */
+.steps{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{border-radius:16px;padding:26px 28px;border-top:3px solid rgba(0,232,95,.6)}
+.st .k{font-size:11px;color:var(--g)}
+.st h3{font-family:"Barlow Condensed";font-size:30px;font-weight:700;text-transform:uppercase;margin-top:10px}
+.st p{margin-top:8px;color:var(--m);font-size:15.5px;line-height:1.45}
+.st em{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;color:var(--g)}
+.close{margin-top:26px;border-radius:20px;padding:42px 46px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.close h3{font-family:"Barlow Condensed";font-size:46px;font-weight:800;text-transform:uppercase;line-height:.95}
+.close p{margin-top:12px;color:var(--m);font-size:17px;max-width:560px;line-height:1.5}
+.close .note{font-size:14px;color:var(--m);text-align:right;max-width:230px;line-height:1.5;border-left:1px solid rgba(255,255,255,.1);padding-left:22px}
+footer{padding:30px 0 44px;color:var(--m2);font-size:12px}
+footer .bc{font-size:22px;color:var(--m);margin-bottom:8px}
+@media(max-width:900px){.wrap{padding:0 24px}h1{font-size:56px}h2{font-size:42px}.hgrid,.fronts,.days,.steps,.team,.assure{grid-template-columns:1fr}.signals,.docs{grid-template-columns:1fr 1fr}.ba .r{grid-template-columns:1fr}.ba .arr{display:none}.close{flex-direction:column;align-items:flex-start}.close .note{text-align:left;border-left:0;padding-left:0}.assure>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}}
 </style>
 </head>
 <body>
+<style>
+.oxy-video{margin-top:20px;border-radius:16px;padding:20px 26px;display:flex;align-items:center;gap:22px;text-decoration:none;color:var(--w);transition:transform .2s}
+.oxy-video:hover{transform:translateY(-2px)}
+.oxy-video .pl{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.oxy-video .pl::after{content:"";border-left:16px solid #0a0a0a;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.oxy-video .k{font-size:10.5px;color:var(--g)}
+.oxy-video b{display:block;margin-top:6px;font-family:"Barlow Condensed";font-size:28px;font-weight:700;text-transform:uppercase;line-height:1}
+.oxy-video span.t{display:block;margin-top:4px;color:var(--m);font-size:15px}
+.oxy-video .go{margin-left:auto;font-size:11px;color:var(--g);white-space:nowrap}
+.oxy-ex{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.oxy-ex>div{border-radius:16px;padding:22px 26px}
+.oxy-ex .k{font-size:10.5px;color:var(--g)}
+.oxy-ex p{margin-top:10px;font-size:19px;font-weight:600;line-height:1.35}
+.oxy-video>span:nth-child(2){flex:1 1 180px}
+@media(max-width:900px){h1.oxy-h1{font-size:46px}.oxy-close{padding:32px 26px}.oxy-close h3{font-size:38px}.oxy-ex{grid-template-columns:1fr}.oxy-video{flex-wrap:wrap;gap:16px 22px}.oxy-video .go{margin-left:74px}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="row"><div class="logo"><i></i>O2</div><div class="sep"></div><div class="ttl"><span class="g">Oxy</span> + Gênio</div></div>
+  <nav class="nav mono"><a href="#muda">01 <b>O que muda</b></a><a href="#faz">02 <b>O que a O2 faz</b></a><a href="#dias">03 <b>Primeiros 60 dias</b></a><a href="#passos">04 <b>Próximos passos</b></a></nav>
+</div></header>
 
-<header class="topbar">
-  <div class="inner">
-    <div class="logo">
-      <span class="mark"></span>
-      <span class="wm">O2</span>
-      <small>INC.</small>
+<section class="glow"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <span class="pill mono">Escopo do serviço</span>
+      <h1 class="bc oxy-h1">Pergunte ao seu financeiro.<br><span class="g">Ele responde na&nbsp;hora.</span></h1>
+      <p class="lead">Para o empresário que tem sistema, mas <b>não enxerga o financeiro sem pedir uma planilha</b>. Os dados do seu ERP num painel só, e um agente de IA que avisa quando algo sai do normal. <b>Não substitui o seu ERP: conecta nele.</b></p>
     </div>
-    <div class="prod"><span>Oxy</span> + Gênio</div>
-    <div class="spacer"></div>
-    
+    <aside class="pulse gl">
+      <div class="lbl mono">Como a Oxy trabalha</div>
+      <div class="it"><b>1 painel</b><span>Os dados do seu ERP num lugar só, sem planilha paralela</span></div>
+      <div class="it"><b>Na hora</b><span>Você pergunta, o Gênio responde com o seu dado</span></div>
+      <div class="it"><b>60 dias</b><span>Da estruturação dos dados ao painel ligado</span></div>
+    </aside>
   </div>
-</header>
-
-<nav class="secnav" aria-label="Seções">
-  <div class="inner">
-    <a href="#escopo"><span class="n">01</span>O que faz</a>
-    <a href="#estruturacao"><span class="n">02</span>Estruturação</a>
-    <a href="#passos"><span class="n">03</span>Próximos passos</a>
+  <a class="oxy-video gl gg" href="https://www.youtube.com/watch?v=o57UfTQiH5Q" target="_blank" rel="noopener noreferrer">
+    <span class="pl"></span>
+    <span><span class="k mono">Demonstração</span><b>Veja a Oxy funcionando</b><span class="t">Um tour pela plataforma, do dado conectado ao painel.</span></span>
+    <span class="go mono">Assistir no YouTube ↗</span>
+  </a>
+  <div class="signals-t mono">Sinais de que é a hora</div>
+  <div class="signals">
+    <div class="gl">Tem ERP, mas o número sai de uma planilha paralela.</div>
+    <div class="gl">Para saber como está o mês, espera o fechamento.</div>
+    <div class="gl">Gestão e diretoria olham números diferentes.</div>
+    <div class="gl">Descobre o desvio de custo quando já virou problema.</div>
   </div>
-</nav>
+</div></section>
 
-<main>
-  <!-- 01 · ESCOPO -->
-  <section id="escopo">
-    <div class="wrap">
-      <div class="hero">
-        <span class="tag">Escopo do serviço</span>
-        <h1><span class="g">Oxy + Gênio</span> · Dados + IA</h1>
-      </div>
-      <div class="eyebrow"><span class="idx">01</span><span class="bar"></span>Escopo</div>
-      <h2>O que a O2 faz<br><span class="g">e o que você passa a ter</span></h2>
-      <p class="lead">Seus dados financeiros organizados em uma plataforma, com um agente de IA que automatiza tarefas e avisa quando algo sai do normal.</p>
+<section id="muda"><div class="wrap">
+  <div class="kick mono"><span class="n">01</span><span class="b"></span>O que muda</div>
+  <h2 class="bc">Da planilha paralela<br><span class="g">para a resposta na&nbsp;hora</span></h2>
+  <div class="ba">
+    <div class="r h"><div></div><div>Hoje</div><div></div><div>Com a Oxy + Gênio</div></div>
+    <div class="r"><div class="k">Dados</div><div class="bef">Espalhados entre ERP, banco e planilha</div><div class="arr">→</div><div class="aft">Os dados do seu ERP conectados num painel só</div></div>
+    <div class="r"><div class="k">Pergunta</div><div class="bef">Pede um relatório e espera alguém montar</div><div class="arr">→</div><div class="aft">Pergunta ao Gênio e recebe a resposta na hora</div></div>
+    <div class="r"><div class="k">Desvio</div><div class="bef">Aparece no fechamento, quando já custou</div><div class="arr">→</div><div class="aft">Alerta assim que algo sai do normal</div></div>
+    <div class="r"><div class="k">Leitura</div><div class="bef">Só depois que o mês fecha</div><div class="arr">→</div><div class="aft">Visibilidade contínua, sem esperar o fechamento</div></div>
+    <div class="r"><div class="k">Diretoria</div><div class="bef">Cada um olha um número diferente</div><div class="arr">→</div><div class="aft">Gestão e diretoria olhando o mesmo número</div></div>
+  </div>
+</div></section>
 
-      <div class="pillars">
-        <article class="pillar">
-          <span class="n">01</span>
-          <h3>Plataforma Oxy</h3>
-          <p class="promise">A saúde financeira da empresa em um só lugar.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Dados do seu ERP conectados</span><span class="s">Sem planilha paralela</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Dashboards customizados</span><span class="s">Os números que importam para o seu negócio</span></span></li>
-          </ul>
-        </article>
+<section id="faz" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">02</span><span class="b"></span>O que a O2 faz</div>
+  <h2 class="bc">Um painel, um agente<br><span class="g">e o seu time&nbsp;usando</span></h2>
+  <div class="fronts">
+    <div class="fr"><div class="n mono">01</div><h3>Plataforma Oxy</h3><div class="q">Como está a empresa agora?</div><hr>
+      <ul><li><div>Dados do seu ERP conectados<span>Sem planilha paralela, sem trocar de sistema</span></div></li><li><div>Painel com os seus números<span>Caixa, despesas e clientes num lugar só</span></div></li><li><div>Acessos para quem decide<span>Gestão e diretoria olhando o mesmo número</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">02</div><h3>Gênio, o agente de IA</h3><div class="q">O que eu preciso saber hoje?</div><hr>
+      <ul><li><div>Perguntas em linguagem de dono<span>A resposta vem do dado do seu ERP</span></div></li><li><div>Alertas de anomalia<span>O desvio aparece antes de virar problema</span></div></li><li><div>Tarefas recorrentes com o agente<span>O que era repetitivo passa a rodar sozinho</span></div></li><li><div>Visibilidade contínua<span>A leitura do financeiro sem esperar o fechamento</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">03</div><h3>Usada, não só instalada</h3><div class="q">Meu time vai usar de verdade?</div><hr>
+      <ul><li><div>Estruturação dos dados<span>A origem organizada antes do painel</span></div></li><li><div>Treinamento da equipe<span>Seu time operando a plataforma</span></div></li><li><div>Validação com você<span>O painel só liga depois de conferido</span></div></li></ul></div>
+  </div>
+  <div class="team-t mono">Exemplos do que você pergunta e do que o Gênio avisa</div>
+  <div class="oxy-ex">
+    <div class="gl"><div class="k mono">Exemplo de pergunta</div><p>"Qual o meu cliente mais rentável no trimestre?"</p></div>
+    <div class="gl"><div class="k mono">Exemplo de alerta</div><p>"A despesa com frete subiu 28% em outubro."</p></div>
+    <div class="gl"><div class="k mono">Exemplo de pergunta</div><p>"Quanto entra de caixa nas próximas 4 semanas?"</p></div>
+  </div>
+  <div class="team-t mono">Quem está no projeto</div>
+  <div class="team">
+    <div class="tm gl"><div class="av">O2</div><div><b>Time de estruturação da O2</b><span>Organiza a origem dos dados, conecta o ERP e liga a plataforma.</span></div></div>
+    <div class="tm gl"><div class="av">IA</div><div><b>Gênio</b><span>O agente que responde e avisa quando algo sai do normal.</span></div></div>
+    <div class="tm gl"><div class="av">VC</div><div><b>Seu time</b><span>Treinado para operar a plataforma no dia a dia.</span></div></div>
+  </div>
+</div></section>
 
-        <article class="pillar">
-          <span class="n">02</span>
-          <h3>Gênio · Agente de IA</h3>
-          <p class="promise">O que era repetitivo passa a rodar sozinho.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Automações com IA</span><span class="s">Tarefas recorrentes feitas pelo agente</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Alertas inteligentes de anomalias</span><span class="s">O desvio aparece antes de virar problema</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Visibilidade contínua</span><span class="s">A leitura do financeiro sem esperar o fechamento</span></span></li>
-          </ul>
-        </article>
+<section id="dias" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">03</span><span class="b"></span>Estruturação financeira</div>
+  <h2 class="bc">60 dias para<br><span class="g">sair do&nbsp;escuro</span></h2>
+  <p class="lead">Sem dado confiável, nenhum painel ajuda. Antes de ligar a plataforma, a O2 organiza a origem: <b>plano de contas, processos e os dados do seu sistema</b>.</p>
+  <div class="days">
+    <div><div class="tl mono"><span class="d"></span>Dias 1 a 20<span class="l"></span></div>
+      <div class="dc"><div class="n mono">01</div><h3>A verdade dos números</h3><div class="q">O meu sistema diz a verdade?</div>
+        <ul><li>Estudo prévio da empresa e do ERP</li><li>Kick-off com o seu time</li><li>Plano de contas diagnosticado</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Onde o dado está certo <span>e onde precisa de correção.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Dias 21 a 40<span class="l"></span></div>
+      <div class="dc"><div class="n mono">02</div><h3>A origem organizada</h3><div class="q">De onde vem cada número?</div>
+        <ul><li>Faturamento e recebimento mapeados</li><li>Compras, pagamento e conciliação</li><li>Custeio</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Correções apontadas <span>processo por processo.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Dias 41 a 60<span class="l"></span></div>
+      <div class="dc"><div class="n mono">03</div><h3>Painel e agente ligados</h3><div class="q">Quando eu começo a perguntar?</div>
+        <ul><li>Seus dados conectados à Oxy e conferidos</li><li>Validação apresentada a você</li><li>Equipe treinada e acessos para quem decide</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Oxy + Gênio operando <span>em dados em que você confia.</span></p></div></div></div>
+  </div>
+  <div class="assure gl">
+    <div><div class="k mono">Seu sistema</div><p>Não substitui o seu ERP. A Oxy conecta no que você já usa.</p></div>
+    <div><div class="k mono">Seu time</div><p>Treinado na plataforma. O trabalho pesado da estruturação é nosso.</p></div>
+    <div><div class="k mono">Fica com você</div><p>Tudo o que entregarmos nos 60 dias é seu, mesmo que não siga com a O2.</p></div>
+  </div>
+</div></section>
 
-        <article class="pillar">
-          <span class="n">03</span>
-          <h3>Implantação e treinamento</h3>
-          <p class="promise">A ferramenta usada, não só instalada.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Implantação completa</span><span class="s">Da estruturação dos dados ao go-live</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Treinamento da equipe</span><span class="s">Seu time operando a plataforma</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Acessos para quem decide</span><span class="s">Gestão e diretoria olhando o mesmo número</span></span></li>
-          </ul>
-        </article>
-      </div>
+<section id="passos" class="glow" style="border-bottom:0"><div class="wrap">
+  <div class="kick mono"><span class="n">04</span><span class="b"></span>Próximos passos</div>
+  <h2 class="bc">Da assinatura<br><span class="g">à primeira&nbsp;pergunta</span></h2>
+  <div class="steps">
+    <div class="st gl"><div class="k mono">Etapa 01 · Hoje</div><h3>Documentação</h3><p>Documentos da empresa, a relação de CNPJs e o ERP que você usa hoje.</p><em>5 minutos pelo WhatsApp</em></div>
+    <div class="st gl"><div class="k mono">Etapa 02 · Hoje</div><h3>Assinatura</h3><p>Contrato assinado e pagamento inicial confirmado. É o que ativa o projeto.</p><em>Sem multa de fidelidade</em></div>
+    <div class="st gl"><div class="k mono">Etapa 03 · Semana 1</div><h3>Kick-off</h3><p>O time da O2 entra em contato, pede os acessos ao ERP e apresenta o cronograma.</p><em>Contato em até 48h</em></div>
+  </div>
+  <div class="close gl gg oxy-close">
+    <div><h3>Dado espalhado em&nbsp;planilha<br><span class="g">não vira&nbsp;decisão</span></h3>
+      <p>Quanto antes os acessos forem liberados, antes o seu financeiro aparece inteiro, em um só lugar.</p></div>
+    <div class="note">A mensalidade da Oxy só começa 30 dias após a assinatura.</div>
+  </div>
+</div></section>
 
-      <a class="demo" href="https://www.youtube.com/watch?v=o57UfTQiH5Q" target="_blank" rel="noopener">
-        <span class="play" aria-hidden="true"></span>
-        <span class="txt">
-          <span class="k">Demonstração</span>
-          <h3>Veja a Oxy funcionando</h3>
-          <p>Um tour pela plataforma, do dado conectado ao painel.</p>
-        </span>
-        <span class="go">Assistir no YouTube ↗</span>
-      </a>
-
-      
-    </div>
-  </section>
-
-  <!-- 02 · ESTRUTURAÇÃO -->
-  <section id="estruturacao">
-    <div class="wrap">
-      <div class="eyebrow"><span class="idx">02</span><span class="bar"></span>Estruturação financeira</div>
-      <h2>Sem dado confiável,<br><span class="g">nenhum painel ajuda</span></h2>
-      <p class="lead">Antes de ligar a plataforma, a O2 organiza a origem: plano de contas, processos e os dados do seu sistema.</p>
-
-      <div class="phases">
-        <div class="phase">
-          <span class="n">01</span>
-          <h3>Preparação</h3>
-          <ul>
-            <li><span>Estudo prévio da empresa e do ERP</span></li>
-            <li><span>Kick-off com o seu time</span></li>
-            <li><span>Pré-análise do plano de contas</span></li>
-          </ul>
-          <div class="out"><span>Entregável</span>Plano de contas diagnosticado.</div>
-        </div>
-        <div class="phase">
-          <span class="n">02</span>
-          <h3>Mapeamento</h3>
-          <ul>
-            <li><span>Faturamento e recebimento</span></li>
-            <li><span>Compras, pagamento e conciliação</span></li>
-            <li><span>Custeio</span></li>
-          </ul>
-          <div class="out"><span>Entregável</span>Correções apontadas por processo.</div>
-        </div>
-        <div class="phase">
-          <span class="n">03</span>
-          <h3>Integração e go-live</h3>
-          <ul>
-            <li><span>Ambiente e plano de contas configurados</span></li>
-            <li><span>Seus dados conectados à Oxy</span></li>
-            <li><span>Dados importados e conferidos</span></li>
-            <li><span>Validação apresentada a você</span></li>
-            <li><span>Treinamento da equipe</span></li>
-            <li><span>Acessos liberados</span></li>
-          </ul>
-          <div class="out"><span>Entregáveis</span>Integração testada e validada. Oxy + Gênio operando no seu time.</div>
-        </div>
-      </div>
-
-      <div class="callout">
-        <span class="tagline">Condição</span>
-        A estruturação financeira é <b>diluída em 12 parcelas e já está incluída no valor mensal</b>. Você não paga implantação à parte.
-      </div>
-
-      
-    </div>
-  </section>
-
-  <!-- 03 · PRÓXIMOS PASSOS -->
-  <section id="passos">
-    <div class="wrap">
-      <div class="eyebrow"><span class="idx">03</span><span class="bar"></span>Próximos passos</div>
-      <h2>O caminho<br><span class="g">até o kick-off</span></h2>
-
-      <div class="steps">
-        <div class="step">
-          <div class="n">Etapa 01</div>
-          <h3>Documentação</h3>
-          <p>Documentos da empresa, a relação de CNPJs e o ERP que você usa hoje.</p>
-        </div>
-        <div class="step">
-          <div class="n">Etapa 02</div>
-          <h3>Assinatura</h3>
-          <p>Contrato assinado e pagamento inicial confirmado. É o que ativa o projeto.</p>
-        </div>
-        <div class="step">
-          <div class="n">Etapa 03</div>
-          <h3>Kick-off</h3>
-          <p>O time da O2 entra em contato na primeira semana, solicita os acessos ao ERP e apresenta o cronograma.</p>
-        </div>
-      </div>
-
-      <div class="closing">
-        <div class="txt">
-          <h3>Dado espalhado em planilha<br><span class="g">não vira decisão</span></h3>
-          <p>Quanto antes os acessos estiverem liberados, antes o seu financeiro aparece inteiro, em um só lugar.</p>
-        </div>
-        
-      </div>
-
-      
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <div class="tag">Compreender pessoas, oxigenar negócios.</div>
-      <div class="fine">O2 Inc. · Oxy + Gênio · Documento comercial · Confidencial</div>
-    </div>
-  </footer>
-</main>
-
-
+<footer><div class="wrap"><div class="bc">Compreender pessoas, oxigenar negócios.</div>O2 Inc. · Oxy + Gênio · Documento comercial · Confidencial</div></footer>
+<script>
+document.querySelectorAll('h1,h2,h3,p,.signals div').forEach(function(el){
+  var w=el.lastChild; if(!w||w.nodeType!==3) return;
+  var t=w.nodeValue.replace(/\s+$/,''); var i=t.lastIndexOf(' '); if(i<1) return;
+  var j=t.lastIndexOf(' ',i-1);
+  if(t.length-j-1<=15) w.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1);
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,164 @@
+<!-- title: Diagnóstico e Organização Tributária · O2 -->
+<style>
+.trib-mod-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.trib-mod{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trib-mod .r{display:grid;grid-template-columns:1fr 220px 220px;align-items:stretch;border-bottom:1px solid var(--line2)}
+.trib-mod .r:last-child{border-bottom:0}
+.trib-mod .r>div{padding:16px 24px;font-size:16px;line-height:1.4;display:flex;flex-direction:column;justify-content:center}
+.trib-mod .h>div{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--m2);padding:14px 24px;background:#0e0e0e;line-height:1.5}
+.trib-mod .h>div:nth-child(2){color:var(--g)}
+.trib-mod .c{text-align:center;align-items:center;font-weight:600}
+.trib-mod .c.full{background:linear-gradient(90deg,rgba(0,232,95,.08),rgba(0,232,95,.03))}
+.trib-mod .yes{color:var(--g)}
+.trib-mod .no{color:var(--m2);font-weight:500;font-size:14px!important}
+.trib-mod .k b{display:block;font-weight:600}
+.trib-mod .k span{display:block;color:var(--m);font-size:14px;margin-top:2px}
+.trib-tl{margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.trib-tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--g),rgba(0,232,95,.25))}
+.trib-tl>div{position:relative;padding-right:22px}
+.trib-tl .dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--g);display:grid;place-items:center;position:relative}
+.trib-tl .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--g)}
+.trib-tl>div:last-child .dot{background:var(--g);box-shadow:0 0 0 6px var(--gd)}
+.trib-tl>div:last-child .dot::after{background:#0a0a0a}
+.trib-tl .y{margin-top:18px;font-family:"Barlow Condensed";font-weight:800;font-size:44px;line-height:.95;text-transform:uppercase}
+.trib-tl .t{margin-top:8px;font-size:11px;color:var(--g)}
+.trib-tl p{margin-top:10px;color:var(--m);font-size:15.5px;line-height:1.45;max-width:240px}
+.trib-h1{font-size:58px}
+.trib-legal{margin-top:24px;font-size:10.5px;color:var(--m2)}
+@media(max-width:900px){
+.trib-h1{font-size:46px}
+.trib-mod .r{grid-template-columns:1fr 88px 88px}
+.trib-mod .r>div{padding:14px 12px;font-size:15px}
+.trib-mod .h>div{padding:12px 6px;font-size:9px;letter-spacing:.06em}
+.trib-mod .h>div:first-child{padding-left:12px}
+.trib-mod .no{font-size:12.5px!important}
+.trib-tl{grid-template-columns:1fr;gap:26px}
+.trib-tl::before{left:15px;right:auto;top:16px;bottom:60px;width:2px;height:auto;background:linear-gradient(180deg,var(--g),rgba(0,232,95,.25))}
+.trib-tl>div{padding:0 0 0 52px}
+.trib-tl .dot{position:absolute;left:0;top:0}
+.trib-tl .y{margin-top:0}
+.trib-tl p{max-width:none}
+}
+</style>
+<header class="top"><div class="wrap">
+  <div class="row"><div class="logo"><i></i>O2</div><div class="sep"></div><div class="ttl">Diagnóstico <span class="g">Tributário</span></div></div>
+  <nav class="nav mono"><a href="#muda">01 <b>O que muda</b></a><a href="#faz">02 <b>O que a O2 faz</b></a><a href="#reforma">03 <b>A linha do tempo</b></a><a href="#passos">04 <b>Próximos passos</b></a></nav>
+</div></header>
+
+<section class="glow"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <span class="pill mono">Escopo do serviço</span>
+      <h1 class="bc trib-h1">Quanto a Reforma vai levar<br><span class="g">da sua margem?</span></h1>
+      <p class="lead">Para o empresário que ainda não sabe <b>o que muda no preço e no caixa</b>. A gente simula o impacto de CBS/IBS e do split payment no seu preço e no seu caixa, antes da virada, e <b>deixa cadastro, contratos e preços prontos</b>.</p>
+    </div>
+    <aside class="pulse gl">
+      <div class="lbl mono">O que você passa a saber</div>
+      <div class="it"><b>Margem</b><span>Impacto simulado por produto e por serviço</span></div>
+      <div class="it"><b>Caixa</b><span>O efeito do split payment antes de acontecer</span></div>
+      <div class="it"><b>2 formas</b><span>Completa ou só o diagnóstico</span></div>
+    </aside>
+  </div>
+  <div class="signals-t mono">Sinais de que é a hora</div>
+  <div class="signals">
+    <div class="gl">Não sei se o meu preço aguenta a Reforma.</div>
+    <div class="gl">O contador fala de CBS e IBS e eu não sei o que muda para mim.</div>
+    <div class="gl">Tenho contrato longo sem nenhuma saída para imposto novo.</div>
+    <div class="gl">Ouvi que o imposto vai sair na hora do pagamento e não sei o efeito no caixa.</div>
+  </div>
+</div></section>
+
+<section id="muda"><div class="wrap">
+  <div class="kick mono"><span class="n">01</span><span class="b"></span>O que muda</div>
+  <h2 class="bc">Do susto na virada<br><span class="g">para o plano&nbsp;pronto</span></h2>
+  <div class="ba">
+    <div class="r h"><div></div><div>Hoje</div><div></div><div>Com a O2</div></div>
+    <div class="r"><div class="k">Margem</div><div class="bef">Descobre o impacto quando a nota já saiu</div><div class="arr">→</div><div class="aft">Impacto simulado por produto e por serviço</div></div>
+    <div class="r"><div class="k">Caixa</div><div class="bef">O split payment pega o caixa de surpresa</div><div class="arr">→</div><div class="aft">O efeito no fluxo calculado antes de acontecer</div></div>
+    <div class="r"><div class="k">Preço</div><div class="bef">Mesmo preço, margem menor sem perceber</div><div class="arr">→</div><div class="aft">Preço ajustado para preservar a margem</div></div>
+    <div class="r"><div class="k">Contratos</div><div class="bef">Contrato longo sem saída para imposto novo</div><div class="arr">→</div><div class="aft">Cláusulas de reequilíbrio mapeadas</div></div>
+    <div class="r"><div class="k">Equipe</div><div class="bef">Time fiscal aprendendo na hora da virada</div><div class="arr">→</div><div class="aft">Equipe fiscal e financeira preparada antes</div></div>
+  </div>
+</div></section>
+
+<section id="faz" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">02</span><span class="b"></span>O que a O2 faz</div>
+  <h2 class="bc">Três frentes,<br><span class="g">do impacto à virada</span></h2>
+  <div class="fronts">
+    <div class="fr"><div class="n mono">01</div><h3>O impacto na margem</h3><div class="q">Quanto a Reforma muda o meu resultado?</div><hr>
+      <ul><li><div>Cenário atual × CBS/IBS<span>O imposto de hoje contra o do novo modelo</span></div></li><li><div>Simulação nas margens<span>Por produto e por serviço</span></div></li><li><div>Split payment no caixa<span>O efeito no fluxo antes de acontecer</span></div></li><li><div>Regime tributário ideal<span>O enquadramento certo para o novo modelo</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">02</div><h3>A empresa pronta</h3><div class="q">O que eu preciso ajustar antes da virada?</div><hr>
+      <ul><li><div>Cadastro fiscal corrigido<span>Códigos dos produtos e serviços (NCM e NBS) revisados no ERP</span></div></li><li><div>Contratos revisados<span>Cláusulas de reequilíbrio mapeadas</span></div></li><li><div>Precificação adequada<span>Preço que preserva a margem no novo modelo</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">03</div><h3>Transição e equipe</h3><div class="q">Como eu chego na virada sem susto?</div><hr>
+      <ul><li><div>Plano de transição<span>O caminho de 2026 a 2027</span></div></li><li><div>Workshop de capacitação<span>Equipe fiscal e financeira preparada</span></div></li><li><div>Relatório final<span>Recomendações e plano de ação</span></div></li></ul></div>
+  </div>
+  <div class="trib-mod-t mono">Duas formas de contratar · o que entra em cada uma</div>
+  <div class="trib-mod">
+    <div class="r h"><div>O que entra</div><div class="c">Completa</div><div class="c">Só diagnóstico</div></div>
+    <div class="r"><div class="k"><b>Impacto nas margens</b><span>Cenário atual × CBS/IBS, por produto e serviço</span></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Efeito do split payment no caixa</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Regime tributário ideal</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Relatório com recomendações</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Cadastro fiscal corrigido no ERP</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Contratos revisados</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Preços ajustados</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Plano de transição 2026 a 2027</b></div><div class="c full yes">✓</div><div class="c no">Não inclui</div></div>
+    <div class="r"><div class="k"><b>Workshop com a equipe</b></div><div class="c full yes">✓</div><div class="c no">Não inclui</div></div>
+  </div>
+  <div class="team-t mono">Quem está no projeto</div>
+  <div class="team">
+    <div class="tm gl"><div class="av">ET</div><div><b>Especialista tributário O2</b><span>Conduz o projeto, a simulação e o plano de transição.</span></div></div>
+    <div class="tm gl"><div class="av">AF</div><div><b>Analista fiscal</b><span>Revisa cadastro, contratos e os dados fiscais.</span></div></div>
+    <div class="tm gl"><div class="av">CS</div><div><b>Sucesso do cliente</b><span>Acompanha o cronograma e seus feedbacks.</span></div></div>
+  </div>
+</div></section>
+
+<section id="reforma" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">03</span><span class="b"></span>A linha do tempo da Reforma</div>
+  <h2 class="bc">A virada já começou<br><span class="g">e tem data marcada</span></h2>
+  <p class="lead">A Reforma troca tributos, muda o cálculo do preço e antecipa o recolhimento com o split payment. <b>Quem se organiza antes protege a margem.</b> Quem espera descobre o impacto no caixa.</p>
+  <div class="trib-tl">
+    <div><div class="dot"></div><div class="y">2026</div><div class="t mono">Ano de teste</div><p>O novo modelo começa em teste. A hora de simular e ajustar.</p></div>
+    <div><div class="dot"></div><div class="y">2027</div><div class="t mono">CBS</div><p>A CBS passa a valer. Preço e contrato precisam estar prontos.</p></div>
+    <div><div class="dot"></div><div class="y">2029 a 2032</div><div class="t mono">Transição do IBS</div><p>O IBS entra aos poucos, ano a ano.</p></div>
+    <div><div class="dot"></div><div class="y">2033</div><div class="t mono">Modelo completo</div><p>O novo sistema passa a valer por inteiro.</p></div>
+  </div>
+  <div class="trib-mod-t mono" style="margin-top:56px">Onde a O2 entra: o projeto em 3 etapas</div>
+  <div class="days" style="margin-top:20px">
+    <div><div class="tl mono"><span class="d"></span>Etapa 1 · Impacto<span class="l"></span></div>
+      <div class="dc"><div class="n mono">01</div><h3>O tamanho do impacto</h3><div class="q">Quanto eu perco ou ganho?</div>
+        <ul><li>Dados fiscais e regime atual</li><li>Cenário atual × CBS/IBS</li><li>Margem por produto e efeito no caixa</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>O impacto em reais, <span>por produto e no caixa.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Etapa 2 · Adequação<span class="l"></span></div>
+      <div class="dc"><div class="n mono">02</div><h3>A empresa ajustada</h3><div class="q">O que eu mudo antes da virada?</div>
+        <ul><li>Cadastro fiscal corrigido no ERP</li><li>Contratos com reequilíbrio mapeado</li><li>Preço que preserva a margem</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Cadastro, contratos e preços <span>prontos para o novo modelo.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Etapa 3 · Transição<span class="l"></span></div>
+      <div class="dc"><div class="n mono">03</div><h3>O caminho até a virada</h3><div class="q">Como eu chego lá?</div>
+        <ul><li>Plano de transição 2026 a 2027</li><li>Workshop com a equipe fiscal e financeira</li><li>Relatório final com recomendações</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Plano de transição <span>e equipe preparada.</span></p></div></div></div>
+  </div>
+  <div class="assure gl">
+    <div><div class="k mono">Seu sistema</div><p>O cadastro é corrigido no ERP que você já usa.</p></div>
+    <div><div class="k mono">Só diagnóstico</div><p>Etapa 1 e relatório de recomendações. As adequações ficam com o seu time.</p></div>
+    <div><div class="k mono">Antes da virada</div><p>Preço e contrato ajustados enquanto ainda dá tempo.</p></div>
+  </div>
+  <div class="trib-legal mono">Base legal: EC 132/2023 e LC 214/2025</div>
+</div></section>
+
+<section id="passos" class="glow" style="border-bottom:0"><div class="wrap">
+  <div class="kick mono"><span class="n">04</span><span class="b"></span>Próximos passos</div>
+  <h2 class="bc">Da assinatura<br><span class="g">à simulação</span></h2>
+  <div class="steps">
+    <div class="st gl"><div class="k mono">Etapa 01 · Hoje</div><h3>Documentação</h3><p>Documentos da empresa, a relação de CNPJs, o regime tributário atual e o ERP utilizado.</p><em>5 minutos pelo WhatsApp</em></div>
+    <div class="st gl"><div class="k mono">Etapa 02 · Hoje</div><h3>Assinatura</h3><p>Contrato digital na modalidade escolhida e pagamento inicial confirmado. É o que ativa o projeto.</p><em>Completa ou só diagnóstico</em></div>
+    <div class="st gl"><div class="k mono">Etapa 03 · Semana 1</div><h3>Kick-off</h3><p>O especialista da O2 entra em contato, pede os dados fiscais e apresenta o cronograma.</p><em>Contato em até 48h</em></div>
+  </div>
+  <div class="close gl gg">
+    <div><h3>A Reforma não espera<br><span class="g">a empresa se organizar</span></h3>
+      <p>Quanto antes o diagnóstico começar, mais tempo você tem para ajustar preço e contrato antes da virada.</p></div>
+    <div class="note">Cada mês de espera é um mês a menos para ajustar preço e contrato.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="bc">Compreender pessoas, oxigenar negócios.</div>O2 Inc. · Diagnóstico e Organização Tributária · Documento comercial · Confidencial</div></footer>

@@ -1,6 +1,6 @@
 """Gera os escopos no modelo novo (auditoria de nov/2026) em public/escopos.
 
-Uso: python3 scripts/build-escopos-v2.py
+Uso: python3 scripts/build-escopos-v2.py [chave ...]   (sem chave, gera todos)
 
 Cada arquivo em scripts/escopos/<key>.html é só o <body>, com a primeira linha
 "<!-- title: ... -->". O CSS é único (scripts/escopos/base.css), com o vidro e
@@ -9,6 +9,7 @@ build-escopos.py e não são tocados aqui.
 """
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +53,10 @@ def build(path: Path, css: str) -> str:
 
 def main() -> None:
     css = (SRC / "base.css").read_text(encoding="utf-8")
+    keys = set(sys.argv[1:])
     for path in sorted(SRC.glob("*.html")):
+        if keys and path.stem not in keys:
+            continue
         html = build(path, css)
         (OUT / path.name).write_text(html, encoding="utf-8")
         print(f"{path.name}  {len(html) // 1024} KB")

@@ -1,357 +1,316 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="O2 Inc — Diagnóstico e Organização Tributária. Adequação à Reforma Tributária.">
-<title>Diagnóstico e Organização Tributária — O2</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico e Organização Tributária · O2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  /* ===== Design System O2 · sempre dark ===== */
-  :root{
-    --bg:#0A0A0A; --card:#111111; --surface:#1A1A1A;
-    --line:#1E1E1E; --line-2:#2A2A2A;
-    --fg:#FFFFFF; --fg-2:rgba(255,255,255,.90); --muted:#A0A0A0; --muted-2:#6E6E6E; --muted-3:#4A4A4A;
-    --green:#00E85F; --green-dim:rgba(0,232,95,.08); --green-line:rgba(0,232,95,.30);
-    --warn:#EAB308; --warn-dim:rgba(234,179,8,.07); --warn-line:rgba(234,179,8,.30);
-    --r:12px; --r-card:16px; --r-lg:18px;
-    --head:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
-    --body:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-    --w:1180px;
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);
-    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;hyphens:none;}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+:root{--bg:#0a0a0a;--card:#111;--line:#222;--line2:#1a1a1a;--g:#00E85F;--gd:rgba(0,232,95,.10);--w:#f4f4f4;--m:#9a9a9a;--m2:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase}
+.bc{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;text-wrap:balance}
+.g{color:var(--g)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;position:relative}
 
-  h1,h2,h3,.disp{font-family:var(--head);text-transform:uppercase;line-height:.94;
-    letter-spacing:-.005em;font-weight:800;margin:0;text-wrap:balance;}
-  h1{font-size:clamp(42px,6vw,76px);}
-  h2{font-size:clamp(34px,4.4vw,56px);}
-  h3{font-size:clamp(21px,2.2vw,26px);}
-  p{margin:0;text-wrap:pretty;}
-  .g{color:var(--green);}
-  .lead{color:var(--muted);font-size:17px;max-width:60ch;margin-top:16px;}
+/* vidro (aproximação web do Liquid Glass): precisa de .glow na seção para ter o que desfocar */
+.gl{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(17,17,17,.55);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 18px 50px rgba(0,0,0,.45)}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 38%);z-index:-1}
+.gl.gg{background:linear-gradient(145deg,rgba(0,232,95,.14),rgba(0,232,95,.03)),rgba(17,17,17,.55);border-color:rgba(0,232,95,.35)}
+.glow{position:relative;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px)}
+.glow::before{width:560px;height:560px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(0,232,95,.20),transparent 70%)}
+.glow::after{width:420px;height:420px;left:-160px;bottom:-140px;background:radial-gradient(circle,rgba(0,232,95,.11),transparent 70%)}
+@media (prefers-reduced-transparency:reduce){.gl{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
 
-  .wrap{max-width:var(--w);margin:0 auto;padding-inline:24px;}
-  section{padding-block:84px;border-top:1px solid var(--line);scroll-margin-top:118px;}
-  main > section:first-of-type{border-top:none;padding-top:64px;}
-  @media (max-width:760px){section{padding-block:58px;}}
+.top{border-bottom:1px solid var(--line2);background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.top .row{display:flex;align-items:center;gap:22px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo i{width:24px;height:24px;border:3px solid var(--g);border-radius:50%;display:inline-grid;place-items:center}
+.logo i::after{content:"";width:9px;height:9px;border:2.5px solid var(--g);border-radius:50%}
+.top .sep{width:1px;height:22px;background:var(--line)}
+.top .ttl{font-family:"Barlow Condensed";font-weight:700;font-size:21px;text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;gap:6px 26px;min-height:44px;align-items:center;border-top:1px solid var(--line2);font-size:11px}
+.nav a{color:var(--m2);text-decoration:none}.nav a b{color:var(--m);font-weight:500}
+.nav a:hover b{color:var(--g)}
+section{padding:72px 0;border-bottom:1px solid var(--line2)}
+.kick{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--g)}
+.kick .n{color:var(--m2)}.kick span.b{width:30px;height:1.5px;background:var(--g)}
+h1{font-size:70px;line-height:.92;font-weight:800;margin-top:22px}
+h2{font-size:60px;line-height:.92;font-weight:800;margin-top:14px}
+.lead{margin-top:22px;font-size:21px;color:var(--m);line-height:1.5;max-width:700px}
+.lead b{color:var(--w);font-weight:600}
 
-  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:16px;font-weight:500;}
-  .eyebrow .idx{color:var(--muted-3);}
-  .eyebrow .bar{flex:none;width:20px;height:1px;background:var(--green);opacity:.6;}
+/* hero */
+.hgrid{display:grid;grid-template-columns:1fr 330px;gap:44px;align-items:end}
+.pill{display:inline-block;font-size:11px;background:var(--g);color:#0a0a0a;padding:7px 14px;border-radius:999px;font-weight:500}
+.pulse{border-radius:18px;padding:24px 26px}
+.pulse .lbl{font-size:11px;color:var(--g)}
+.pulse .it{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pulse .it:last-child{border-bottom:0;padding-bottom:0}
+.pulse .it b{font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:1;text-transform:uppercase}
+.pulse .it span{color:var(--m);font-size:14.5px;line-height:1.35}
+.signals{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.signals div{border-radius:14px;padding:18px 20px;font-size:15.5px;line-height:1.4;color:#e2e2e2}
+.signals div::before{content:"!";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gd);color:var(--g);font-weight:700;font-size:12px;margin-bottom:12px}
+.signals-t{margin-top:44px;font-size:11px;color:var(--m2)}
 
-  /* ---- topbar ---- */
-  .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
-    background:rgba(10,10,10,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-  .topbar .inner{max-width:var(--w);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-  .logo{display:flex;align-items:center;gap:10px;}
-  .logo .mark{width:26px;height:26px;border-radius:50%;border:3px solid var(--green);position:relative;flex:none;}
-  .logo .mark::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2.5px solid var(--green);}
-  .logo .wm{font-family:var(--head);font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;}
-  .logo small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted-2);align-self:flex-end;padding-bottom:4px;}
-  .prod{font-family:var(--head);font-size:22px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;color:var(--fg);
-    border-left:1px solid var(--line-2);padding-left:16px;margin-left:6px;line-height:1;}
-  .prod span{color:var(--green);}
-  .hero{margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--line);}
-  .hero .tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-    color:#052A12;background:var(--green);padding:7px 14px;border-radius:999px;}
-  .hero h1{margin-top:18px;font-size:clamp(34px,4.4vw,56px);}
-  @media (max-width:560px){.prod{display:none;}}
-  .spacer{flex:1 1 auto;}
-  .modeswitch{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;}
-  .modeswitch button{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-    background:none;border:0;color:var(--muted);padding:8px 15px;border-radius:999px;cursor:pointer;transition:color .15s;}
-  .modeswitch button:hover{color:var(--fg);}
-  .modeswitch button[aria-pressed="true"]{background:var(--green);color:#052A12;font-weight:500;}
-  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px;}
+/* before/after */
+.ba{margin-top:38px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba .r{display:grid;grid-template-columns:200px 1fr 46px 1fr;align-items:center;border-bottom:1px solid var(--line2)}
+.ba .r:last-child{border-bottom:0}
+.ba .r>div{padding:20px 24px;font-size:17px;line-height:1.4}
+.ba .h>div{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--m2);padding:14px 24px;background:#0e0e0e}
+.ba .h>div:last-child{color:var(--g)}
+.ba .k{color:var(--m);font-size:14px!important;font-family:"JetBrains Mono";letter-spacing:.18em;text-transform:uppercase}
+.ba .bef{color:#a5a5a5}
+.ba .arr{color:var(--g);font-size:22px;text-align:center;padding:0!important}
+.ba .aft{font-weight:600;background:linear-gradient(90deg,rgba(0,232,95,.07),transparent)}
 
-  .secnav{border-bottom:1px solid var(--line);background:rgba(10,10,10,.92);backdrop-filter:blur(14px);
-    position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:45;}
-  .secnav .inner{max-width:var(--w);margin:0 auto;padding:0 24px;display:flex;overflow-x:auto;scrollbar-width:none;}
-  .secnav .inner::-webkit-scrollbar{display:none;}
-  .secnav a{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--muted-2);text-decoration:none;padding:13px 16px;white-space:nowrap;
-    border-bottom:1px solid transparent;transition:color .15s,border-color .15s;}
-  .secnav a:hover{color:var(--fg);border-bottom-color:var(--green);}
-  .secnav a .n{color:var(--muted-3);margin-right:8px;}
+/* fronts */
+.fronts{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fr{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:30px 30px 26px;position:relative}
+.fr::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g);border-radius:18px 18px 0 0}
+.fr .n{font-size:12px;color:var(--g)}
+.fr h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.fr .q{margin-top:12px;font-size:17px;color:var(--w);font-weight:600;line-height:1.35}
+.fr .q::before{content:"Responde: ";color:var(--g);font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:6px;font-weight:500}
+.fr hr{border:0;height:1px;background:var(--line);margin:22px 0 18px}
+.fr ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.fr li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15.5px;font-weight:600;line-height:1.3}
+.fr li::before{content:"✓";color:var(--g);font-weight:700}
+.fr li span{display:block;font-weight:400;color:var(--m);font-size:14px;margin-top:3px}
 
-  /* ---- escopo ---- */
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
-  @media (max-width:1000px){.pillars{grid-template-columns:1fr;}}
-  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:30px 26px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
-    transition:border-color .18s;}
-  .pillar:hover{border-color:var(--green-line);}
-  .pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
-  .pillar .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);}
-  .pillar h3{margin-top:12px;}
-  .pillar .promise{color:var(--fg-2);font-size:15.5px;margin-top:12px;padding-bottom:22px;
-    border-bottom:1px solid var(--line);}
-  .items{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;}
-  .items li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start;}
-  .items .tick{color:var(--green);font-size:13px;line-height:1.5;}
-  .items .t{font-size:15.5px;font-weight:600;line-height:1.35;}
-  .items .s{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.4;}
+/* team */
+.team-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.team{margin-top:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.tm{border-radius:16px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+.tm .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--g);flex:0 0 auto}
+.tm b{display:block;font-size:17px}.tm span{display:block;color:var(--m);font-size:14px;margin-top:4px;line-height:1.35}
 
-  /* ---- fases ---- */
-  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
-  @media (max-width:1000px){.phases{grid-template-columns:1fr;}}
-  .phase{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:30px 26px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
-    transition:border-color .18s;}
-  .phase:hover{border-color:var(--green-line);}
-  .phase::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
-  .phase .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;}
-  .phase h3{margin-top:12px;padding-bottom:22px;border-bottom:1px solid var(--line);}
-  .phase ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
-  .phase li{color:var(--fg-2);font-size:15.5px;line-height:1.4;display:grid;
-    grid-template-columns:16px 1fr;gap:12px;align-items:start;}
-  .phase li::before{content:"";width:9px;height:1px;background:var(--green);margin-top:11px;}
-  .phase .out{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);
-    font-size:15.5px;color:var(--fg);line-height:1.4;font-weight:600;}
-  .phase ul + .out{margin-top:24px;}
-  .phase .out span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--green);margin-bottom:8px;font-weight:400;}
+/* fases */
+.days{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tl{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--m);margin-bottom:12px}
+.tl .d{width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px var(--gd)}
+.tl .l{flex:1;height:1px;background:linear-gradient(90deg,var(--g),var(--line))}
+.dc{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;height:calc(100% - 23px)}
+.dc .n{font-size:12px;color:var(--g)}
+.dc h3{font-family:"Barlow Condensed";font-size:34px;font-weight:700;text-transform:uppercase;line-height:1;margin-top:10px}
+.dc .q{color:var(--m);font-style:italic;margin-top:8px;font-size:16px}
+.dc ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:11px;padding-top:16px;border-top:1px solid var(--line)}
+.dc li{display:flex;align-items:baseline;gap:14px;font-size:15.5px;color:#e2e2e2;line-height:1.35}
+.dc li::before{content:"";flex:0 0 10px;height:1.5px;background:var(--g);transform:translateY(-4px)}
+.dc .dl{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.dc ul+.dl{margin-top:22px}
+.dc .dl .k{font-size:10.5px;color:var(--g)}
+.dc .dl p{margin-top:8px;font-size:18px;font-weight:700;line-height:1.3}
+.dc .dl p span{color:var(--m);font-weight:500}
+.assure{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;overflow:hidden}
+.assure>div{padding:20px 26px;border-right:1px solid rgba(255,255,255,.08)}
+.assure>div:last-child{border-right:0;background:var(--gd)}
+.assure .k{font-size:10.5px;color:var(--m2)}
+.assure>div:last-child .k{color:var(--g)}
+.assure p{margin-top:8px;font-size:16.5px;font-weight:600;line-height:1.35}
 
-  .callout{margin-top:26px;border:1px solid var(--green-line);background:var(--green-dim);
-    border-radius:var(--r-card);padding:22px 26px;font-size:15px;color:var(--fg-2);line-height:1.55;max-width:88ch;}
-  .callout b{color:var(--green);font-weight:600;}
-  .callout.warnbox{border-color:var(--warn-line);background:var(--warn-dim);}
-  .callout.warnbox b{color:var(--warn);}
-  .callout.neutral{border-color:var(--line-2);background:var(--card);}
-  .callout.neutral b{color:var(--fg);}
-  .callout .tagline{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--green);margin-bottom:10px;}
-  .callout.warnbox .tagline{color:var(--warn);}
-  .callout.neutral .tagline{color:var(--muted-2);}
-  .callout ul{margin:8px 0 0;padding-left:18px;}
-  .callout li{margin-top:4px;}
+/* lista de documentos */
+.docs-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.docs{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.docs>div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e0e0e}
+.docs .n{font-size:11px;color:var(--g)}
+.docs b{display:block;margin-top:8px;font-size:15.5px;line-height:1.3}
+.docs span{display:block;margin-top:4px;color:var(--m);font-size:13.5px;line-height:1.35}
 
-  /* ---- tabela preço (closer) ---- */
-  .tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;}
-  .tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);
-    text-align:left;padding:10px 10px;border-bottom:1px solid var(--warn-line);font-weight:400;}
-  .tbl td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--fg-2);vertical-align:top;}
-  .tbl td:first-child b{color:var(--fg);}
-  .tbl td small{display:block;color:var(--muted);font-size:12.5px;}
-  .tblwrap{overflow-x:auto;}
-
-  /* ---- passos ---- */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;}
-  @media (max-width:800px){.steps{grid-template-columns:1fr;}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:26px 24px;
-    position:relative;overflow:hidden;}
-  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);opacity:.5;}
-  .step .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;}
-  .step h3{margin-top:12px;}
-  .step p{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.45;}
-
-  .closing{margin-top:40px;border:1px solid var(--green-line);border-radius:var(--r-lg);
-    background:linear-gradient(150deg,rgba(0,232,95,.11),var(--card) 62%);padding:40px 34px;
-    display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
-  .closing .txt{flex:1 1 400px;min-width:0;}
-  .closing .txt p{color:var(--muted);font-size:15px;margin-top:12px;max-width:50ch;}
-  .closing .sig{flex:none;font-size:13.5px;color:var(--muted-2);line-height:1.8;
-    border-left:1px solid var(--green-line);padding-left:26px;}
-  .closing .sig b{display:block;color:var(--fg);font-weight:600;font-size:15px;}
-  @media (max-width:760px){.closing{padding:30px 24px;}.closing .sig{border-left:none;padding-left:0;
-    border-top:1px solid var(--green-line);padding-top:18px;}}
-
-  footer{border-top:1px solid var(--line);padding-block:38px 52px;}
-  footer .tag{font-family:var(--head);font-size:26px;text-transform:uppercase;letter-spacing:.01em;
-    color:var(--muted);margin-bottom:12px;}
-  footer .fine{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-3);}
-
-  body:not(.closer) .only-closer{display:none!important;}
-  body.closer .only-client{display:none!important;}
-  .stages{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
-  .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px;
-    display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:start;position:relative;overflow:hidden;transition:border-color .18s;}
-  .stage:hover{border-color:var(--green-line);}
-  .stage::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--green);}
-  .stage .num{width:44px;height:44px;border-radius:12px;background:var(--green);color:#052A12;font-family:var(--head);
-    font-weight:800;font-size:22px;display:grid;place-items:center;}
-  .stage .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);}
-  .stage h3{margin-top:6px;}
-  .stage .sub{color:var(--muted);font-size:14.5px;margin-top:6px;}
-  .stage .dur{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);
-    border:1px solid var(--green-line);border-radius:999px;padding:6px 12px;white-space:nowrap;}
-  .stage ul{grid-column:2 / -1;list-style:none;margin:4px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
-    display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;}
-  .stage li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:15px;color:var(--fg-2);line-height:1.4;}
-  .stage li::before{content:"✓";color:var(--green);font-size:13px;}
-  @media (max-width:760px){.stage{grid-template-columns:44px 1fr;}.stage .dur{grid-column:2;justify-self:start;}
-    .stage ul{grid-column:1 / -1;grid-template-columns:1fr;}}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
-  .chip{font-family:var(--head);text-transform:uppercase;font-weight:700;font-size:19px;letter-spacing:.01em;
-    border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:10px 18px;}
-  .chip span{font-family:var(--mono);font-size:10px;color:var(--green);margin-right:8px;font-weight:500;}
-  .results{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px;}
-  @media (max-width:800px){.results{grid-template-columns:1fr;}}
-  .result{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 24px;
-    display:grid;grid-template-columns:16px 1fr;gap:12px;font-size:15.5px;color:var(--fg-2);line-height:1.45;}
-  .result::before{content:"✓";color:var(--green);}
-  .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px;}
-  @media (max-width:800px){.modes{grid-template-columns:1fr;}}
-  .mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px;position:relative;overflow:hidden;}
-  .mode.on{border-color:var(--green-line);background:linear-gradient(150deg,rgba(0,232,95,.10),var(--card) 62%);}
-  .mode .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);}
-  .mode h3{margin-top:10px;}
-  .mode p{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5;}
-  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;}
-  @media (max-width:800px){.team{grid-template-columns:1fr;}}
-  .member{border:1px solid var(--line);background:var(--card);border-radius:var(--r-card);padding:20px 22px;}
-  .member b{display:block;font-family:var(--head);text-transform:uppercase;font-size:24px;font-weight:800;}
-  .member span{color:var(--muted);font-size:14px;}
+/* próximos passos */
+.steps{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.st{border-radius:16px;padding:26px 28px;border-top:3px solid rgba(0,232,95,.6)}
+.st .k{font-size:11px;color:var(--g)}
+.st h3{font-family:"Barlow Condensed";font-size:30px;font-weight:700;text-transform:uppercase;margin-top:10px}
+.st p{margin-top:8px;color:var(--m);font-size:15.5px;line-height:1.45}
+.st em{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;color:var(--g)}
+.close{margin-top:26px;border-radius:20px;padding:42px 46px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.close h3{font-family:"Barlow Condensed";font-size:46px;font-weight:800;text-transform:uppercase;line-height:.95}
+.close p{margin-top:12px;color:var(--m);font-size:17px;max-width:560px;line-height:1.5}
+.close .note{font-size:14px;color:var(--m);text-align:right;max-width:230px;line-height:1.5;border-left:1px solid rgba(255,255,255,.1);padding-left:22px}
+footer{padding:30px 0 44px;color:var(--m2);font-size:12px}
+footer .bc{font-size:22px;color:var(--m);margin-bottom:8px}
+@media(max-width:900px){.wrap{padding:0 24px}h1{font-size:56px}h2{font-size:42px}.hgrid,.fronts,.days,.steps,.team,.assure{grid-template-columns:1fr}.signals,.docs{grid-template-columns:1fr 1fr}.ba .r{grid-template-columns:1fr}.ba .arr{display:none}.close{flex-direction:column;align-items:flex-start}.close .note{text-align:left;border-left:0;padding-left:0}.assure>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}}
 </style>
 </head>
 <body>
+<style>
+.trib-mod-t{margin-top:44px;font-size:11px;color:var(--m2)}
+.trib-mod{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trib-mod .r{display:grid;grid-template-columns:1fr 220px 220px;align-items:stretch;border-bottom:1px solid var(--line2)}
+.trib-mod .r:last-child{border-bottom:0}
+.trib-mod .r>div{padding:16px 24px;font-size:16px;line-height:1.4;display:flex;flex-direction:column;justify-content:center}
+.trib-mod .h>div{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--m2);padding:14px 24px;background:#0e0e0e;line-height:1.5}
+.trib-mod .h>div:nth-child(2){color:var(--g)}
+.trib-mod .c{text-align:center;align-items:center;font-weight:600}
+.trib-mod .c.full{background:linear-gradient(90deg,rgba(0,232,95,.08),rgba(0,232,95,.03))}
+.trib-mod .yes{color:var(--g)}
+.trib-mod .no{color:var(--m2);font-weight:500;font-size:14px!important}
+.trib-mod .k b{display:block;font-weight:600}
+.trib-mod .k span{display:block;color:var(--m);font-size:14px;margin-top:2px}
+.trib-tl{margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.trib-tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--g),rgba(0,232,95,.25))}
+.trib-tl>div{position:relative;padding-right:22px}
+.trib-tl .dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--g);display:grid;place-items:center;position:relative}
+.trib-tl .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--g)}
+.trib-tl>div:last-child .dot{background:var(--g);box-shadow:0 0 0 6px var(--gd)}
+.trib-tl>div:last-child .dot::after{background:#0a0a0a}
+.trib-tl .y{margin-top:18px;font-family:"Barlow Condensed";font-weight:800;font-size:44px;line-height:.95;text-transform:uppercase}
+.trib-tl .t{margin-top:8px;font-size:11px;color:var(--g)}
+.trib-tl p{margin-top:10px;color:var(--m);font-size:15.5px;line-height:1.45;max-width:240px}
+.trib-h1{font-size:58px}
+.trib-legal{margin-top:24px;font-size:10.5px;color:var(--m2)}
+@media(max-width:900px){
+.trib-h1{font-size:46px}
+.trib-mod .r{grid-template-columns:1fr 88px 88px}
+.trib-mod .r>div{padding:14px 12px;font-size:15px}
+.trib-mod .h>div{padding:12px 6px;font-size:9px;letter-spacing:.06em}
+.trib-mod .h>div:first-child{padding-left:12px}
+.trib-mod .no{font-size:12.5px!important}
+.trib-tl{grid-template-columns:1fr;gap:26px}
+.trib-tl::before{left:15px;right:auto;top:16px;bottom:60px;width:2px;height:auto;background:linear-gradient(180deg,var(--g),rgba(0,232,95,.25))}
+.trib-tl>div{padding:0 0 0 52px}
+.trib-tl .dot{position:absolute;left:0;top:0}
+.trib-tl .y{margin-top:0}
+.trib-tl p{max-width:none}
+}
+</style>
+<header class="top"><div class="wrap">
+  <div class="row"><div class="logo"><i></i>O2</div><div class="sep"></div><div class="ttl">Diagnóstico <span class="g">Tributário</span></div></div>
+  <nav class="nav mono"><a href="#muda">01 <b>O que muda</b></a><a href="#faz">02 <b>O que a O2 faz</b></a><a href="#reforma">03 <b>A linha do tempo</b></a><a href="#passos">04 <b>Próximos passos</b></a></nav>
+</div></header>
 
-<header class="topbar">
-  <div class="inner">
-    <div class="logo">
-      <span class="mark"></span>
-      <span class="wm">O2</span>
-      <small>INC.</small>
+<section class="glow"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <span class="pill mono">Escopo do serviço</span>
+      <h1 class="bc trib-h1">Quanto a Reforma vai levar<br><span class="g">da sua margem?</span></h1>
+      <p class="lead">Para o empresário que ainda não sabe <b>o que muda no preço e no caixa</b>. A gente simula o impacto de CBS/IBS e do split payment no seu preço e no seu caixa, antes da virada, e <b>deixa cadastro, contratos e preços prontos</b>.</p>
     </div>
-    <div class="prod"><span>Diagnóstico</span> Tributário</div>
-    <div class="spacer"></div>
-    
+    <aside class="pulse gl">
+      <div class="lbl mono">O que você passa a saber</div>
+      <div class="it"><b>Margem</b><span>Impacto simulado por produto e por serviço</span></div>
+      <div class="it"><b>Caixa</b><span>O efeito do split payment antes de acontecer</span></div>
+      <div class="it"><b>2 formas</b><span>Completa ou só o diagnóstico</span></div>
+    </aside>
   </div>
-</header>
-
-<nav class="secnav" aria-label="Seções">
-  <div class="inner">
-    <a href="#escopo"><span class="n">01</span>O que faz</a>
-    <a href="#modalidades"><span class="n">02</span>Modalidades</a>
-    <a href="#passos"><span class="n">03</span>Próximos passos</a>
+  <div class="signals-t mono">Sinais de que é a hora</div>
+  <div class="signals">
+    <div class="gl">Não sei se o meu preço aguenta a Reforma.</div>
+    <div class="gl">O contador fala de CBS e IBS e eu não sei o que muda para mim.</div>
+    <div class="gl">Tenho contrato longo sem nenhuma saída para imposto novo.</div>
+    <div class="gl">Ouvi que o imposto vai sair na hora do pagamento e não sei o efeito no caixa.</div>
   </div>
-</nav>
+</div></section>
 
-<main>
-  <section id="escopo">
-    <div class="wrap">
-      <div class="hero">
-        <span class="tag">Escopo do serviço</span>
-        <h1><span class="g">Diagnóstico</span> e Organização Tributária</h1>
-      </div>
-      <div class="eyebrow"><span class="idx">01</span><span class="bar"></span>Escopo</div>
-      <h2>O que a O2 faz<br><span class="g">e o que você passa a ter</span></h2>
-      <p class="lead">Adequação da sua empresa à Reforma Tributária (EC 132/2023 + LC 214/2025): do impacto nas margens ao plano de transição.</p>
-      <div class="pillars">
-        <article class="pillar">
-          <span class="n">01</span>
-          <h3>Diagnóstico e impacto</h3>
-          <p class="promise">Quanto a reforma muda o seu resultado.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Diagnóstico tributário completo</span><span class="s">Cenário atual × CBS/IBS</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Simulação de impacto nas margens</span><span class="s">Por produto e por serviço</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Impacto do split payment no caixa</span><span class="s">O efeito no fluxo antes de acontecer</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Avaliação do regime tributário ideal</span><span class="s">O enquadramento certo para o novo modelo</span></span></li>
-          </ul>
-        </article>
-        <article class="pillar">
-          <span class="n">02</span>
-          <h3>Organização e adequação</h3>
-          <p class="promise">A empresa pronta para operar no novo modelo.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Revisão e correção cadastral</span><span class="s">NCM e NBS corrigidos no ERP</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Revisão de contratos</span><span class="s">Cláusulas de reequilíbrio mapeadas</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Adequação da precificação</span><span class="s">Preço que preserva a margem no novo modelo</span></span></li>
-          </ul>
-        </article>
-        <article class="pillar">
-          <span class="n">03</span>
-          <h3>Transição e capacitação</h3>
-          <p class="promise">Um plano claro até a virada.</p>
-          <ul class="items">
-            <li><span class="tick">✓</span><span><span class="t">Plano de transição</span><span class="s">Roadmap 2026–2027</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Workshop de capacitação</span><span class="s">Equipe fiscal e financeira preparada</span></span></li>
-            <li><span class="tick">✓</span><span><span class="t">Relatório final</span><span class="s">Recomendações e plano de ação</span></span></li>
-          </ul>
-        </article>
-      </div>
-      <div class="callout neutral">
-        <span class="tagline">Contexto</span>
-        A Reforma Tributária (EC 132/2023 e LC 214/2025) troca tributos, muda cálculo de preço e antecipa o recolhimento com o split payment. <b>Quem se organiza antes protege a margem; quem espera descobre o impacto no caixa.</b>
-      </div>
+<section id="muda"><div class="wrap">
+  <div class="kick mono"><span class="n">01</span><span class="b"></span>O que muda</div>
+  <h2 class="bc">Do susto na virada<br><span class="g">para o plano&nbsp;pronto</span></h2>
+  <div class="ba">
+    <div class="r h"><div></div><div>Hoje</div><div></div><div>Com a O2</div></div>
+    <div class="r"><div class="k">Margem</div><div class="bef">Descobre o impacto quando a nota já saiu</div><div class="arr">→</div><div class="aft">Impacto simulado por produto e por serviço</div></div>
+    <div class="r"><div class="k">Caixa</div><div class="bef">O split payment pega o caixa de surpresa</div><div class="arr">→</div><div class="aft">O efeito no fluxo calculado antes de acontecer</div></div>
+    <div class="r"><div class="k">Preço</div><div class="bef">Mesmo preço, margem menor sem perceber</div><div class="arr">→</div><div class="aft">Preço ajustado para preservar a margem</div></div>
+    <div class="r"><div class="k">Contratos</div><div class="bef">Contrato longo sem saída para imposto novo</div><div class="arr">→</div><div class="aft">Cláusulas de reequilíbrio mapeadas</div></div>
+    <div class="r"><div class="k">Equipe</div><div class="bef">Time fiscal aprendendo na hora da virada</div><div class="arr">→</div><div class="aft">Equipe fiscal e financeira preparada antes</div></div>
+  </div>
+</div></section>
 
-    </div>
-  </section>
+<section id="faz" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">02</span><span class="b"></span>O que a O2 faz</div>
+  <h2 class="bc">Três frentes,<br><span class="g">do impacto à virada</span></h2>
+  <div class="fronts">
+    <div class="fr"><div class="n mono">01</div><h3>O impacto na margem</h3><div class="q">Quanto a Reforma muda o meu resultado?</div><hr>
+      <ul><li><div>Cenário atual × CBS/IBS<span>O imposto de hoje contra o do novo modelo</span></div></li><li><div>Simulação nas margens<span>Por produto e por serviço</span></div></li><li><div>Split payment no caixa<span>O efeito no fluxo antes de acontecer</span></div></li><li><div>Regime tributário ideal<span>O enquadramento certo para o novo modelo</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">02</div><h3>A empresa pronta</h3><div class="q">O que eu preciso ajustar antes da virada?</div><hr>
+      <ul><li><div>Cadastro fiscal corrigido<span>Códigos dos produtos e serviços (NCM e NBS) revisados no ERP</span></div></li><li><div>Contratos revisados<span>Cláusulas de reequilíbrio mapeadas</span></div></li><li><div>Precificação adequada<span>Preço que preserva a margem no novo modelo</span></div></li></ul></div>
+    <div class="fr"><div class="n mono">03</div><h3>Transição e equipe</h3><div class="q">Como eu chego na virada sem susto?</div><hr>
+      <ul><li><div>Plano de transição<span>O caminho de 2026 a 2027</span></div></li><li><div>Workshop de capacitação<span>Equipe fiscal e financeira preparada</span></div></li><li><div>Relatório final<span>Recomendações e plano de ação</span></div></li></ul></div>
+  </div>
+  <div class="trib-mod-t mono">Duas formas de contratar · o que entra em cada uma</div>
+  <div class="trib-mod">
+    <div class="r h"><div>O que entra</div><div class="c">Completa</div><div class="c">Só diagnóstico</div></div>
+    <div class="r"><div class="k"><b>Impacto nas margens</b><span>Cenário atual × CBS/IBS, por produto e serviço</span></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Efeito do split payment no caixa</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Regime tributário ideal</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Relatório com recomendações</b></div><div class="c full yes">✓</div><div class="c yes">✓</div></div>
+    <div class="r"><div class="k"><b>Cadastro fiscal corrigido no ERP</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Contratos revisados</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Preços ajustados</b></div><div class="c full yes">✓</div><div class="c no">Com o seu time</div></div>
+    <div class="r"><div class="k"><b>Plano de transição 2026 a 2027</b></div><div class="c full yes">✓</div><div class="c no">Não inclui</div></div>
+    <div class="r"><div class="k"><b>Workshop com a equipe</b></div><div class="c full yes">✓</div><div class="c no">Não inclui</div></div>
+  </div>
+  <div class="team-t mono">Quem está no projeto</div>
+  <div class="team">
+    <div class="tm gl"><div class="av">ET</div><div><b>Especialista tributário O2</b><span>Conduz o projeto, a simulação e o plano de transição.</span></div></div>
+    <div class="tm gl"><div class="av">AF</div><div><b>Analista fiscal</b><span>Revisa cadastro, contratos e os dados fiscais.</span></div></div>
+    <div class="tm gl"><div class="av">CS</div><div><b>Sucesso do cliente</b><span>Acompanha o cronograma e seus feedbacks.</span></div></div>
+  </div>
+</div></section>
 
-  <section id="modalidades">
-    <div class="wrap">
-      <div class="eyebrow"><span class="idx">02</span><span class="bar"></span>Modalidades</div>
-      <h2>Duas formas<br><span class="g">de contratar</span></h2>
-      <p class="lead">Escolha entre o diagnóstico com a organização completa ou apenas o diagnóstico.</p>
-      <div class="modes">
-        <div class="mode on">
-          <span class="k">Modalidade completa</span>
-          <h3>Diagnóstico + Organização Tributária</h3>
-          <p>Os três pilares: o diagnóstico do impacto, a adequação de cadastros, contratos e preços, e o plano de transição com capacitação da equipe.</p>
-        </div>
-        <div class="mode">
-          <span class="k">Modalidade diagnóstico</span>
-          <h3>Apenas Diagnóstico Tributário</h3>
-          <p>O raio-x do impacto da reforma na sua empresa, com relatório de recomendações. A execução das adequações fica com o seu time.</p>
-        </div>
-      </div>
-      
+<section id="reforma" class="glow"><div class="wrap">
+  <div class="kick mono"><span class="n">03</span><span class="b"></span>A linha do tempo da Reforma</div>
+  <h2 class="bc">A virada já começou<br><span class="g">e tem data marcada</span></h2>
+  <p class="lead">A Reforma troca tributos, muda o cálculo do preço e antecipa o recolhimento com o split payment. <b>Quem se organiza antes protege a margem.</b> Quem espera descobre o impacto no caixa.</p>
+  <div class="trib-tl">
+    <div><div class="dot"></div><div class="y">2026</div><div class="t mono">Ano de teste</div><p>O novo modelo começa em teste. A hora de simular e ajustar.</p></div>
+    <div><div class="dot"></div><div class="y">2027</div><div class="t mono">CBS</div><p>A CBS passa a valer. Preço e contrato precisam estar prontos.</p></div>
+    <div><div class="dot"></div><div class="y">2029 a 2032</div><div class="t mono">Transição do IBS</div><p>O IBS entra aos poucos, ano a ano.</p></div>
+    <div><div class="dot"></div><div class="y">2033</div><div class="t mono">Modelo completo</div><p>O novo sistema passa a valer por inteiro.</p></div>
+  </div>
+  <div class="trib-mod-t mono" style="margin-top:56px">Onde a O2 entra: o projeto em 3 etapas</div>
+  <div class="days" style="margin-top:20px">
+    <div><div class="tl mono"><span class="d"></span>Etapa 1 · Impacto<span class="l"></span></div>
+      <div class="dc"><div class="n mono">01</div><h3>O tamanho do impacto</h3><div class="q">Quanto eu perco ou ganho?</div>
+        <ul><li>Dados fiscais e regime atual</li><li>Cenário atual × CBS/IBS</li><li>Margem por produto e efeito no caixa</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>O impacto em reais, <span>por produto e no caixa.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Etapa 2 · Adequação<span class="l"></span></div>
+      <div class="dc"><div class="n mono">02</div><h3>A empresa ajustada</h3><div class="q">O que eu mudo antes da virada?</div>
+        <ul><li>Cadastro fiscal corrigido no ERP</li><li>Contratos com reequilíbrio mapeado</li><li>Preço que preserva a margem</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Cadastro, contratos e preços <span>prontos para o novo modelo.</span></p></div></div></div>
+    <div><div class="tl mono"><span class="d"></span>Etapa 3 · Transição<span class="l"></span></div>
+      <div class="dc"><div class="n mono">03</div><h3>O caminho até a virada</h3><div class="q">Como eu chego lá?</div>
+        <ul><li>Plano de transição 2026 a 2027</li><li>Workshop com a equipe fiscal e financeira</li><li>Relatório final com recomendações</li></ul>
+        <div class="dl"><div class="k mono">Você recebe</div><p>Plano de transição <span>e equipe preparada.</span></p></div></div></div>
+  </div>
+  <div class="assure gl">
+    <div><div class="k mono">Seu sistema</div><p>O cadastro é corrigido no ERP que você já usa.</p></div>
+    <div><div class="k mono">Só diagnóstico</div><p>Etapa 1 e relatório de recomendações. As adequações ficam com o seu time.</p></div>
+    <div><div class="k mono">Antes da virada</div><p>Preço e contrato ajustados enquanto ainda dá tempo.</p></div>
+  </div>
+  <div class="trib-legal mono">Base legal: EC 132/2023 e LC 214/2025</div>
+</div></section>
 
-    </div>
-  </section>
+<section id="passos" class="glow" style="border-bottom:0"><div class="wrap">
+  <div class="kick mono"><span class="n">04</span><span class="b"></span>Próximos passos</div>
+  <h2 class="bc">Da assinatura<br><span class="g">à simulação</span></h2>
+  <div class="steps">
+    <div class="st gl"><div class="k mono">Etapa 01 · Hoje</div><h3>Documentação</h3><p>Documentos da empresa, a relação de CNPJs, o regime tributário atual e o ERP utilizado.</p><em>5 minutos pelo WhatsApp</em></div>
+    <div class="st gl"><div class="k mono">Etapa 02 · Hoje</div><h3>Assinatura</h3><p>Contrato digital na modalidade escolhida e pagamento inicial confirmado. É o que ativa o projeto.</p><em>Completa ou só diagnóstico</em></div>
+    <div class="st gl"><div class="k mono">Etapa 03 · Semana 1</div><h3>Kick-off</h3><p>O especialista da O2 entra em contato, pede os dados fiscais e apresenta o cronograma.</p><em>Contato em até 48h</em></div>
+  </div>
+  <div class="close gl gg">
+    <div><h3>A Reforma não espera<br><span class="g">a empresa se organizar</span></h3>
+      <p>Quanto antes o diagnóstico começar, mais tempo você tem para ajustar preço e contrato antes da virada.</p></div>
+    <div class="note">Cada mês de espera é um mês a menos para ajustar preço e contrato.</div>
+  </div>
+</div></section>
 
-  <section id="passos">
-    <div class="wrap">
-      <div class="eyebrow"><span class="idx">03</span><span class="bar"></span>Próximos passos</div>
-      <h2>O caminho<br><span class="g">até o kick-off</span></h2>
-      <div class="steps">
-        <div class="step">
-          <div class="n">Etapa 01</div>
-          <h3>Documentação</h3>
-          <p>Documentos da empresa, a relação de CNPJs, o regime tributário atual e o ERP utilizado.</p>
-        </div>
-        <div class="step">
-          <div class="n">Etapa 02</div>
-          <h3>Assinatura</h3>
-          <p>Contrato assinado e pagamento inicial confirmado. É o que ativa o projeto.</p>
-        </div>
-        <div class="step">
-          <div class="n">Etapa 03</div>
-          <h3>Kick-off</h3>
-          <p>O especialista da O2 entra em contato na primeira semana, solicita os dados fiscais e apresenta o cronograma.</p>
-        </div>
-      </div>
-
-      <div class="closing">
-        <div class="txt">
-          <h3>A reforma não espera<br><span class="g">a empresa se organizar</span></h3>
-          <p>Quanto antes o diagnóstico começar, mais tempo você tem para ajustar preço e contrato antes da virada.</p>
-        </div>
-        
-      </div>
-      
-
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <div class="tag">Compreender pessoas, oxigenar negócios.</div>
-      <div class="fine">O2 Inc. · Diagnóstico e Organização Tributária · Documento comercial · Confidencial</div>
-    </div>
-  </footer>
-</main>
-
-
+<footer><div class="wrap"><div class="bc">Compreender pessoas, oxigenar negócios.</div>O2 Inc. · Diagnóstico e Organização Tributária · Documento comercial · Confidencial</div></footer>
+<script>
+document.querySelectorAll('h1,h2,h3,p,.signals div').forEach(function(el){
+  var w=el.lastChild; if(!w||w.nodeType!==3) return;
+  var t=w.nodeValue.replace(/\s+$/,''); var i=t.lastIndexOf(' '); if(i<1) return;
+  var j=t.lastIndexOf(' ',i-1);
+  if(t.length-j-1<=15) w.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1);
+});
+</script>
 </body>
 </html>

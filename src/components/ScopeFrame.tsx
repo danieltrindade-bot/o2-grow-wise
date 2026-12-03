@@ -11,6 +11,7 @@ export const SCOPE_HTML_KEYS = new Set([
   "tributario",
   "turnaround",
   "capital",
+  "valuation",
 ]);
 
 const SITE_HEADER_OFFSET = 72;
