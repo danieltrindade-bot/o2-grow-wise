@@ -65,7 +65,10 @@ function CapitalPage() {
   return (
     <div className="min-h-screen bg-background text-foreground px-4 py-8 pb-20 lg:pb-8">
       <div className="mx-auto max-w-5xl">
-        <Link to="/servicos" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2">
+        <Link
+          to="/servicos"
+          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-2"
+        >
           <ArrowLeft className="mr-2 h-4 w-4" /> Voltar aos Serviços
         </Link>
         <Breadcrumbs items={[{ label: "Serviços", to: "/servicos" }, { label: "O2 Capital" }]} />
@@ -80,7 +83,9 @@ function CapitalPage() {
             <div className="space-y-2">
               <Label>Faturamento mensal</Label>
               <CurrencyInput value={monthlyRevenue} onValueChange={setMonthlyRevenue} />
-              <p className="text-xs text-muted-foreground">Entra na proposta como referência de porte.</p>
+              <p className="text-xs text-muted-foreground">
+                Entra na proposta como referência de porte.
+              </p>
             </div>
             <div className="space-y-2">
               <Label>Volume de crédito pretendido</Label>
@@ -114,17 +119,22 @@ function CapitalPage() {
                 </div>
 
                 <div className="mt-4 rounded-xl border border-white/10 bg-background/40 p-4">
-                  <p className="eyebrow text-[11px] text-primary">Success fee · {CAPITAL_SUCCESS_FEE_PCT}%</p>
+                  <p className="eyebrow text-[11px] text-primary">
+                    Success fee · {CAPITAL_SUCCESS_FEE_PCT}%
+                  </p>
                   <p className="text-sm mt-1.5 leading-snug">{CAPITAL_SUCCESS_FEE_TEXT}.</p>
                   {volume > 0 && (
                     <p className="text-sm mt-2 text-muted-foreground">
-                      Em {formatBRL(volume)} operados: <b className="text-foreground tabular-nums">{formatBRL(fee)}</b>
+                      Em {formatBRL(volume)} operados:{" "}
+                      <b className="text-foreground tabular-nums">{formatBRL(fee)}</b>
                     </p>
                   )}
                 </div>
 
                 <div className="mt-5">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                    Inclui
+                  </p>
                   <ul className="space-y-1.5">
                     {INCLUDES.map((i) => (
                       <li key={i} className="flex items-start gap-2 text-sm">
@@ -172,7 +182,9 @@ function CapitalPage() {
               <div className="mt-4">
                 <Row label="Prazo do contrato" value={`${CAPITAL_MONTHS} meses`} />
                 <div className="mt-5">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Inclui</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                    Inclui
+                  </p>
                   <ul className="space-y-1.5">
                     {INCLUDES.map((i) => (
                       <li key={i} className="flex items-start gap-2 text-sm">

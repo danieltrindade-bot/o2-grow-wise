@@ -104,7 +104,8 @@ const MOMENTS: Moment[] = [
       {
         name: "Assessoria Estratégica",
         promise: "Cabeça de CFO, no ritmo quinzenal",
-        detail: "As mesmas três frentes do CFO: condução, clareza nos números e resultado no caixa.",
+        detail:
+          "As mesmas três frentes do CFO: condução, clareza nos números e resultado no caixa.",
         who: "Para quem precisa de direção estratégica, mas não de alguém toda semana.",
         chips: ["Reunião quinzenal", "Resposta em 24h úteis"],
         to: "/calculadora/assessoria",
@@ -128,7 +129,8 @@ const MOMENTS: Moment[] = [
       {
         name: "Diagnóstico Estratégico",
         promise: "Onde a empresa trava e quanto isso custa",
-        detail: "10 áreas avaliadas, do financeiro às pessoas, com plano de ação e simulação de resultado.",
+        detail:
+          "10 áreas avaliadas, do financeiro às pessoas, com plano de ação e simulação de resultado.",
         who: "Para quem precisa decidir o próximo passo com base num retrato completo.",
         chips: ["10 áreas", "Plano priorizado"],
         to: "/calculadora/estrategico",
@@ -136,7 +138,8 @@ const MOMENTS: Moment[] = [
       {
         name: "Diagnóstico Tributário",
         promise: "Quanto a Reforma leva da sua margem",
-        detail: "Impacto de CBS/IBS e do split payment simulado antes de acontecer, com plano de transição.",
+        detail:
+          "Impacto de CBS/IBS e do split payment simulado antes de acontecer, com plano de transição.",
         who: "Para quem quer ajustar preço, cadastro e contrato antes da virada.",
         chips: ["Simulação de margem", "Split payment"],
         to: "/calculadora/tributario",
@@ -152,7 +155,8 @@ const MOMENTS: Moment[] = [
       {
         name: "O2 Capital",
         promise: "Crédito certo, no banco certo",
-        detail: "A operação vai a mais de um banco ou fundo e vence a melhor proposta, não a primeira.",
+        detail:
+          "A operação vai a mais de um banco ou fundo e vence a melhor proposta, não a primeira.",
         who: "Para quem precisa de capital de giro, antecipação ou financiamento e não quer aceitar a taxa do gerente.",
         chips: ["52 bancos e fundos", "Até a liberação", "4 meses"],
         to: "/calculadora/capital",
@@ -177,11 +181,17 @@ const MOMENTS: Moment[] = [
 ];
 
 const COMPARE: { label: string; values: [string, string, string] }[] = [
-  { label: "O que resolve", values: ["A rotina que não roda", "A direção estratégica", "A decisão do dia a dia"] },
+  {
+    label: "O que resolve",
+    values: ["A rotina que não roda", "A direção estratégica", "A decisão do dia a dia"],
+  },
   { label: "Quem executa", values: ["A O2", "O seu time", "O seu time, com analista O2"] },
   { label: "Ritmo de decisão", values: ["Ritual semanal da rotina", "Quinzenal", "Semanal"] },
   { label: "Resposta", values: ["Rotina diária", "Até 24h úteis", "No mesmo dia"] },
-  { label: "Combina com", values: ["CFO ou Assessoria", "BPO ou Coordenador", "BPO ou Coordenador"] },
+  {
+    label: "Combina com",
+    values: ["CFO ou Assessoria", "BPO ou Coordenador", "BPO ou Coordenador"],
+  },
 ];
 
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -193,10 +203,21 @@ function Kicker({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Title({ lines, className, as: Tag = "h2" }: { lines: [string, string]; className?: string; as?: "h1" | "h2" | "h3" }) {
+function Title({
+  lines,
+  className,
+  as: Tag = "h2",
+}: {
+  lines: [string, string];
+  className?: string;
+  as?: "h1" | "h2" | "h3";
+}) {
   return (
     // line-height inline: o tailwind-merge descarta leading-* quando vem um text-[tamanho] depois
-    <Tag className={cn("font-display font-extrabold uppercase text-balance", className)} style={{ lineHeight: 0.92 }}>
+    <Tag
+      className={cn("font-display font-extrabold uppercase text-balance", className)}
+      style={{ lineHeight: 0.92 }}
+    >
       {lines[0]}
       <br />
       <span className="text-primary">{lines[1]}</span>
@@ -228,12 +249,17 @@ function ServiceCardView({ s, badge }: { s: ServiceCard; badge?: "primary" | "co
         </span>
       ) : null}
       <span className="eyebrow text-[12px] text-primary">{s.name}</span>
-      <h4 className="mt-2.5 font-display text-[30px] font-bold uppercase leading-none">{s.promise}</h4>
+      <h4 className="mt-2.5 font-display text-[30px] font-bold uppercase leading-none">
+        {s.promise}
+      </h4>
       <p className="mt-3 text-[17px] font-semibold leading-[1.38]">{s.detail}</p>
       <p className="mt-2.5 text-[14.5px] leading-[1.45] text-muted-foreground">{s.who}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {s.chips.map((c) => (
-          <span key={c} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-[#cfcfcf]">
+          <span
+            key={c}
+            className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-[#cfcfcf]"
+          >
             {c}
           </span>
         ))}
@@ -249,11 +275,18 @@ function ServiceCardView({ s, badge }: { s: ServiceCard; badge?: "primary" | "co
 
 function ServicosPage() {
   const { state } = useDiagnostic();
-  const hasDiagnostic = state.companyName.trim().length > 0 && Object.keys(state.answers).length > 0;
-  const rec: Recommendation | null = hasDiagnostic ? getRecommendation(state.overallScore, state.answers) : null;
+  const hasDiagnostic =
+    state.companyName.trim().length > 0 && Object.keys(state.answers).length > 0;
+  const rec: Recommendation | null = hasDiagnostic
+    ? getRecommendation(state.overallScore, state.answers)
+    : null;
 
   const badgeFor = (s: ServiceCard): "primary" | "complementary" | undefined =>
-    rec?.service === s.name ? "primary" : rec?.complementary?.service === s.name ? "complementary" : undefined;
+    rec?.service === s.name
+      ? "primary"
+      : rec?.complementary?.service === s.name
+        ? "complementary"
+        : undefined;
 
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
@@ -267,8 +300,8 @@ function ServicosPage() {
           />
           <p className="mt-6 max-w-[760px] text-[clamp(17px,2vw,21px)] leading-[1.5] text-muted-foreground">
             Cada empresa chega num momento diferente. Escolha pelo{" "}
-            <b className="font-semibold text-foreground">problema que você quer resolver</b>. A gente mostra o que
-            entra, quem faz e o que você passa a ter.
+            <b className="font-semibold text-foreground">problema que você quer resolver</b>. A
+            gente mostra o que entra, quem faz e o que você passa a ter.
           </p>
           {hasDiagnostic && rec && (
             <p className="mt-4 text-sm text-primary">
@@ -299,18 +332,27 @@ function ServicosPage() {
           <div className="mb-9 flex flex-col justify-between gap-6 md:flex-row md:items-end md:gap-10">
             <div>
               <Kicker>Como a O2 trabalha</Kicker>
-              <Title lines={["Qualquer serviço", "começa pelo dado certo"]} className="mt-3.5 text-[clamp(38px,5vw,58px)]" />
+              <Title
+                lines={["Qualquer serviço", "começa pelo dado certo"]}
+                className="mt-3.5 text-[clamp(38px,5vw,58px)]"
+              />
             </div>
             <p className="max-w-[430px] text-[17px] leading-[1.5] text-muted-foreground">
-              Sem número confiável, toda decisão vira palpite. Por isso todo projeto segue o mesmo caminho.
+              Sem número confiável, toda decisão vira palpite. Por isso todo projeto segue o mesmo
+              caminho.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {METHOD.map((m, i) => (
-              <div key={m.title} className="relative rounded-2xl border border-white/5 bg-card p-7 pt-8">
+              <div
+                key={m.title}
+                className="relative rounded-2xl border border-white/5 bg-card p-7 pt-8"
+              >
                 <span className="absolute inset-x-0 top-0 h-[3px] rounded-t-2xl bg-primary" />
                 <span className="eyebrow text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2.5 font-display text-[32px] font-bold uppercase leading-none">{m.title}</h3>
+                <h3 className="mt-2.5 font-display text-[32px] font-bold uppercase leading-none">
+                  {m.title}
+                </h3>
                 <p className="mt-2.5 text-base leading-[1.5] text-muted-foreground">{m.text}</p>
                 <em className="mt-4 inline-block rounded-full border border-primary/30 px-2.5 py-1 text-xs not-italic text-primary">
                   {m.tag}
@@ -326,10 +368,14 @@ function ServicosPage() {
           <div className="mb-4 flex flex-col justify-between gap-6 md:flex-row md:items-end md:gap-10">
             <div>
               <Kicker>Escolha pelo momento</Kicker>
-              <Title lines={["Qual dessas frases", "é a sua empresa hoje?"]} className="mt-3.5 text-[clamp(38px,5vw,58px)]" />
+              <Title
+                lines={["Qual dessas frases", "é a sua empresa hoje?"]}
+                className="mt-3.5 text-[clamp(38px,5vw,58px)]"
+              />
             </div>
             <p className="max-w-[430px] text-[17px] leading-[1.5] text-muted-foreground">
-              Os serviços se combinam. O mais comum é começar pela rotina ou pela decisão, e evoluir.
+              Os serviços se combinam. O mais comum é começar pela rotina ou pela decisão, e
+              evoluir.
             </p>
           </div>
 
@@ -345,7 +391,9 @@ function ServicosPage() {
               <div>
                 <span className="eyebrow text-[11px] text-[#777]">{m.tag}</span>
                 <Title as="h3" lines={m.title} className="mt-2.5 text-[38px] leading-[0.95]" />
-                <p className="mt-3.5 text-[15.5px] italic leading-[1.5] text-foreground">“{m.quote}”</p>
+                <p className="mt-3.5 text-[15.5px] italic leading-[1.5] text-foreground">
+                  “{m.quote}”
+                </p>
               </div>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(290px,1fr))] gap-4">
                 {m.services.map((s) => (
@@ -362,7 +410,10 @@ function ServicosPage() {
           <div className="mb-9 flex flex-col justify-between gap-6 md:flex-row md:items-end md:gap-10">
             <div>
               <Kicker>CFO, Assessoria ou BPO?</Kicker>
-              <Title lines={["A dúvida mais comum,", "em uma tabela"]} className="mt-3.5 text-[clamp(38px,5vw,58px)]" />
+              <Title
+                lines={["A dúvida mais comum,", "em uma tabela"]}
+                className="mt-3.5 text-[clamp(38px,5vw,58px)]"
+              />
             </div>
             <p className="max-w-[430px] text-[17px] leading-[1.5] text-muted-foreground">
               A diferença está em quem executa e com que frequência a decisão acontece.
@@ -388,7 +439,12 @@ function ServicosPage() {
               <tbody>
                 {COMPARE.map((row, i) => (
                   <tr key={row.label}>
-                    <td className={cn("px-5 py-4 text-[15px] text-muted-foreground", i < COMPARE.length - 1 && "border-b border-white/5")}>
+                    <td
+                      className={cn(
+                        "px-5 py-4 text-[15px] text-muted-foreground",
+                        i < COMPARE.length - 1 && "border-b border-white/5",
+                      )}
+                    >
                       {row.label}
                     </td>
                     {row.values.map((v, j) => (
@@ -407,26 +463,6 @@ function ServicosPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      <section className="glass-glow px-4 pb-16">
-        <div className="mx-auto max-w-[1240px] md:px-6">
-          <div className="glass glass-green flex flex-col items-start justify-between gap-8 rounded-[20px] p-8 md:flex-row md:items-center md:p-12">
-            <div>
-              <Title lines={["Não sabe por onde começar?", "Comece pelo diagnóstico"]} className="text-[clamp(34px,4.4vw,52px)]" />
-              <p className="mt-3 max-w-[620px] text-lg leading-[1.5] text-muted-foreground">
-                Em poucos minutos você responde onde está hoje, e a gente recomenda o caminho que faz sentido para o seu
-                momento.
-              </p>
-            </div>
-            <Link
-              to="/diagnostico"
-              className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl bg-primary px-6 py-4 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Fazer o diagnóstico <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>
