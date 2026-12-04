@@ -32,8 +32,8 @@ export const Route = createFileRoute("/calculadora/turnaround")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
   { id: "forca", label: "Força Empresário!", percent: 15 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
 ];
 
 const INCLUDES = [

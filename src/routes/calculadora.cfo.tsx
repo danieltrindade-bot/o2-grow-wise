@@ -53,8 +53,8 @@ export const Route = createFileRoute("/calculadora/cfo")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
   { id: "forca", label: "Força Empresário!", percent: 10 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
 ];
 
 // Piso de tabela da recorrência completa; o desconto incide depois.

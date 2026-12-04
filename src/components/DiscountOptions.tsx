@@ -15,7 +15,7 @@ interface DiscountOptionsProps {
 /**
  * Seletor discreto de condição de desconto: só bolinhas, sem texto, para o
  * cliente não ver na tela que existe desconto. A ordem segue `options`
- * (1ª = fechamento na reunião, 2ª = Força Empresário). Clicar no ativo desliga.
+ * (1ª = Força Empresário, 2ª = fechamento na reunião). Clicar no ativo desliga.
  */
 export function DiscountOptions({ options, value, onChange }: DiscountOptionsProps) {
   return (
