@@ -23,6 +23,7 @@ import { RoiPanel } from "@/components/RoiPanel";
 import { LucroRealPanel } from "@/components/LucroRealPanel";
 import { useDiagnosticLoss } from "@/lib/roi";
 import { Row } from "@/components/calc-row";
+import { FromPrice } from "@/components/FromPrice";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
@@ -38,8 +39,8 @@ export const Route = createFileRoute("/calculadora/oxy")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 15 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 15 },
 ];
 
 // Oxy: o setup não pode ser vendido abaixo deste piso em nenhum cenário,
@@ -168,13 +169,7 @@ function OxyPage() {
                   </div>
                 </section>
 
-                <section className="glass rounded-2xl p-6">
-                  <DiscountOptions
-                    options={DISCOUNTS}
-                    value={discountId}
-                    onChange={setDiscountId}
-                  />
-                </section>
+                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
               </div>
 
               <aside className="glass glass-green rounded-2xl p-6">
@@ -201,6 +196,12 @@ function OxyPage() {
                       <div className="flex items-center gap-2 text-primary text-xs uppercase tracking-wider">
                         <CreditCard className="h-4 w-4" /> No cartão
                       </div>
+                      <FromPrice
+                        full={projectTotal / 12}
+                        final={parcela}
+                        prefix="12x de "
+                        className="mt-1"
+                      />
                       <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
                         12x de {formatBRL(animatedParcela)}
                       </p>

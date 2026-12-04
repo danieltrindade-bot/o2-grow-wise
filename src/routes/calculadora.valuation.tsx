@@ -13,6 +13,7 @@ import { useCountUp } from "@/components/calc-ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LossSummaryPanel } from "@/components/LossSummaryPanel";
 import { Row } from "@/components/calc-row";
+import { FromPrice } from "@/components/FromPrice";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
@@ -27,8 +28,8 @@ export const Route = createFileRoute("/calculadora/valuation")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 15 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 15 },
 ];
 
 const INCLUDES = [
@@ -113,9 +114,7 @@ function ValuationPage() {
               </div>
             </section>
 
-            <section className="glass rounded-2xl p-6">
-              <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
-            </section>
+            <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
           </div>
 
           <aside className="glass glass-green rounded-2xl p-6">
@@ -137,6 +136,11 @@ function ValuationPage() {
 
                 <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-5">
                   <p className="text-xs uppercase tracking-wider text-primary">Valor total</p>
+                  <FromPrice
+                    full={Math.max(quote.subtotal, valorFinal)}
+                    final={valorFinal}
+                    className="mt-1"
+                  />
                   <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
                     {formatBRL(animatedFinal)}
                   </p>

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { useCountUp } from "@/components/calc-ui";
+import { FromPrice } from "@/components/FromPrice";
 import { formatBRL } from "@/lib/format";
 import { cents, firstYearMonthly } from "@/lib/pricing-shared";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,9 @@ interface Props {
   setupParcel: number;
   monthly: number;
   installments?: number;
+  /** Valores sem desconto, para mostrar "de X por Y". */
+  setupParcelFull?: number;
+  monthlyFull?: number;
 }
 
 export function SetupMonthlySummary({
@@ -17,21 +21,36 @@ export function SetupMonthlySummary({
   setupParcel,
   monthly,
   installments = 12,
+  setupParcelFull = setupParcel,
+  monthlyFull = monthly,
 }: Props) {
   const total = firstYearMonthly(setupParcel, monthly);
+  const totalFull = firstYearMonthly(setupParcelFull, monthlyFull);
   const animatedSetup = useCountUp(cents(setupParcel));
   const animatedMonthly = useCountUp(cents(monthly));
   const animatedTotal = useCountUp(total);
 
   return (
     <div className="rounded-xl border border-primary/40 bg-primary/10 p-5">
-      <Line label={`Setup ${installments}x no cartão`} value={animatedSetup} />
-      <Line label={`Mensalidade ${serviceName}`} value={animatedMonthly} className="mt-3" />
+      <Line
+        label={`Setup ${installments}x no cartão`}
+        value={animatedSetup}
+        target={cents(setupParcel)}
+        full={cents(setupParcelFull)}
+      />
+      <Line
+        label={`Mensalidade ${serviceName}`}
+        value={animatedMonthly}
+        target={cents(monthly)}
+        full={cents(monthlyFull)}
+        className="mt-4"
+      />
 
       <div className="mt-4 border-t border-primary/30 pt-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
           Total mensal no 1º ano
         </p>
+        <FromPrice full={totalFull} final={total} suffix="/mês" className="mt-1" />
         <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
           {formatBRL(animatedTotal)}
           <span className="text-sm font-normal text-primary/70">/mês</span>
@@ -46,13 +65,31 @@ export function SetupMonthlySummary({
   );
 }
 
-function Line({ label, value, className }: { label: string; value: number; className?: string }) {
+function Line({
+  label,
+  value,
+  target,
+  full,
+  className,
+}: {
+  label: string;
+  value: number;
+  target: number;
+  full: number;
+  className?: string;
+}) {
+  const discounted = full - target > 0.005;
   return (
-    <div className={cn("flex items-baseline justify-between gap-3", className)}>
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="shrink-0 whitespace-nowrap text-lg font-semibold tabular-nums">
-        {formatBRL(value)}
-        <span className="text-xs font-normal text-muted-foreground">/mês</span>
+    <div className={cn("flex items-end justify-between gap-3", className)}>
+      <span className="text-base text-muted-foreground pb-0.5">{label}</span>
+      <span className="shrink-0 text-right">
+        {discounted && (
+          <s className="block text-xs text-muted-foreground tabular-nums">{formatBRL(full)}</s>
+        )}
+        <span className="whitespace-nowrap text-2xl md:text-[26px] font-semibold tabular-nums">
+          {formatBRL(value)}
+          <span className="text-sm font-normal text-muted-foreground">/mês</span>
+        </span>
       </span>
     </div>
   );

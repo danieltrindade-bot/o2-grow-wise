@@ -53,11 +53,11 @@ export const Route = createFileRoute("/calculadora/cfo")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 10 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 10 },
 ];
 
-// Piso de tabela da recorrência completa (inclui governança); o desconto incide depois.
+// Piso de tabela da recorrência completa; o desconto incide depois.
 const CFO_MINIMUM = 8411;
 
 function lookupCFOBase(rules: CFOBaseRule[], annualRevenue: number): number {
@@ -91,7 +91,6 @@ function CalculadoraCFOPage() {
   const [monthlyRevenue, setMonthlyRevenue] = useState<number>(0);
   const [cnpjCount, setCnpjCount] = useState<number>(1);
   const [segmentType, setSegmentType] = useState<SegmentType>("mesmo");
-  const [governanceType, setGovernanceType] = useState<string>("simples");
   const [discountId, setDiscountId] = useState("none");
   const complexity = [2, 2, 2, 2, 2, 2];
 
@@ -123,15 +122,11 @@ function CalculadoraCFOPage() {
     const r = data.segment.find((s) => s.segment_type === segmentType);
     return r ? Number(r.adjustment) : 0;
   }, [data, cnpjCount, segmentType]);
-  const governanceFee = useMemo(() => {
-    const r = data?.governance.find((g) => g.governance_type === governanceType);
-    return r ? Number(r.fee) : 0;
-  }, [data, governanceType]);
 
   const subtotalRecorrencia = basePrice * cnpjMultiplier * cf.factor;
   const recorrenciaSemDesconto = Math.max(
     CFO_MINIMUM,
-    subtotalRecorrencia * (1 + segmentAdj / 100) + governanceFee,
+    subtotalRecorrencia * (1 + segmentAdj / 100),
   );
 
   const discount = DISCOUNTS.find((d) => d.id === discountId)!;
@@ -202,8 +197,8 @@ function CalculadoraCFOPage() {
 
         {data && (
           <>
-            <div className="glass-glow grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 space-y-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="space-y-6">
                 <section className="glass rounded-2xl p-7">
                   <h2 className="text-lg font-semibold mb-4">Parâmetros</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -251,38 +246,13 @@ function CalculadoraCFOPage() {
                         <p className="text-xs text-muted-foreground">Disponível com 2+ CNPJs</p>
                       )}
                     </div>
-                    <div className="md:col-span-2 space-y-2">
-                      <Label className="flex items-center gap-2">
-                        Tipo de governança <InfoTooltip text={TOOLTIPS.governanca} />
-                      </Label>
-                      <Select value={governanceType} onValueChange={setGovernanceType}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {data.governance.map((g) => (
-                            <SelectItem key={g.governance_type} value={g.governance_type}>
-                              {g.governance_type.charAt(0).toUpperCase() +
-                                g.governance_type.slice(1)}
-                              {Number(g.fee) > 0 ? " (+ taxa)" : ""}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
                   </div>
                 </section>
 
-                <section className="glass rounded-2xl p-6">
-                  <DiscountOptions
-                    options={DISCOUNTS}
-                    value={discountId}
-                    onChange={setDiscountId}
-                  />
-                </section>
+                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
               </div>
 
-              <aside className="lg:col-span-1">
+              <aside>
                 <div className="lg:sticky lg:top-6 glass glass-green rounded-2xl overflow-hidden">
                   {showPrices ? (
                     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -292,6 +262,8 @@ function CalculadoraCFOPage() {
                           serviceName="CFO"
                           setupParcel={setupParcela}
                           monthly={finalRecorrencia}
+                          setupParcelFull={setupResult.total / 12}
+                          monthlyFull={recorrenciaSemDesconto}
                         />
                         <PriceBreakdown>
                           <Tabs defaultValue="recorrencia" className="w-full">
@@ -316,7 +288,6 @@ function CalculadoraCFOPage() {
                                 label="Ajuste segmento"
                                 value={cnpjCount > 1 ? `+${segmentAdj}%` : "—"}
                               />
-                              <Row label="Taxa governança" value={formatBRL(governanceFee)} />
                               {discount.percent > 0 && (
                                 <Row
                                   label={`Desconto (${discount.percent}%)`}
@@ -381,7 +352,6 @@ function CalculadoraCFOPage() {
                                 ],
                                 ["Complexidade", `${cf.label} ×${cf.factor} (${complexityScore})`],
                                 ["Ajuste segmento", cnpjCount > 1 ? `+${segmentAdj}%` : "—"],
-                                ["Taxa governança", formatBRL(governanceFee)],
                                 ...(discount.percent > 0
                                   ? [
                                       [

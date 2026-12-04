@@ -149,22 +149,22 @@ export function ProposalActions({
       </div>
 
       {!noClosing && (
-      <label className="flex items-center gap-2 text-sm cursor-pointer">
-        <input
-          type="checkbox"
-          checked={useClosing}
-          onChange={(e) => setOverrideUse(e.target.checked)}
-          className="accent-primary h-4 w-4"
-        />
-        Mostrar condição especial de fechamento
-      </label>
+        <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+          <input
+            type="checkbox"
+            checked={useClosing}
+            onChange={(e) => setOverrideUse(e.target.checked)}
+            className="accent-primary h-3.5 w-3.5"
+          />
+          Incluir condição na proposta
+        </label>
       )}
 
       {suggestedClosing && (
         <p className="text-xs text-primary -mt-2">
           {useClosing
-            ? `Preenchida por "${suggestionLabel ?? "desconto da calculadora"}". A proposta mostra o valor de tabela riscado.`
-            : `Há um desconto ativo ("${suggestionLabel ?? "desconto da calculadora"}") que não vai aparecer como condição especial.`}
+            ? "Preenchida com o desconto da calculadora. A proposta mostra o valor de tabela riscado."
+            : "Há um desconto ativo que não vai aparecer na proposta."}
         </p>
       )}
 

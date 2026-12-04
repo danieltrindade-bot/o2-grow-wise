@@ -51,8 +51,8 @@ export const Route = createFileRoute("/calculadora/coordenador")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 15 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 15 },
 ];
 
 const PERFIS: { id: CoordPerfil; label: string; desc: string }[] = [
@@ -249,13 +249,7 @@ function CoordenadorPage() {
                   </div>
                 </section>
 
-                <section className="glass rounded-2xl p-7">
-                  <DiscountOptions
-                    options={DISCOUNTS}
-                    value={discountId}
-                    onChange={setDiscountId}
-                  />
-                </section>
+                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
               </div>
 
               <aside className="glass glass-green rounded-2xl p-7">
@@ -267,6 +261,8 @@ function CoordenadorPage() {
                         serviceName="Coordenador"
                         setupParcel={parcela12x}
                         monthly={mensalComDesconto}
+                        setupParcelFull={Math.max(setupComDesconto, setupRes.total) / 12}
+                        monthlyFull={Math.max(mensalComDesconto, fase2)}
                       />
                     </div>
 

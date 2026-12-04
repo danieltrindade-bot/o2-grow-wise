@@ -12,32 +12,32 @@ interface DiscountOptionsProps {
   onChange: (id: string) => void;
 }
 
-/** Botões de condição de desconto. Clicar no ativo volta para "none". */
+/**
+ * Seletor discreto de condição de desconto: só bolinhas, sem texto, para o
+ * cliente não ver na tela que existe desconto. A ordem segue `options`
+ * (1ª = fechamento na reunião, 2ª = Força Empresário). Clicar no ativo desliga.
+ */
 export function DiscountOptions({ options, value, onChange }: DiscountOptionsProps) {
   return (
-    <div className="space-y-2">
+    <div className="flex justify-end gap-2.5 px-3">
       {options
         .filter((o) => o.percent > 0)
-        .map((o) => {
+        .map((o, i) => {
           const active = value === o.id;
           return (
             <button
               key={o.id}
               type="button"
+              aria-label={`Opção ${i + 1}`}
+              aria-pressed={active}
               onClick={() => onChange(active ? "none" : o.id)}
               className={cn(
-                "flex w-full items-center gap-3 rounded-xl border bg-background p-3 cursor-pointer text-left",
-                active ? "border-primary bg-primary/10" : "border-border",
+                "h-3.5 w-3.5 rounded-full border transition-colors",
+                active
+                  ? "border-primary bg-primary"
+                  : "border-white/15 bg-transparent hover:border-white/30",
               )}
-            >
-              <span
-                className={cn(
-                  "h-4 w-4 rounded-full border-2 shrink-0",
-                  active ? "border-primary bg-primary" : "border-muted-foreground",
-                )}
-              />
-              <span className="text-sm">{o.label}</span>
-            </button>
+            />
           );
         })}
     </div>

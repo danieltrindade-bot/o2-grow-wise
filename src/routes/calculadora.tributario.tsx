@@ -12,6 +12,7 @@ import { useCountUp } from "@/components/calc-ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LossSummaryPanel } from "@/components/LossSummaryPanel";
 import { Row } from "@/components/calc-row";
+import { FromPrice } from "@/components/FromPrice";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { ProductPresentation } from "@/components/ProductPresentation";
@@ -61,8 +62,8 @@ function getFaixaLabel(revenue: number): string {
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 15 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 15 },
 ];
 
 const INCLUDES_COMPLETO = [
@@ -210,9 +211,7 @@ function TributarioPage() {
               })}
             </section>
 
-            <section className="glass rounded-2xl p-6 space-y-3">
-              <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
-            </section>
+            <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
           </div>
 
           <aside className="glass glass-green rounded-2xl p-6">
@@ -244,6 +243,12 @@ function TributarioPage() {
                   <div className="flex items-center gap-2 text-primary text-xs uppercase tracking-wider">
                     <CreditCard className="h-4 w-4" /> 12x no cartão de crédito
                   </div>
+                  <FromPrice
+                    full={total6m / 12}
+                    final={parcela12x}
+                    suffix="/mês"
+                    className="mt-1"
+                  />
                   <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
                     {formatBRL(animatedParcela)}
                     <span className="text-sm font-normal text-primary/70">/mês</span>

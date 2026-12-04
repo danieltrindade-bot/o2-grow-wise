@@ -41,8 +41,8 @@ export const Route = createFileRoute("/calculadora/assessoria")({
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 10 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 10 },
 ];
 
 const INCLUDES = [
@@ -198,13 +198,7 @@ function AssessoriaPage() {
                   </div>
                 </section>
 
-                <section className="glass rounded-2xl p-6">
-                  <DiscountOptions
-                    options={DISCOUNTS}
-                    value={discountId}
-                    onChange={setDiscountId}
-                  />
-                </section>
+                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
               </div>
 
               <aside className="glass glass-green rounded-2xl p-6">
@@ -216,6 +210,8 @@ function AssessoriaPage() {
                         serviceName="Assessoria"
                         setupParcel={setupParcela}
                         monthly={valorFinal}
+                        setupParcelFull={Math.max(setupComDesconto, setupResult.total) / 12}
+                        monthlyFull={Math.max(valorFinal, valorMensal)}
                       />
                     </div>
 

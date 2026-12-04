@@ -35,8 +35,8 @@ type TierKey = "tier1" | "tier2" | "tier3";
 
 const DISCOUNTS = [
   { id: "none", label: "Sem desconto", percent: 0 },
-  { id: "meeting", label: "Condição de fechamento na reunião", percent: 15 },
-  { id: "forca", label: "Força Empresário!", percent: 18 },
+  { id: "meeting", label: "Condição de fechamento na reunião", percent: 18 },
+  { id: "forca", label: "Força Empresário!", percent: 15 },
 ];
 
 function CalculadoraBPOPage() {
@@ -159,8 +159,8 @@ function CalculadoraBPOPage() {
               )}
             </div>
 
-            <div className="glass-glow grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 space-y-6">
+            <div className="glass-glow grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="space-y-6">
                 <section className="glass rounded-2xl p-7">
                   <h2 className="text-lg font-semibold mb-4">Dados do Cliente</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -226,16 +226,10 @@ function CalculadoraBPOPage() {
                   </div>
                 </section>
 
-                <section className="glass rounded-2xl p-7">
-                  <DiscountOptions
-                    options={DISCOUNTS}
-                    value={discountId}
-                    onChange={setDiscountId}
-                  />
-                </section>
+                <DiscountOptions options={DISCOUNTS} value={discountId} onChange={setDiscountId} />
               </div>
 
-              <aside className="lg:col-span-1">
+              <aside>
                 <div className="lg:sticky lg:top-6 glass glass-green rounded-2xl p-7">
                   <p className="eyebrow text-[11px] text-primary">Proposta</p>
                   <h2 className="text-xl font-bold mt-1">{clientName || "Cliente"}</h2>
@@ -253,6 +247,8 @@ function CalculadoraBPOPage() {
                             setupParcel={setupParcelaFinal}
                             monthly={mensalBpoFinal}
                             installments={setupInstallments}
+                            setupParcelFull={setupNaMensalidade}
+                            monthlyFull={valorMensalBPO}
                           />
                           <PriceBreakdown>
                             <dl className="space-y-2 text-sm">
