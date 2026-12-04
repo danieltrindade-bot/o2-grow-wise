@@ -36,6 +36,8 @@ import { useDiagnosticLoss } from "@/lib/roi";
 import { Row } from "@/components/calc-row";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
+import { SetupMonthlySummary } from "@/components/SetupMonthlySummary";
+import { firstYearMonthly } from "@/lib/pricing-shared";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
@@ -260,35 +262,22 @@ function CoordenadorPage() {
                 <p className="eyebrow text-[11px] text-primary">Investimento</p>
                 {showPrices ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <Row label="Perfil" value={perfilInfo.label} />
-                    <Row label="Setup (valor único)" value={formatBRL(setupComDesconto)} bold />
-
-                    <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-5">
-                      <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                        Setup · 12x no cartão
-                      </p>
-                      <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
-                        {formatBRL(parcela12x)}
-                        <span className="text-sm font-normal text-primary/70">/mês</span>
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Valor total: {formatBRL(setupComDesconto)}
-                      </p>
+                    <div className="mt-3">
+                      <SetupMonthlySummary
+                        serviceName="Coordenador"
+                        setupParcel={parcela12x}
+                        monthly={mensalComDesconto}
+                      />
                     </div>
 
-                    <div className="mt-3 rounded-xl bg-card border border-border p-5">
-                      <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
-                        Mensalidade · recorrência
-                      </p>
-                      <p className="text-2xl md:text-3xl font-bold mt-1 tabular-nums">
-                        {formatBRL(mensalComDesconto)}
-                        <span className="text-sm font-normal text-muted-foreground">/mês</span>
-                      </p>
+                    <div className="mt-4">
+                      <Row label="Perfil" value={perfilInfo.label} />
+                      <Row label="Setup (valor total)" value={formatBRL(setupComDesconto)} />
                       {discount.percent > 0 && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Desconto {discount.percent}%: -{formatBRL(fase2 - mensalComDesconto)}/mês
-                          (de {formatBRL(fase2)})
-                        </p>
+                        <Row
+                          label={`Desconto na mensalidade (${discount.percent}%)`}
+                          value={`-${formatBRL(fase2 - mensalComDesconto)}/mês`}
+                        />
                       )}
                     </div>
 
@@ -406,8 +395,8 @@ function CoordenadorPage() {
       </div>
 
       <MobilePriceSummary
-        label="Mensalidade"
-        value={formatBRL(mensalComDesconto)}
+        label="Total mensal 1º ano"
+        value={formatBRL(firstYearMonthly(parcela12x, mensalComDesconto))}
         visible={showPrices}
         onReveal={() => setShowPrices(true)}
       />

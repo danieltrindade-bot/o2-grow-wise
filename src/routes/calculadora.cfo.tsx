@@ -32,6 +32,8 @@ import { useDiagnosticLoss } from "@/lib/roi";
 import { Row } from "@/components/calc-row";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
+import { PriceBreakdown, SetupMonthlySummary } from "@/components/SetupMonthlySummary";
+import { firstYearMonthly } from "@/lib/pricing-shared";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { ProposalActions } from "@/components/ProposalActions";
@@ -146,7 +148,7 @@ function CalculadoraCFOPage() {
 
   const setupComDesconto = setupResult.total * (1 - discount.percent / 100);
   const setupParcela = setupComDesconto / 12;
-  const totalMensal = finalRecorrencia + setupParcela;
+  const totalMensal = firstYearMonthly(setupParcela, finalRecorrencia);
   const [showPrices, setShowPrices] = useState(false);
   const [showDireto, setShowDireto] = useState(false);
 
@@ -284,97 +286,79 @@ function CalculadoraCFOPage() {
                 <div className="lg:sticky lg:top-6 glass glass-green rounded-2xl overflow-hidden">
                   {showPrices ? (
                     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                      <Tabs defaultValue="recorrencia" className="w-full">
-                        <div className="px-5 pt-5">
-                          <TabsList className="grid grid-cols-2 w-full">
-                            <TabsTrigger value="recorrencia">Recorrência</TabsTrigger>
-                            <TabsTrigger value="setup">Setup</TabsTrigger>
-                          </TabsList>
-                        </div>
+                      <div className="px-5 pt-5 pb-5">
+                        <p className="eyebrow text-[11px] text-primary mb-3">Investimento</p>
+                        <SetupMonthlySummary
+                          serviceName="CFO"
+                          setupParcel={setupParcela}
+                          monthly={finalRecorrencia}
+                        />
+                        <PriceBreakdown>
+                          <Tabs defaultValue="recorrencia" className="w-full">
+                            <div>
+                              <TabsList className="grid grid-cols-2 w-full">
+                                <TabsTrigger value="recorrencia">Recorrência</TabsTrigger>
+                                <TabsTrigger value="setup">Setup</TabsTrigger>
+                              </TabsList>
+                            </div>
 
-                        <TabsContent value="recorrencia" className="p-5 space-y-4 mt-0">
-                          <Row label="Preço base" value={formatBRL(basePrice)} />
-                          <Row
-                            label="Multiplicador CNPJ"
-                            value={`×${cnpjMultiplier.toFixed(2)} (${cnpjCount})`}
-                          />
-                          <Row
-                            label="Complexidade"
-                            value={`${cf.label} ×${cf.factor} (${complexityScore})`}
-                          />
-                          <Row
-                            label="Ajuste segmento"
-                            value={cnpjCount > 1 ? `+${segmentAdj}%` : "—"}
-                          />
-                          <Row label="Taxa governança" value={formatBRL(governanceFee)} />
-                          {discount.percent > 0 && (
-                            <Row
-                              label={`Desconto (${discount.percent}%)`}
-                              value={`-${formatBRL(recorrenciaSemDesconto - finalRecorrencia)}`}
-                            />
-                          )}
+                            <TabsContent value="recorrencia" className="pt-4 space-y-1 mt-0">
+                              <Row label="Preço base" value={formatBRL(basePrice)} />
+                              <Row
+                                label="Multiplicador CNPJ"
+                                value={`×${cnpjMultiplier.toFixed(2)} (${cnpjCount})`}
+                              />
+                              <Row
+                                label="Complexidade"
+                                value={`${cf.label} ×${cf.factor} (${complexityScore})`}
+                              />
+                              <Row
+                                label="Ajuste segmento"
+                                value={cnpjCount > 1 ? `+${segmentAdj}%` : "—"}
+                              />
+                              <Row label="Taxa governança" value={formatBRL(governanceFee)} />
+                              {discount.percent > 0 && (
+                                <Row
+                                  label={`Desconto (${discount.percent}%)`}
+                                  value={`-${formatBRL(recorrenciaSemDesconto - finalRecorrencia)}`}
+                                />
+                              )}
+                              <Row label="Valor mensal" value={formatBRL(finalRecorrencia)} bold />
+                            </TabsContent>
 
-                          <div className="mt-3 rounded-xl bg-primary/15 border border-primary p-4">
-                            <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                              Valor mensal
-                            </p>
-                            <p className="text-3xl font-bold text-primary mt-1 tabular-nums">
-                              {formatBRL(finalRecorrencia)}
-                            </p>
-                          </div>
-                        </TabsContent>
-
-                        <TabsContent value="setup" className="p-5 space-y-4 mt-0">
-                          <Row
-                            label="Classificação"
-                            value={setupResult.classification === "padrao" ? "Padrão" : "Complexo"}
-                          />
-                          <Row label="Setup base" value={formatBRL(setupResult.base)} />
-                          <Row
-                            label="Adicional por segmento"
-                            value={
-                              setupResult.surcharge > 0 ? formatBRL(setupResult.surcharge) : "—"
-                            }
-                          />
-                          <Row
-                            label="Valor total setup"
-                            value={formatBRL(setupResult.total)}
-                            bold
-                          />
-                          {discount.percent > 0 && (
-                            <Row
-                              label={`Desconto (${discount.percent}%)`}
-                              value={`-${formatBRL(setupResult.total - setupComDesconto)}`}
-                            />
-                          )}
-
-                          <div className="mt-3 rounded-xl bg-primary/15 border border-primary p-4">
-                            <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                              Setup em 12x no cartão
-                            </p>
-                            <p className="text-3xl font-bold text-primary mt-1 tabular-nums">
-                              {formatBRL(setupParcela)}
-                              <span className="text-sm font-normal text-primary/70">/mês</span>
-                            </p>
-                          </div>
-                        </TabsContent>
-                      </Tabs>
-
-                      <div className="px-5 pb-5">
-                        <div className="rounded-xl bg-primary/15 border border-primary p-4">
-                          <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                            Investimento mensal total
-                          </p>
-                          <p className="text-3xl font-bold text-primary mt-1 tabular-nums">
-                            {formatBRL(totalMensal)}
-                          </p>
-                          <div className="mt-2 text-xs text-primary/70 space-y-0.5">
-                            <p>
-                              Recorrência: {formatBRL(finalRecorrencia)} + Setup 12x no cartão:{" "}
-                              {formatBRL(setupParcela)}
-                            </p>
-                          </div>
-                        </div>
+                            <TabsContent value="setup" className="pt-4 space-y-1 mt-0">
+                              <Row
+                                label="Classificação"
+                                value={
+                                  setupResult.classification === "padrao" ? "Padrão" : "Complexo"
+                                }
+                              />
+                              <Row label="Setup base" value={formatBRL(setupResult.base)} />
+                              <Row
+                                label="Adicional por segmento"
+                                value={
+                                  setupResult.surcharge > 0 ? formatBRL(setupResult.surcharge) : "—"
+                                }
+                              />
+                              <Row
+                                label="Valor total setup"
+                                value={formatBRL(setupResult.total)}
+                                bold
+                              />
+                              {discount.percent > 0 && (
+                                <Row
+                                  label={`Desconto (${discount.percent}%)`}
+                                  value={`-${formatBRL(setupResult.total - setupComDesconto)}`}
+                                />
+                              )}
+                              <Row
+                                label="Setup em 12x no cartão"
+                                value={`${formatBRL(setupParcela)}/mês`}
+                                bold
+                              />
+                            </TabsContent>
+                          </Tabs>
+                        </PriceBreakdown>
                         <RoiPanel investmentMonthly={totalMensal} />
                         <LucroRealPanel
                           items={[
@@ -473,7 +457,7 @@ function CalculadoraCFOPage() {
       </div>
 
       <MobilePriceSummary
-        label="Investimento mensal total"
+        label="Total mensal 1º ano"
         value={formatBRL(totalMensal)}
         visible={showPrices}
         onReveal={() => setShowPrices(true)}

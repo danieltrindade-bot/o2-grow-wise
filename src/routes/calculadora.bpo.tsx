@@ -17,6 +17,8 @@ import { LucroRealPanel } from "@/components/LucroRealPanel";
 import { useDiagnosticLoss } from "@/lib/roi";
 import { Row } from "@/components/calc-row";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
+import { PriceBreakdown, SetupMonthlySummary } from "@/components/SetupMonthlySummary";
+import { cents } from "@/lib/pricing-shared";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { ProposalActions } from "@/components/ProposalActions";
@@ -82,6 +84,12 @@ function CalculadoraBPOPage() {
   const discount = DISCOUNTS.find((d) => d.id === discountId)!;
   const BPO_MINIMUM = 2897;
   const valorComDesconto = Math.max(BPO_MINIMUM, valorMensalTotal * (1 - discount.percent / 100));
+  // Desconto e piso valem sobre a soma; na tela cada parte leva a mesma proporção.
+  const setupNaMensalidade = data?.setup?.add_to_monthly ? valorMensalSetup : 0;
+  const setupInstallments = data?.setup?.installments ?? 12;
+  const fatorFinal = valorMensalTotal > 0 ? valorComDesconto / valorMensalTotal : 1;
+  const setupParcelaFinal = cents(setupNaMensalidade * fatorFinal);
+  const mensalBpoFinal = cents(valorComDesconto) - setupParcelaFinal;
   const [showPrices, setShowPrices] = useState(false);
   const [showDireto, setShowDireto] = useState(false);
 
@@ -238,25 +246,55 @@ function CalculadoraBPOPage() {
                   <div className="my-5 border-t border-border" />
                   {showPrices ? (
                     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                      <dl className="space-y-2 text-sm">
-                        <Row label="Valor mensal BPO" value={formatBRL(valorMensalBPO)} />
-                        {data.setup?.add_to_monthly && (
-                          <Row
-                            label={`Setup mensal (${data.setup.installments}x no cartão)`}
-                            value={formatBRL(valorMensalSetup)}
+                      {setupParcelaFinal > 0 ? (
+                        <>
+                          <SetupMonthlySummary
+                            serviceName="BPO"
+                            setupParcel={setupParcelaFinal}
+                            monthly={mensalBpoFinal}
+                            installments={setupInstallments}
                           />
-                        )}
-                        <Row label="Subtotal mensal" value={formatBRL(valorMensalTotal)} bold />
-                        <Row label="Desconto aplicado" value={`${discount.percent}%`} />
-                      </dl>
-                      <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-4">
-                        <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
-                          Valor final mensal
-                        </p>
-                        <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
-                          {formatBRL(valorComDesconto)}
-                        </p>
-                      </div>
+                          <PriceBreakdown>
+                            <dl className="space-y-2 text-sm">
+                              <Row label="Valor mensal BPO" value={formatBRL(valorMensalBPO)} />
+                              {data.setup?.add_to_monthly && (
+                                <Row
+                                  label={`Setup mensal (${data.setup.installments}x no cartão)`}
+                                  value={formatBRL(valorMensalSetup)}
+                                />
+                              )}
+                              <Row
+                                label="Subtotal mensal"
+                                value={formatBRL(valorMensalTotal)}
+                                bold
+                              />
+                              <Row label="Desconto aplicado" value={`${discount.percent}%`} />
+                            </dl>
+                          </PriceBreakdown>
+                        </>
+                      ) : (
+                        <>
+                          <dl className="space-y-2 text-sm">
+                            <Row label="Valor mensal BPO" value={formatBRL(valorMensalBPO)} />
+                            {data.setup?.add_to_monthly && (
+                              <Row
+                                label={`Setup mensal (${data.setup.installments}x no cartão)`}
+                                value={formatBRL(valorMensalSetup)}
+                              />
+                            )}
+                            <Row label="Subtotal mensal" value={formatBRL(valorMensalTotal)} bold />
+                            <Row label="Desconto aplicado" value={`${discount.percent}%`} />
+                          </dl>
+                          <div className="mt-5 rounded-xl bg-primary/15 border border-primary p-4">
+                            <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary">
+                              Valor final mensal
+                            </p>
+                            <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
+                              {formatBRL(valorComDesconto)}
+                            </p>
+                          </div>
+                        </>
+                      )}
                       <RoiPanel investmentMonthly={valorComDesconto} />
                       <LucroRealPanel
                         items={[{ label: "Valor mensal", value: valorComDesconto }]}
@@ -333,7 +371,7 @@ function CalculadoraBPOPage() {
       </div>
 
       <MobilePriceSummary
-        label="Valor final mensal"
+        label={setupParcelaFinal > 0 ? "Total mensal 1º ano" : "Valor final mensal"}
         value={formatBRL(valorComDesconto)}
         visible={showPrices}
         onReveal={() => setShowPrices(true)}

@@ -36,7 +36,11 @@ export function lookupBaseFromRules(
   const sorted = [...rules].sort((a, b) => a.min_revenue - b.min_revenue);
   for (const r of sorted) {
     const max = Number(r.max_revenue);
-    if (r.max_revenue === null || monthlyRevenue < max || (inclusiveMax && monthlyRevenue === max)) {
+    if (
+      r.max_revenue === null ||
+      monthlyRevenue < max ||
+      (inclusiveMax && monthlyRevenue === max)
+    ) {
       return Number(classification === "padrao" ? r.price_standard : r.price_complex);
     }
   }
@@ -138,3 +142,10 @@ export function calcCoordenadorPrice(perfil: CoordPerfil, nivel: CoordNivel): Co
 }
 
 export { formatBRL } from "./format";
+
+export const cents = (v: number) => Math.round(v * 100) / 100;
+
+/** Setup parcel + monthly fee, rounded to cents so the shown parts always add up. */
+export function firstYearMonthly(setupParcel: number, monthly: number): number {
+  return cents(cents(setupParcel) + cents(monthly));
+}

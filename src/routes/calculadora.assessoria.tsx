@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { CurrencyInput } from "@/components/ui/currency-input";
 import { calcSetupPriceFromRules, formatBRL, type SegmentType } from "@/lib/pricing-shared";
 import { useAssessoriaPricing, useSetupPricing, type AssessoriaRule } from "@/hooks/use-pricing";
-import { CalcLoadingSkeleton, ErrorState, useCountUp } from "@/components/calc-ui";
+import { CalcLoadingSkeleton, ErrorState } from "@/components/calc-ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LossSummaryPanel } from "@/components/LossSummaryPanel";
 import { RoiPanel } from "@/components/RoiPanel";
@@ -25,6 +25,8 @@ import { useDiagnosticLoss } from "@/lib/roi";
 import { Row } from "@/components/calc-row";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
+import { PriceBreakdown, SetupMonthlySummary } from "@/components/SetupMonthlySummary";
+import { firstYearMonthly } from "@/lib/pricing-shared";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
@@ -102,8 +104,7 @@ function AssessoriaPage() {
     setupResult.total * (1 - discount.percent / 100),
   );
   const setupParcela = setupComDesconto / 12;
-  const totalMensal = valorFinal + setupParcela;
-  const animatedTotal = useCountUp(totalMensal);
+  const totalMensal = firstYearMonthly(setupParcela, valorFinal);
   const [showPrices, setShowPrices] = useState(false);
   const [showDireto, setShowDireto] = useState(false);
 
@@ -210,63 +211,58 @@ function AssessoriaPage() {
                 <p className="eyebrow text-[11px] text-primary">Investimento mensal</p>
                 {showPrices ? (
                   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <div className="mt-3 rounded-xl bg-primary/15 border border-primary p-5">
-                      <p className="text-xs uppercase tracking-wider text-primary">
-                        Valor mensal + setup
-                      </p>
-                      <p className="text-3xl md:text-4xl font-bold text-primary mt-1 tabular-nums">
-                        {formatBRL(animatedTotal)}
-                      </p>
-                      <p className="mt-2 text-xs text-primary/70">
-                        Mensalidade {formatBRL(valorFinal)} + setup 12x no cartão{" "}
-                        {formatBRL(setupParcela)}
-                      </p>
+                    <div className="mt-3">
+                      <SetupMonthlySummary
+                        serviceName="Assessoria"
+                        setupParcel={setupParcela}
+                        monthly={valorFinal}
+                      />
                     </div>
 
-                    <p className="mt-6 text-xs uppercase tracking-wider text-primary">
-                      Mensalidade
-                    </p>
-                    <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
-                    <Row label="Preço base" value={formatBRL(baseP)} />
-                    <Row
-                      label="Ajuste CNPJs"
-                      value={
-                        cnpjCount > 1
-                          ? `+${formatBRL(ajusteCnpj)} (${cnpjCount - 1} adicional${cnpjCount - 1 > 1 ? "is" : ""})`
-                          : "—"
-                      }
-                    />
-                    <Row label="Subtotal mensal" value={formatBRL(valorMensal)} />
-                    {discount.percent > 0 && (
+                    <PriceBreakdown>
+                      <p className="text-xs uppercase tracking-wider text-primary">Mensalidade</p>
+                      <Row label="Faixa de faturamento" value={tier?.label ?? "—"} />
+                      <Row label="Preço base" value={formatBRL(baseP)} />
                       <Row
-                        label={`Desconto (${discount.percent}%)`}
-                        value={`-${formatBRL(valorMensal - valorFinal)}`}
+                        label="Ajuste CNPJs"
+                        value={
+                          cnpjCount > 1
+                            ? `+${formatBRL(ajusteCnpj)} (${cnpjCount - 1} adicional${cnpjCount - 1 > 1 ? "is" : ""})`
+                            : "—"
+                        }
                       />
-                    )}
-                    <Row label="Valor mensal" value={formatBRL(valorFinal)} bold />
+                      <Row label="Subtotal mensal" value={formatBRL(valorMensal)} />
+                      {discount.percent > 0 && (
+                        <Row
+                          label={`Desconto (${discount.percent}%)`}
+                          value={`-${formatBRL(valorMensal - valorFinal)}`}
+                        />
+                      )}
+                      <Row label="Valor mensal" value={formatBRL(valorFinal)} bold />
 
-                    <p className="mt-6 text-xs uppercase tracking-wider text-primary">Setup</p>
-                    <Row
-                      label="Classificação"
-                      value={setupResult.classification === "padrao" ? "Padrão" : "Complexo"}
-                    />
-                    <Row label="Setup base" value={formatBRL(setupResult.base)} />
-                    <Row
-                      label="Adicional por segmento"
-                      value={setupResult.surcharge > 0 ? formatBRL(setupResult.surcharge) : "—"}
-                    />
-                    <Row label="Valor total setup" value={formatBRL(setupResult.total)} />
-                    {setupComDesconto < setupResult.total && (
+                      <p className="mt-6 text-xs uppercase tracking-wider text-primary">Setup</p>
                       <Row
-                        label={`Desconto (${discount.percent}%)`}
-                        value={`-${formatBRL(setupResult.total - setupComDesconto)}`}
+                        label="Classificação"
+                        value={setupResult.classification === "padrao" ? "Padrão" : "Complexo"}
                       />
-                    )}
-                    <Row
-                      label="Setup em 12x no cartão"
-                      value={`${formatBRL(setupParcela)}/mês`}
-                      bold
-                    />
+                      <Row label="Setup base" value={formatBRL(setupResult.base)} />
+                      <Row
+                        label="Adicional por segmento"
+                        value={setupResult.surcharge > 0 ? formatBRL(setupResult.surcharge) : "—"}
+                      />
+                      <Row label="Valor total setup" value={formatBRL(setupResult.total)} />
+                      {setupComDesconto < setupResult.total && (
+                        <Row
+                          label={`Desconto (${discount.percent}%)`}
+                          value={`-${formatBRL(setupResult.total - setupComDesconto)}`}
+                        />
+                      )}
+                      <Row
+                        label="Setup em 12x no cartão"
+                        value={`${formatBRL(setupParcela)}/mês`}
+                        bold
+                      />
+                    </PriceBreakdown>
 
                     <RoiPanel investmentMonthly={totalMensal} />
                     <LucroRealPanel
@@ -388,7 +384,7 @@ function AssessoriaPage() {
       </div>
 
       <MobilePriceSummary
-        label="Valor mensal + setup"
+        label="Total mensal 1º ano"
         value={formatBRL(totalMensal)}
         visible={showPrices}
         onReveal={() => setShowPrices(true)}
