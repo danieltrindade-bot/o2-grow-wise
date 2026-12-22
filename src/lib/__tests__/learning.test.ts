@@ -33,6 +33,15 @@ describe("conteúdo educacional", () => {
     expect(html.indexOf(LEARNING_TITLE)).toBeLessThan(html.indexOf('<section id="passos"'));
   });
 
+  it.each([...SCOPE_HTML_KEYS])("%s não tem a seção O que muda e numera de 01 a 03", (key) => {
+    const html = readFileSync(`public/escopos/${key}.html`, "utf-8");
+    expect(html).not.toContain('id="muda"');
+    expect(html).not.toContain("<div>Hoje</div>");
+    const numbers = (re: RegExp) => [...html.matchAll(re)].map((m) => m[1]);
+    expect(numbers(/<div class="kick mono"><span class="n">(\d\d)</g)).toEqual(["01", "02", "03"]);
+    expect(numbers(/<a href="#\w+">(\d\d) /g)).toEqual(["01", "02", "03"]);
+  });
+
   it("não usa travessão", () => {
     expect(JSON.stringify(SERVICE_LEARNING)).not.toMatch(/[—–]/);
   });
