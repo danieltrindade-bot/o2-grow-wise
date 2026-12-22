@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
 import { useDiagnostic } from "@/context/DiagnosticContext";
+import { LEARNING_TITLE, SERVICE_LEARNING } from "@/lib/learning";
 import { getRecommendation, type Recommendation } from "@/lib/results-logic";
 import { cn } from "@/lib/utils";
 
@@ -227,6 +228,7 @@ function Title({
 
 function ServiceCardView({ s, badge }: { s: ServiceCard; badge?: "primary" | "complementary" }) {
   const highlighted = s.featured || badge === "primary";
+  const learning = SERVICE_LEARNING[s.to.replace("/calculadora/", "")];
   return (
     <Link
       to={s.to}
@@ -264,6 +266,15 @@ function ServiceCardView({ s, badge }: { s: ServiceCard; badge?: "primary" | "co
           </span>
         ))}
       </div>
+      {learning && (
+        <p className="mt-4 flex items-start gap-2 text-[13.5px] leading-[1.4] text-foreground">
+          <GraduationCap className="mt-px h-4 w-4 shrink-0 text-primary" aria-hidden />
+          <span>
+            <b className="font-semibold text-primary">Conhecimento incluído: </b>
+            {learning.card}
+          </span>
+        </p>
+      )}
       <div className="flex-1" />
       <div className="mt-[18px] flex items-center justify-between border-t border-white/10 pt-[18px] text-sm font-semibold">
         Ver escopo
@@ -359,6 +370,19 @@ function ServicosPage() {
                 </em>
               </div>
             ))}
+          </div>
+          <div className="glass glass-green mt-5 flex flex-col gap-4 rounded-2xl p-7 md:flex-row md:items-center md:gap-7">
+            <GraduationCap className="h-9 w-9 shrink-0 text-primary" aria-hidden />
+            <h3 className="font-display text-[32px] font-bold uppercase leading-none md:max-w-[330px]">
+              {LEARNING_TITLE}
+            </h3>
+            <p className="text-base leading-[1.5] text-muted-foreground">
+              Em todo serviço, a O2 resolve e explica.{" "}
+              <b className="font-semibold text-foreground">
+                Treinamento, material ou leitura guiada dos seus números
+              </b>{" "}
+              já fazem parte do escopo, para você decidir melhor e depender menos de uma pessoa só.
+            </p>
           </div>
         </div>
       </section>

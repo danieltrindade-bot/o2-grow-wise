@@ -6,7 +6,16 @@
 import { SERVICE_DETAILS } from "@/lib/service-scopes";
 import { deriveProposal, type ProposalComputed, type ProposalModel } from "./model";
 import type { RenderOptions } from "./html";
-import { brl, compact, esc, monthYear, nextStepsSection, REVEAL_SCRIPT, STYLES } from "./cfo-html";
+import {
+  brl,
+  compact,
+  esc,
+  learningBlock,
+  monthYear,
+  nextStepsSection,
+  REVEAL_SCRIPT,
+  STYLES,
+} from "./cfo-html";
 
 /** Boleto/Pix: entrada + 3 parcelas. */
 export const ESTRATEGICO_BOLETO_PARCELAS = 4;
@@ -134,6 +143,7 @@ function scopeSection(m: ProposalModel, c: ProposalComputed): string {
         </div>
       </div>
       <div class="pillars">${pillars}</div>
+      ${learningBlock("estrategico")}
     </div>`;
 
   const results = detail().results ?? [];

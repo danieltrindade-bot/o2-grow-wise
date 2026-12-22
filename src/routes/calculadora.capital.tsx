@@ -11,6 +11,7 @@ import { Row } from "@/components/calc-row";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { ProposalActions } from "@/components/ProposalActions";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { proposalService, renderCapitalProposalHTML, type ProposalModel } from "@/lib/proposal";
 import {
@@ -148,6 +149,7 @@ function CapitalPage() {
                 <Button
                   onClick={() =>
                     exportCalculatorPDF({
+                      learning: learningLines("capital"),
                       service: "O2 Capital",
                       clientName: state.companyName,
                       monthlyRevenue,

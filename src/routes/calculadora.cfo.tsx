@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { formatBRL } from "@/lib/format";
 import {
@@ -341,6 +342,7 @@ function CalculadoraCFOPage() {
                         <Button
                           onClick={() =>
                             exportCalculatorPDF({
+                              learning: learningLines("cfo"),
                               service: "CFO as a Service",
                               clientName: state.companyName,
                               monthlyRevenue,

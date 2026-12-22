@@ -6,6 +6,7 @@
 // de bundle aparecem só quando o modelo os fornece.
 
 import { formatBRL } from "@/lib/format";
+import { LEARNING_TITLE, SERVICE_LEARNING } from "@/lib/learning";
 import {
   deriveProposal,
   shortServiceName,
@@ -31,6 +32,15 @@ function money(value: number): string {
 function scopeLi(item: ScopeItem): string {
   if (typeof item === "string") return `<li>${esc(item)}</li>`;
   return `<li><b>${esc(item.label)}:</b> ${esc(item.text)}</li>`;
+}
+
+/** Conteúdo educacional do serviço, logo abaixo do escopo no mesmo cartão. */
+function learningList(serviceKey: string): string {
+  const learning = SERVICE_LEARNING[serviceKey];
+  if (!learning) return "";
+  return `<div class="learn"><div class="lbl">${esc(LEARNING_TITLE)}</div><ul>${learning.items
+    .map((i) => `<li><b>${esc(i.when)}:</b> ${esc(i.title)}</li>`)
+    .join("")}</ul></div>`;
 }
 
 function pctStr(value: number, digits = 0): string {
@@ -127,6 +137,11 @@ const STYLES = `
   .scope li{position:relative;padding-left:22px;font-size:13.5px;color:var(--muted);line-height:1.5}
   .scope li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.75}
   .scope li b{color:var(--fg);font-weight:600}
+  .learn{margin-top:20px;padding:16px 18px;border:1px solid var(--green-line);border-radius:var(--r-lg);background:rgba(0,232,95,.06)}
+  .learn .lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--green);margin-bottom:10px}
+  .learn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .learn li{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .learn li b{color:var(--fg);font-weight:600}
   .sum{margin-top:20px;background:var(--card-2);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
   .sum-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:26px 30px}
   .sum-head .lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted-2);margin-bottom:8px}
@@ -330,6 +345,7 @@ function tableValuesSection(m: ProposalModel, c: ProposalComputed): string {
       <div class="role">${esc(s.role)}</div>
       <div class="price"><span class="v num">${money(s.monthly)}</span><span class="per">/mês</span></div>
       ${s.scope.length ? `<ul class="scope">${s.scope.slice(0, 8).map(scopeLi).join("")}</ul>` : ""}
+      ${learningList(s.key)}
     </div>`,
     )
     .join("");

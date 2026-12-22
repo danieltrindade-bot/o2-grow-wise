@@ -12,7 +12,16 @@ import {
 } from "@/lib/capital-pricing";
 import { deriveProposal, type ProposalComputed, type ProposalModel } from "./model";
 import type { RenderOptions } from "./html";
-import { brl, compact, esc, monthYear, nextStepsSection, REVEAL_SCRIPT, STYLES } from "./cfo-html";
+import {
+  brl,
+  compact,
+  esc,
+  learningBlock,
+  monthYear,
+  nextStepsSection,
+  REVEAL_SCRIPT,
+  STYLES,
+} from "./cfo-html";
 
 function heroSection(m: ProposalModel, c: ProposalComputed, opts: RenderOptions): string {
   const name = esc(m.client.name);
@@ -118,6 +127,7 @@ function scopeSection(m: ProposalModel, c: ProposalComputed): string {
         </div>
       </div>
       <div class="pillars">${pillars}</div>
+      ${learningBlock("capital")}
     </div>`;
 
   return `<section class="rv">

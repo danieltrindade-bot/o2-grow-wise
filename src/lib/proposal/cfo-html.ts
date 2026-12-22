@@ -6,6 +6,7 @@
 // Diferente do renderizador genérico, aqui não há âncora CLT e os valores
 // aparecem abertos, sem botão de revelar.
 
+import { LEARNING_TAG, LEARNING_TITLE, SERVICE_LEARNING } from "@/lib/learning";
 import { SERVICE_DETAILS } from "@/lib/service-scopes";
 import { deriveProposal, type ProposalComputed, type ProposalModel } from "./model";
 import type { RenderOptions } from "./html";
@@ -134,6 +135,14 @@ export const STYLES = `
   .pillar li { font-size: 13px; color: rgba(255,255,255,0.88); padding-left: 20px; position: relative; }
   .pillar li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-size: 12px; }
   .pillar li span { display: block; color: var(--muted-2); font-size: 12px; }
+  .learn { margin-top: 14px; border: 1px solid var(--primary-line); background: var(--primary-dim); border-radius: 12px; padding: 22px; }
+  .learn-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; }
+  .learn-h h4 { margin: 0; font-size: 17px; font-weight: 800; text-transform: uppercase; }
+  .learn-h span, .learn .w { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); }
+  .learn-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; margin-top: 16px; }
+  @media (max-width: 860px) { .learn-g { grid-template-columns: 1fr; } }
+  .learn-g b { display: block; font-size: 14px; margin-top: 4px; }
+  .learn-g p { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 4px 0 0; }
   .team { display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 14px; margin-top: 14px; }
   @media (max-width: 860px) { .team { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .team { grid-template-columns: 1fr; } }
@@ -201,7 +210,7 @@ export const STYLES = `
     section { padding: 48px 0; break-inside: avoid-page; }
     .hero { padding: 60px 0 48px; }
     .grid-2, .price-card { grid-template-columns: 1fr 1fr !important; }
-    .pillars, .kpis, .next { grid-template-columns: repeat(3, 1fr) !important; }
+    .pillars, .kpis, .next, .learn-g { grid-template-columns: repeat(3, 1fr) !important; }
     .bridge { grid-template-columns: 1fr 1fr !important; }
     .team { grid-template-columns: repeat(4, 1fr) !important; }
     .wrap { padding: 0 32px; }
@@ -221,6 +230,22 @@ export const REVEAL_SCRIPT = `
     rows.forEach((r) => r.classList.add('in'));
   }
 `;
+
+/** Conteúdo educacional do serviço, dentro do cartão de escopo. */
+export function learningBlock(serviceKey: string): string {
+  const learning = SERVICE_LEARNING[serviceKey];
+  if (!learning) return "";
+  const items = learning.items
+    .map(
+      (i) =>
+        `<div><div class="w">${esc(i.when)}</div><b>${esc(i.title)}</b><p>${esc(i.text)}</p></div>`,
+    )
+    .join("");
+  return `<div class="learn">
+        <div class="learn-h"><h4>${esc(LEARNING_TITLE)}</h4><span>${esc(LEARNING_TAG)}</span></div>
+        <div class="learn-g">${items}</div>
+      </div>`;
+}
 
 function heroSection(m: ProposalModel, c: ProposalComputed, opts: RenderOptions): string {
   const name = esc(m.client.name);
@@ -341,6 +366,7 @@ function scopeSection(m: ProposalModel, c: ProposalComputed): string {
         </div>
       </div>
       <div class="pillars">${pillars}</div>
+      ${learningBlock("cfo")}
     </div>`;
 
   const deliverables = setup?.deliverables ?? [];

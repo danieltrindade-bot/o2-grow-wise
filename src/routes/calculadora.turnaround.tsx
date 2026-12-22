@@ -20,6 +20,7 @@ import { FromPrice } from "@/components/FromPrice";
 import { InfoTooltip, TOOLTIPS } from "@/components/InfoTooltip";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { ProposalActions } from "@/components/ProposalActions";
@@ -196,6 +197,7 @@ function TurnaroundPage() {
                     <Button
                       onClick={() =>
                         exportCalculatorPDF({
+                          learning: learningLines("turnaround"),
                           service: "Turnaround",
                           clientName: state.companyName,
                           monthlyRevenue,

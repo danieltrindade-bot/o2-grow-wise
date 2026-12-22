@@ -1,4 +1,5 @@
 import { formatBRL } from "./format";
+import { LEARNING_TITLE } from "./learning";
 import { computeRoi, type RoiResult } from "./roi";
 
 async function getJsPDF() {
@@ -164,6 +165,8 @@ export interface CalcPDFInput {
   fileName?: string;
   scope?: string[];
   scopeIntro?: string;
+  /** Conteúdo educacional incluído no serviço (learningLines). */
+  learning?: string[];
   notIncluded?: string[];
   stages?: CalcPDFStage[];
   stagesTitle?: string;
@@ -253,6 +256,29 @@ export async function exportCalculatorPDF(input: CalcPDFInput) {
         pageBg(doc);
         sy = 20;
       }
+      drawCheck(doc, 16, sy);
+      doc.setTextColor(...LIGHT_GRAY);
+      doc.text(item, 24, sy);
+      sy += 6;
+    }
+    cursor = sy;
+  }
+
+  if (input.learning?.length) {
+    let sy = cursor + 8;
+    if (sy + 8 + input.learning.length * 6 > 280) {
+      doc.addPage();
+      pageBg(doc);
+      sy = 20;
+    }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.setTextColor(...GREEN);
+    doc.text(LEARNING_TITLE, 14, sy);
+    sy += 8;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    for (const item of input.learning) {
       drawCheck(doc, 16, sy);
       doc.setTextColor(...LIGHT_GRAY);
       doc.text(item, 24, sy);

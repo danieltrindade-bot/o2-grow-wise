@@ -14,6 +14,7 @@ import { LossSummaryPanel } from "@/components/LossSummaryPanel";
 import { Row } from "@/components/calc-row";
 import { FromPrice } from "@/components/FromPrice";
 import { MobilePriceSummary } from "@/components/MobilePriceSummary";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { ProductPresentation } from "@/components/ProductPresentation";
 import { DiscountOptions } from "@/components/DiscountOptions";
@@ -285,6 +286,7 @@ function TributarioPage() {
                 <Button
                   onClick={() =>
                     exportCalculatorPDF({
+                      learning: learningLines(modalidade === "diagnostico" ? "tributario-diagnostico" : "tributario"),
                       service: `Diagnóstico Tributário — ${MODALIDADE_LABELS[modalidade]}`,
                       clientName: state.companyName,
                       monthlyRevenue,

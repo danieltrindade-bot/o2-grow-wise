@@ -6,7 +6,16 @@
 import { SERVICE_DETAILS, type ScopePillar } from "@/lib/service-scopes";
 import { deriveProposal, type ProposalComputed, type ProposalModel } from "./model";
 import type { RenderOptions } from "./html";
-import { brl, compact, esc, monthYear, nextStepsSection, REVEAL_SCRIPT, STYLES } from "./cfo-html";
+import {
+  brl,
+  compact,
+  esc,
+  learningBlock,
+  monthYear,
+  nextStepsSection,
+  REVEAL_SCRIPT,
+  STYLES,
+} from "./cfo-html";
 
 /** Chave do serviço quando a modalidade contratada é só o diagnóstico. */
 export const TRIBUTARIO_DIAGNOSTICO_KEY = "tributario-diagnostico";
@@ -155,6 +164,7 @@ function scopeSection(m: ProposalModel, c: ProposalComputed): string {
         </div>
       </div>
       <div class="pillars">${pillars}</div>
+      ${learningBlock(isDiagnosticOnly(m) ? TRIBUTARIO_DIAGNOSTICO_KEY : "tributario")}
     </div>`;
 
   const saving =

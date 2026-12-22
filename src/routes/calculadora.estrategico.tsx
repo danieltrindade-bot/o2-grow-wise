@@ -19,6 +19,7 @@ import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresen
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { DiscountOptions } from "@/components/DiscountOptions";
 import { ProposalActions } from "@/components/ProposalActions";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import {
   ESTRATEGICO_BOLETO_PARCELAS,
@@ -213,6 +214,7 @@ function EstrategicoPage() {
                     <Button
                       onClick={() =>
                         exportCalculatorPDF({
+                          learning: learningLines("estrategico"),
                           service: "Diagnóstico Estratégico",
                           clientName: state.companyName,
                           monthlyRevenue,

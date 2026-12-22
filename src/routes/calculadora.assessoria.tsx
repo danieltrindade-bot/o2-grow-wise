@@ -28,6 +28,7 @@ import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { PriceBreakdown, SetupMonthlySummary } from "@/components/SetupMonthlySummary";
 import { firstYearMonthly } from "@/lib/pricing-shared";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { ProposalActions } from "@/components/ProposalActions";
@@ -286,6 +287,7 @@ function AssessoriaPage() {
                     <Button
                       onClick={() =>
                         exportCalculatorPDF({
+                          learning: learningLines("assessoria"),
                           service: "Assessoria Estratégica",
                           clientName: state.companyName,
                           monthlyRevenue,

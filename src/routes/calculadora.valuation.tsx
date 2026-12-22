@@ -19,6 +19,7 @@ import { MobilePriceSummary } from "@/components/MobilePriceSummary";
 import { ProductPresentation, SERVICE_DETAILS } from "@/components/ProductPresentation";
 import { DiretoContractGenerator } from "@/components/DiretoContractGenerator";
 import { DiscountOptions } from "@/components/DiscountOptions";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { calcValuation, VALUATION_CNPJ_ADDITIONAL, VALUATION_FLOOR } from "@/lib/valuation-pricing";
 
@@ -189,6 +190,7 @@ function ValuationPage() {
                 <Button
                   onClick={() =>
                     exportCalculatorPDF({
+                      learning: learningLines("valuation"),
                       service: "Valuation",
                       clientName: state.companyName,
                       monthlyRevenue,

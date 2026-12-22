@@ -92,6 +92,16 @@ h2{font-size:60px;line-height:.92;font-weight:800;margin-top:14px}
 .tm .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--g);flex:0 0 auto}
 .tm b{display:block;font-size:17px}.tm span{display:block;color:var(--m);font-size:14px;margin-top:4px;line-height:1.35}
 
+/* conteúdo educacional */
+.learn{margin-top:20px;border-radius:16px;padding:26px 28px}
+.learn .lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.learn h3{font-family:"Barlow Condensed";font-size:30px;font-weight:700;text-transform:uppercase;line-height:1}
+.learn .lh span,.learn .k{font-size:10.5px;color:var(--g)}
+.learn .lg{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}
+.learn b{display:block;margin-top:8px;font-size:16.5px;line-height:1.3}
+.learn p{margin-top:5px;color:var(--m);font-size:14.5px;line-height:1.45}
+@media(max-width:900px){.learn .lg{grid-template-columns:1fr}}
+
 /* fases */
 .days{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .tl{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--m);margin-bottom:12px}
@@ -202,6 +212,10 @@ footer .bc{font-size:22px;color:var(--m);margin-bottom:8px}
     <div class="tm gl"><div class="av">VL</div><div><b>Especialista em valuation</b><span>Conduz as reuniões com os sócios, a modelagem e o laudo.</span></div></div>
     <div class="tm gl"><div class="av">AF</div><div><b>Analista financeiro</b><span>Revisa os relatórios contábeis e monta o estudo de mercado.</span></div></div>
     <div class="tm gl"><div class="av">CS</div><div><b>Sucesso do cliente</b><span>Acompanha o projeto e seus feedbacks.</span></div></div>
+  </div>
+  <div class="learn gl gg">
+    <div class="lh"><h3>O conhecimento fica na sua empresa</h3><span class="mono">Incluído no escopo</span></div>
+    <div class="lg"><div><div class="k mono">Nas reuniões</div><b>O plano dentro da conta</b><p>Os sócios veem como cada meta de longo prazo entra no valor.</p></div><div><div class="k mono">Na modelagem</div><b>O valor em cada cenário</b><p>O que faz a empresa valer mais ou menos, comparada com os pares.</p></div><div><div class="k mono">No laudo</div><b>A justificativa de cada número</b><p>Você chega à negociação sabendo explicar o seu preço.</p></div></div>
   </div>
 </div></section>
 

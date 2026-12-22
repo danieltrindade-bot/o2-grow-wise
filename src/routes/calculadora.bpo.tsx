@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { learningLines } from "@/lib/learning";
 import { exportCalculatorPDF } from "@/lib/pdf-export";
 import { formatBRL } from "@/lib/format";
 import { useBPOPricing } from "@/hooks/use-pricing";
@@ -299,6 +300,7 @@ function CalculadoraBPOPage() {
                       <Button
                         onClick={() =>
                           exportCalculatorPDF({
+                            learning: learningLines("bpo"),
                             service: "BPO Financeiro",
                             clientName: clientName || state.companyName,
                             rows: [

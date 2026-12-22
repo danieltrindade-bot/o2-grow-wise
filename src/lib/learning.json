@@ -1,0 +1,94 @@
+{
+  "title": "O conhecimento fica na sua empresa",
+  "tag": "Incluído no escopo",
+  "services": {
+    "cfo": {
+      "card": "Business Class em vídeo, Manual do Cliente e um tema a fundo por mês no comitê",
+      "items": [
+        { "when": "Antes do kick-off", "title": "Business Class e Manual do Cliente", "text": "Quatro vídeos, glossário, indicadores explicados do zero e histórias reais de empresas." },
+        { "when": "Todo mês", "title": "Um tema a fundo no comitê", "text": "Preço, captação, tributos: o CFO traz o assunto e a decisão sai entendida por todos." },
+        { "when": "Todo dia", "title": "Gênio com os seus números", "text": "Pergunte o que é EBITDA e a resposta vem com o EBITDA da sua empresa." }
+      ]
+    },
+    "assessoria": {
+      "card": "Equipe treinada na Oxy e os números lidos com a diretoria todo mês",
+      "items": [
+        { "when": "Nos 60 dias", "title": "Equipe treinada na Oxy", "text": "O seu time aprende a operar o painel antes de os acessos serem liberados." },
+        { "when": "A cada 15 dias", "title": "O número por trás da decisão", "text": "O assessor mostra de onde vem cada número antes de decidir com você." },
+        { "when": "Todo mês", "title": "Leitura guiada no comitê", "text": "DRE, caixa e ponto de equilíbrio lidos junto com a diretoria." }
+      ]
+    },
+    "bpo": {
+      "card": "Treinamento da Oxy e cada processo documentado, fora da cabeça de uma pessoa",
+      "items": [
+        { "when": "Na implantação", "title": "Treinamento da Oxy", "text": "Você e o seu time aprendem a acompanhar os números na plataforma." },
+        { "when": "Fica documentado", "title": "O processo por escrito", "text": "Cada rotina combinada fica registrada, com responsável, data e padrão de envio." },
+        { "when": "Toda semana", "title": "Ritual de alinhamento", "text": "O que entrou, o que saiu e o que está pendente, explicado em agenda fixa." }
+      ]
+    },
+    "coordenador": {
+      "card": "Quem executa é treinado no processo e no ERP, com nota de evolução todo mês",
+      "items": [
+        { "when": "No diagnóstico", "title": "Quem precisa aprender o quê", "text": "A capacidade técnica do time é mapeada antes de o treinamento começar." },
+        { "when": "Toda semana", "title": "Treinamento na rotina", "text": "O Coordenador orienta, confere e corrige no processo e no ERP que você já usa." },
+        { "when": "Todo mês", "title": "Evolução com nota", "text": "Maturidade de 0 a 100% por processo, para ver o time avançar." }
+      ]
+    },
+    "oxy": {
+      "card": "Time treinado na plataforma e um agente que responde em linguagem de dono",
+      "items": [
+        { "when": "Nos 60 dias", "title": "Treinamento da equipe", "text": "O seu time aprende a operar a plataforma no dia a dia." },
+        { "when": "Antes de ligar", "title": "Validação explicada", "text": "A O2 apresenta os números conferidos e de onde veio cada um." },
+        { "when": "Todo dia", "title": "Gênio com os seus números", "text": "Pergunte o que é EBITDA e a resposta vem com o EBITDA da sua empresa." }
+      ]
+    },
+    "estrategico": {
+      "card": "Plano explicado e discutido com os sócios, pronto para o seu time executar",
+      "items": [
+        { "when": "Na leitura", "title": "10 áreas, 10 perguntas", "text": "Cada área responde a uma pergunta de dono, sem relatório cifrado." },
+        { "when": "Com os sócios", "title": "O plano discutido na mesa", "text": "A O2 explica o que trava, por que trava e o efeito de cada melhoria." },
+        { "when": "Depois do projeto", "title": "Um plano que o time executa", "text": "Prioridades e próximos passos claros, com a O2 ou com a sua equipe." }
+      ]
+    },
+    "tributario": {
+      "card": "Workshop para a equipe fiscal e financeira na modalidade completa",
+      "items": [
+        { "when": "Na simulação", "title": "A Reforma na sua margem", "text": "CBS, IBS e split payment explicados com os seus produtos e serviços." },
+        { "when": "Antes da virada", "title": "Workshop com a equipe", "text": "Time fiscal e financeiro preparado para o novo modelo. Na modalidade completa." },
+        { "when": "No fechamento", "title": "Relatório com recomendações", "text": "O que fazer e em que ordem, por escrito, para consultar depois." }
+      ]
+    },
+    "tributario-diagnostico": {
+      "card": "A Reforma explicada com os seus números e um relatório para consultar depois",
+      "items": [
+        { "when": "Na simulação", "title": "A Reforma na sua margem", "text": "CBS, IBS e split payment explicados com os seus produtos e serviços." },
+        { "when": "No caixa", "title": "O efeito do split payment", "text": "O que muda no momento em que o imposto sai da sua conta." },
+        { "when": "No fechamento", "title": "Relatório com recomendações", "text": "O que fazer e em que ordem, por escrito, para o seu time conduzir." }
+      ]
+    },
+    "valuation": {
+      "card": "Você entende de onde sai cada número do laudo e defende o valor na mesa",
+      "items": [
+        { "when": "Nas reuniões", "title": "O plano dentro da conta", "text": "Os sócios veem como cada meta de longo prazo entra no valor." },
+        { "when": "Na modelagem", "title": "O valor em cada cenário", "text": "O que faz a empresa valer mais ou menos, comparada com os pares." },
+        { "when": "No laudo", "title": "A justificativa de cada número", "text": "Você chega à negociação sabendo explicar o seu preço." }
+      ]
+    },
+    "capital": {
+      "card": "Cada proposta explicada por escrito, com o porquê da recomendação",
+      "items": [
+        { "when": "Na semana 1", "title": "Como o banco lê a sua empresa", "text": "Os 6 C's do crédito aplicados ao seu caso, antes de pedir o recurso." },
+        { "when": "Em cada operação", "title": "O porquê da recomendação", "text": "Taxa, prazo e garantia comparados lado a lado, por escrito." },
+        { "when": "Todo mês", "title": "Comitê e relatório de crédito", "text": "Bureaus, endividamento e mercado explicados para você decidir a próxima linha." }
+      ]
+    },
+    "turnaround": {
+      "card": "Fluxo de caixa e plano de contas montados com orientação ao seu time",
+      "items": [
+        { "when": "No início", "title": "A dívida entendida", "text": "Quanto deve, para quem e quanto o caixa aguenta pagar, numa visão só." },
+        { "when": "Na rotina", "title": "Controles montados com o time", "text": "Orientação na elaboração do plano de contas e do fluxo de caixa." },
+        { "when": "Nas reuniões", "title": "Resultado lido em conjunto", "text": "Indicadores acompanhados mês a mês e o número por trás de cada decisão." }
+      ]
+    }
+  }
+}

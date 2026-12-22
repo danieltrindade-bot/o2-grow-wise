@@ -92,6 +92,16 @@ h2{font-size:60px;line-height:.92;font-weight:800;margin-top:14px}
 .tm .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--g);flex:0 0 auto}
 .tm b{display:block;font-size:17px}.tm span{display:block;color:var(--m);font-size:14px;margin-top:4px;line-height:1.35}
 
+/* conteúdo educacional */
+.learn{margin-top:20px;border-radius:16px;padding:26px 28px}
+.learn .lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.learn h3{font-family:"Barlow Condensed";font-size:30px;font-weight:700;text-transform:uppercase;line-height:1}
+.learn .lh span,.learn .k{font-size:10.5px;color:var(--g)}
+.learn .lg{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}
+.learn b{display:block;margin-top:8px;font-size:16.5px;line-height:1.3}
+.learn p{margin-top:5px;color:var(--m);font-size:14.5px;line-height:1.45}
+@media(max-width:900px){.learn .lg{grid-template-columns:1fr}}
+
 /* fases */
 .days{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .tl{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--m);margin-bottom:12px}
@@ -225,6 +235,10 @@ footer .bc{font-size:22px;color:var(--m);margin-bottom:8px}
     <div class="tm gl"><div class="av">O2</div><div><b>Time de estruturação da O2</b><span>Organiza a origem dos dados, conecta o ERP e liga a plataforma.</span></div></div>
     <div class="tm gl"><div class="av">IA</div><div><b>Gênio</b><span>O agente que responde e avisa quando algo sai do normal.</span></div></div>
     <div class="tm gl"><div class="av">VC</div><div><b>Seu time</b><span>Treinado para operar a plataforma no dia a dia.</span></div></div>
+  </div>
+  <div class="learn gl gg">
+    <div class="lh"><h3>O conhecimento fica na sua empresa</h3><span class="mono">Incluído no escopo</span></div>
+    <div class="lg"><div><div class="k mono">Nos 60 dias</div><b>Treinamento da equipe</b><p>O seu time aprende a operar a plataforma no dia a dia.</p></div><div><div class="k mono">Antes de ligar</div><b>Validação explicada</b><p>A O2 apresenta os números conferidos e de onde veio cada um.</p></div><div><div class="k mono">Todo dia</div><b>Gênio com os seus números</b><p>Pergunte o que é EBITDA e a resposta vem com o EBITDA da sua empresa.</p></div></div>
   </div>
 </div></section>
 
